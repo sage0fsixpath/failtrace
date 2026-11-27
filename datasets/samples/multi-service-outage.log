@@ -1,0 +1,21 @@
+orders-api-1  | 2026-11-27 09:00:00,100 INFO uvicorn Started server process [pid=41]
+db-1          | 2026-11-27 09:00:00.900 UTC [77] LOG:  database system is ready to accept connections
+cache-1       | 2026-11-27 09:00:01,000 INFO redis Ready to accept connections
+auth-1        | 2026-11-27 09:00:01,200 INFO app auth service started
+payments-1    | 2026-11-27 09:00:01,300 INFO app payments service started
+orders-api-1  | 2026-11-27 09:05:10,004 WARNING app pool size 20 reached, waiting for connection request_id=r-2001
+db-1          | 2026-11-27 09:05:11.300 UTC [91] FATAL:  sorry, too many clients already
+db-1          | 2026-11-27 09:05:11.900 UTC [92] FATAL:  sorry, too many clients already
+orders-api-1  | 2026-11-27 09:05:14,551 ERROR app unhandled exception request_id=r-2002 trace_id=7a1b2c
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_session
+    conn = pool.connect()
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+orders-api-1  | 2026-11-27 09:05:14,560 ERROR uvicorn "POST /orders HTTP/1.1" 503 request_id=r-2002 trace_id=7a1b2c
+payments-1    | 2026-11-27 09:05:15,100 ERROR app order lookup failed: upstream orders-api returned 503 request_id=r-2002
+gateway-1     | 2026-11-27 09:05:15,880 ERROR nginx upstream timed out while reading response header from upstream, status=504 request_id=r-2002
+orders-api-1  | 2026-11-27 09:05:16,002 ERROR uvicorn "GET /orders/31337 HTTP/1.1" 503 request_id=r-2003
+gateway-1     | 2026-11-27 09:05:16,300 ERROR nginx upstream returned 503 request_id=r-2003
+worker-1      | 2026-11-27 09:05:20,000 ERROR app job sync-orders failed: database session error QueuePool limit reached
+auth-1        | 2026-11-27 09:05:21,000 WARNING app slow token check took 1800ms
+cache-1       | 2026-11-27 09:05:22,000 INFO redis 10000 keys in 0.4s

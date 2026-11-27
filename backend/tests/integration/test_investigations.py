@@ -85,6 +85,23 @@ def test_graph_endpoints_and_persistence(client: TestClient) -> None:
         assert db.scalars(select(CausalNode)).all() == []
 
 
+def test_failure_map_before_and_after_diagnosis(client: TestClient) -> None:
+    h = register(client, "map@example.com")
+    incident_id = _incident_with_sample(client, h)
+    before = client.get(f"/api/v1/incidents/{incident_id}/failure-map", headers=h).json()
+    assert {n["name"] for n in before["nodes"]} == {"api", "db", "gateway"}
+    assert before["diagnosis_given"] is False and all(n["status"] != "root_cause" for n in before["nodes"])
+
+    client.post(f"/api/v1/incidents/{incident_id}/investigate", headers=h)
+    after = client.get(f"/api/v1/incidents/{incident_id}/failure-map", headers=h).json()
+    assert after["root_cause"]["category"] == "db_pool_exhaustion"
+    roots = [n for n in after["nodes"] if n["status"] == "root_cause"]
+    assert roots and all(n["cited_evidence"] for n in roots)
+    assert all(n["explanation"] for n in after["nodes"])
+    other = register(client, "map-other@example.com")
+    assert client.get(f"/api/v1/incidents/{incident_id}/failure-map", headers=other).status_code == 404
+
+
 def test_investigate_idempotency(client: TestClient) -> None:
     h = register(client, "idem@example.com")
     incident_id = _incident_with_sample(client, h)

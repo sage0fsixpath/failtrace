@@ -3,6 +3,7 @@ import type {
   CausalGraph,
   EvidencePlan,
   EvidenceRequestRecord,
+  FailureMap,
   FileLines,
   Incident,
   IncidentDetail,
@@ -159,6 +160,7 @@ export const api = {
       method: "PATCH",
       body: json({ status }),
     }),
+  failureMap: (incidentId: string) => request<FailureMap>(`/api/v1/incidents/${incidentId}/failure-map`),
   graph: (incidentId: string) => request<CausalGraph>(`/api/v1/incidents/${incidentId}/graph`),
   graphml: (incidentId: string) => requestBlob(`/api/v1/incidents/${incidentId}/graph.graphml`),
   events: (incidentId: string, params: { severity?: string; q?: string; limit?: number; offset?: number }) => {

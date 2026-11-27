@@ -350,6 +350,49 @@ export interface EvidencePlan {
   limitations: string[];
 }
 
+export type ServiceStatus = "root_cause" | "failed" | "failing" | "degraded" | "healthy";
+
+export interface MapNode {
+  id: string;
+  name: string;
+  status: ServiceStatus;
+  events: number;
+  errors: number;
+  warnings: number;
+  first_seen_s: number | null;
+  first_error_s: number | null;
+  first_problem_s: number | null;
+  first_error_key: string | null;
+  root_cause_categories: string[];
+  cited_evidence: string[];
+  shows_root_cause_evidence: boolean;
+  top_messages: { text: string; count: number; event_keys: string[] }[];
+  explanation: string[];
+}
+
+export interface MapEdge {
+  source: string;
+  target: string;
+  kind: "same_request" | "propagates_to";
+  origin: "observed" | "inferred";
+  evidence: string[];
+  weight: number;
+  note: string;
+}
+
+export interface FailureMap {
+  nodes: MapNode[];
+  edges: MapEdge[];
+  span_s: number | null;
+  problem_window_s: [number, number] | null;
+  root_start_s: number | null;
+  diagnosis_given: boolean;
+  root_cause: { category: string; label: string; services: string[] } | null;
+  candidate: string | null;
+  investigation_id: string | null;
+  backend: string | null;
+}
+
 export interface FileLines {
   file_id: string;
   filename: string;

@@ -12,13 +12,20 @@ from sqlalchemy import select
 from app.api.audit import record_audit
 from app.auth.deps import AppSettings, CurrentUser, DbSession, load_incident
 from app.causal_graph.builder import to_graphml
-from app.controller.investigation import TERMINAL, create_investigation, execute_investigation, run_investigation
+from app.causal_graph.failure_map import build_failure_map
+from app.controller.investigation import (
+    TERMINAL,
+    create_investigation,
+    execute_investigation,
+    load_incident_events,
+    run_investigation,
+)
 from app.controller.studies import MODE_REPLAY, MODE_STRESS, execute_replay, execute_stress
-from app.database.models import Incident, Investigation, InvestigationState, LogEvent
+from app.database.models import Incident, Investigation, InvestigationState, LogEvent, UploadedFile
 from app.database.session import get_sessionmaker
 from app.inference.registry import BackendUnavailable, get_diagnoser
 from app.rcsi.transforms import EXTENDED, LIGHTWEIGHT
-from app.schemas.diagnosis import CausalGraph
+from app.schemas.diagnosis import CATEGORY_LABELS, CausalGraph, DiagnosisOutput
 
 router = APIRouter(prefix="/incidents", tags=["investigations"])
 
@@ -189,6 +196,28 @@ def causal_graph_graphml(incident_id: uuid.UUID, user: CurrentUser, db: DbSessio
         media_type="application/graphml+xml",
         headers={"Content-Disposition": f'attachment; filename="failtrace-{incident.id}.graphml"'},
     )
+
+
+@router.get("/{incident_id}/failure-map")
+def failure_map(incident_id: uuid.UUID, user: CurrentUser, db: DbSession) -> dict[str, Any]:
+    """Service-level map of what failed, in what order and why (from the latest diagnosis, if any)."""
+    incident = load_incident(db, user, incident_id)
+    events, _ = load_incident_events(db, incident)
+    if not events:
+        raise HTTPException(409, "Upload log evidence first")
+    names = {str(fid): name for fid, name in db.execute(
+        select(UploadedFile.id, UploadedFile.original_filename).where(UploadedFile.incident_id == incident.id))}
+    inv = _latest(db, incident.id)
+    diagnosis = None
+    if inv is not None and inv.result and inv.state.value in ("completed", "abstained"):
+        diagnosis = DiagnosisOutput.model_validate(inv.result["diagnosis"])
+    out = build_failure_map(events, diagnosis, names)
+    hyps = diagnosis.root_cause_hypotheses if diagnosis else []
+    out["investigation_id"] = str(inv.id) if inv else None
+    out["backend"] = inv.result.get("backend") if inv and inv.result else None
+    # When the diagnosis was withheld, name the leading candidate so the map can say what is suspected.
+    out["candidate"] = (CATEGORY_LABELS[hyps[0].category] if hyps and diagnosis.abstain else None)
+    return out
 
 
 @router.get("/{incident_id}/hypotheses")

@@ -45,6 +45,18 @@ Everything below was actually run on the development machine unless marked *not 
   `frontend/public/benchmarks.json`; nothing is typed by hand. The landing page's status labels were
   corrected.
 - **Licence:** Apache-2.0, with `LICENSE` and `NOTICE` added.
+- **Failure map** (2026-11-27). A new workspace tab shows one draggable bubble per service.
+  - Bubble size is the number of errors; fill colour is when the service first went wrong; the root
+    cause gets a red ring.
+  - Links are *observed* (shared request or trace id, or the diagnosis's own failure chain) or
+    *inferred* (failed after the root cause appeared).
+  - Clicking a bubble explains why it is failing, tracing back to the root cause and preferring proven
+    links, and lists what it logged with clickable evidence.
+  - Built by the pure `app/causal_graph/failure_map.py`, served at `GET /incidents/{id}/failure-map`,
+    with a dependency-free force layout in `frontend/lib/force-layout.ts`.
+  - The root-cause service is where the cause's evidence appears *first*; services showing the same
+    evidence later are marked affected.
+  - Demo log: `datasets/samples/multi-service-outage.log`.
 - **Not done:** git and Docker are still missing (the git installer needs administrator rights); no
   real-incident data; SLM RCSI and DTM at scale not run.
 

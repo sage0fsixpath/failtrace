@@ -13,9 +13,16 @@ import type { LogEvent } from "@/lib/types";
 import { CausalGraphView } from "./causal-graph";
 import { DiagnosisPanel, IN_PROGRESS } from "./diagnosis-panel";
 import { EvidencePanel } from "./evidence-panel";
+import { FailureMapView } from "./failure-map";
 import { ReplayView, StressView } from "./studies";
 
-const TAB_LABELS = { events: "Events", graph: "Causal graph", replay: "Replay", stress: "Stress test" } as const;
+const TAB_LABELS = {
+  events: "Events",
+  map: "Failure map",
+  graph: "Causal graph",
+  replay: "Replay",
+  stress: "Stress test",
+} as const;
 const SEVERITIES = ["", "CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"];
 const CONTEXT_LINES = 6;
 
@@ -226,7 +233,7 @@ export function InvestigationWorkspace() {
         {/* Center: event timeline or causal graph */}
         <section className="flex min-h-0 flex-col">
           <div role="tablist" className="flex gap-1 border-b border-border px-3 pt-2 text-xs">
-            {(["events", "graph", "replay", "stress"] as const).map((v) => (
+            {(Object.keys(TAB_LABELS) as (keyof typeof TAB_LABELS)[]).map((v) => (
               <button
                 key={v}
                 role="tab"
@@ -242,7 +249,15 @@ export function InvestigationWorkspace() {
               </button>
             ))}
           </div>
-          {view === "replay" ? (
+          {view === "map" ? (
+            <div className="min-h-0 flex-1">
+              <FailureMapView
+                incidentId={id}
+                investigationKey={`${investigation.data?.id ?? "none"}:${investigation.data?.state ?? ""}`}
+                onSelectEvidence={selectByKey}
+              />
+            </div>
+          ) : view === "replay" ? (
             <div className="min-h-0 flex-1 overflow-auto">
               <ReplayView incidentId={id} onSelectEvidence={selectByKey} />
             </div>
