@@ -1,0 +1,16 @@
+FailTrace
+Copyright 2026 The FailTrace authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components
+----------------------
+
+FailTrace-SLM is a LoRA adapter for Qwen2.5-Coder-1.5B-Instruct
+(https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct, revision
+2e1fd397ee46e1388853d2af2c993145b0f1098a), Copyright Alibaba Cloud,
+licensed under the Apache License, Version 2.0. The base model weights are
+not included in this repository; they are downloaded from the Hugging Face Hub.
+
+Python and JavaScript dependencies are used under their own licences, listed in
+backend/pyproject.toml, training/requirements-train.txt and frontend/package.json.

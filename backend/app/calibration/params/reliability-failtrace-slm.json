@@ -1,0 +1,93 @@
+{
+  "method": "failtrace-slm",
+  "feature_names": [
+    "raw_score",
+    "margin",
+    "log_error_events",
+    "log_exception_errors",
+    "log_symptom_errors",
+    "symptom_fraction",
+    "log_warning_exceptions",
+    "log_cited",
+    "cited_has_exception",
+    "cited_only_symptoms",
+    "has_critical",
+    "score_logit"
+  ],
+  "mean": [
+    0.9772210616438338,
+    0.8995508561643825,
+    1.9672862715490174,
+    0.9894080754765489,
+    1.1455209428059654,
+    0.3738175436781717,
+    0.6381895466136128,
+    0.8851156753432863,
+    0.9863013698630136,
+    0.005136986301369863,
+    0.4726027397260274,
+    5.390425487946033
+  ],
+  "scale": [
+    0.07289530622352072,
+    0.2709234161728621,
+    0.3699158775353722,
+    0.37296841108613377,
+    0.5052202076828267,
+    0.19141256012110378,
+    0.6874724977693605,
+    0.2730577346575806,
+    0.11623673115395215,
+    0.07148844433269838,
+    0.4992488258669035,
+    1.6131206340609339
+  ],
+  "coef": [
+    -0.5564539420164347,
+    -0.31489157227395587,
+    -0.2468218021350653,
+    0.00885471400891555,
+    -0.2725091212848145,
+    -0.6371357307290928,
+    0.09262961510463173,
+    2.736582823734599,
+    -0.21385283098305521,
+    -0.0978026896786352,
+    -0.022554230870010704,
+    1.6662987984466844
+  ],
+  "intercept": 2.8690860523173742,
+  "threshold": 0.6173,
+  "target_risk": 0.1,
+  "calibrated_on": "failtrace-lab 1a7f3d9783a8971f: calibration system (catalog-svc), cross-fitted threshold; adapter 2849e3159975",
+  "operating_points": [
+    {
+      "risk_target": 0.05,
+      "threshold": 0.7032,
+      "coverage": 0.5084,
+      "selective_risk": 0.0498,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.1,
+      "threshold": 0.6173,
+      "coverage": 0.5614,
+      "selective_risk": 0.0987,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.2,
+      "threshold": 0.1129,
+      "coverage": 0.6867,
+      "selective_risk": 0.2,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.3,
+      "threshold": 0.0215,
+      "coverage": 0.7024,
+      "selective_risk": 0.2093,
+      "feasible": true
+    }
+  ]
+}

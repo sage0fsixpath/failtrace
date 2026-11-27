@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data — never commit private logs, uploads or databases
+*.db
+*.sqlite
+*.sqlite3
+backend/storage/
+data/private/
+uploads/
+
+# Models and training artefacts
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.ckpt
+checkpoints/
+training/outputs/
+training/runs/
+wandb/
+mlruns/
+
+# Datasets (only schemas and redistributable samples are versioned)
+datasets/raw/
+datasets/processed/
+datasets/external/
+
+# Personal tool settings
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

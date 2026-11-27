@@ -1,0 +1,19 @@
+# Lint config for research tooling at the repository root (failure_lab, datasets/processing,
+# evaluation, tests). backend/ and frontend/ have their own configs.
+line-length = 120
+target-version = "py311"
+extend-exclude = ["backend", "frontend"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "S", "N"]
+# S311: seeded `random` is required for reproducible simulation, splits and bootstrap; never used for security.
+ignore = ["S101", "B008", "N818", "S311"]
+
+[lint.isort]
+known-first-party = ["app", "baselines", "failure_lab", "ftdataset", "metrics"]
+
+[lint.per-file-ignores]
+# CLIs add repository paths to sys.path before importing project modules.
+"datasets/processing/cli.py" = ["E402"]
+"evaluation/evaluate_rca.py" = ["E402"]
+"tests/**" = ["S105", "S106", "N802"]

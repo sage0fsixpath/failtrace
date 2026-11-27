@@ -1,0 +1,26 @@
+{
+  "answered": {
+    "rank_hit": [
+      0.9812,
+      0.0187,
+      0.0
+    ],
+    "not_in_top": 0.0,
+    "incidents": 160,
+    "source": "failtrace-slm v0.1 (causes then alternatives), validation faults; answered",
+    "dataset_fingerprint": "1a7f3d9783a8971f",
+    "fitted_utc": "2026-11-27T12:48:54+00:00"
+  },
+  "abstained": {
+    "rank_hit": [
+      0.0256,
+      0.0,
+      0.0
+    ],
+    "not_in_top": 0.9744,
+    "incidents": 39,
+    "source": "failtrace-slm v0.1 (causes then alternatives), validation faults; abstained",
+    "dataset_fingerprint": "1a7f3d9783a8971f",
+    "fitted_utc": "2026-11-27T12:48:54+00:00"
+  }
+}

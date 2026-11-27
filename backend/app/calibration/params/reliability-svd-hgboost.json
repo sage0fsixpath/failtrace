@@ -1,0 +1,93 @@
+{
+  "method": "svd-hgboost",
+  "feature_names": [
+    "raw_score",
+    "margin",
+    "log_error_events",
+    "log_exception_errors",
+    "log_symptom_errors",
+    "symptom_fraction",
+    "log_warning_exceptions",
+    "log_cited",
+    "cited_has_exception",
+    "cited_only_symptoms",
+    "has_critical",
+    "unseen_token_fraction"
+  ],
+  "mean": [
+    0.8101658417776301,
+    0.7272089380518948,
+    1.9812383237458384,
+    0.9774922937066176,
+    1.1885334325140346,
+    0.38949979118168776,
+    0.6118465245985731,
+    0.0,
+    0.0,
+    0.0,
+    0.38581314878892736,
+    0.23331885381640471
+  ],
+  "scale": [
+    0.25196350444423005,
+    0.3519548065009275,
+    0.39516940070359063,
+    0.4316099663600512,
+    0.5244787024221429,
+    0.19308981934918013,
+    0.6666513397607585,
+    1.0,
+    1.0,
+    1.0,
+    0.48678677366019324,
+    0.06857008207639162
+  ],
+  "coef": [
+    0.01159824317434611,
+    1.0566558769886756,
+    -1.2535864134602004,
+    0.606692882253801,
+    1.3785535889128027,
+    0.2916933622048743,
+    -0.42288853017131584,
+    0.0,
+    0.0,
+    0.0,
+    1.4018411986029244,
+    -1.2293919663998378
+  ],
+  "intercept": 1.0749505412257419,
+  "threshold": 0.6697,
+  "target_risk": 0.1,
+  "calibrated_on": "failtrace-lab 1a7f3d9783a8971f: calibration system (catalog-svc), cross-fitted threshold",
+  "operating_points": [
+    {
+      "risk_target": 0.05,
+      "threshold": 0.854,
+      "coverage": 0.2952,
+      "selective_risk": 0.049,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.1,
+      "threshold": 0.6697,
+      "coverage": 0.4253,
+      "selective_risk": 0.0992,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.2,
+      "threshold": 0.4032,
+      "coverage": 0.5313,
+      "selective_risk": 0.1995,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.3,
+      "threshold": 0.1194,
+      "coverage": 0.6614,
+      "selective_risk": 0.2987,
+      "feasible": true
+    }
+  ]
+}

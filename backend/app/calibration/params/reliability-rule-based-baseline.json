@@ -1,0 +1,89 @@
+{
+  "method": "rule-based-baseline",
+  "feature_names": [
+    "raw_score",
+    "margin",
+    "log_error_events",
+    "log_exception_errors",
+    "log_symptom_errors",
+    "symptom_fraction",
+    "log_warning_exceptions",
+    "log_cited",
+    "cited_has_exception",
+    "cited_only_symptoms",
+    "has_critical"
+  ],
+  "mean": [
+    1.3958333333333324,
+    1.0697968750000018,
+    1.9552226483649155,
+    0.9159924000076695,
+    1.1932632662499933,
+    0.4101767974757406,
+    0.6378418763006947,
+    0.7079297626263902,
+    0.9244791666666666,
+    0.057291666666666664,
+    0.4453125
+  ],
+  "scale": [
+    0.18249096248551303,
+    0.3959016218164566,
+    0.3411167818755697,
+    0.35312892295786863,
+    0.4943004363176186,
+    0.19708695190559572,
+    0.6773562037086429,
+    0.07599537159022965,
+    0.26422989434576066,
+    0.23239907830544643,
+    0.4970002790177788
+  ],
+  "coef": [
+    -0.5325566372002722,
+    1.01008500139604,
+    0.36280403296527586,
+    -0.059515663107707145,
+    0.07351464736311801,
+    -0.8677594670939252,
+    -0.0019977612298225545,
+    0.12813371273612142,
+    0.20711565080746494,
+    -1.9898691595289093,
+    -1.2762878111022327
+  ],
+  "intercept": 4.37021523048524,
+  "threshold": 0.0025,
+  "target_risk": 0.1,
+  "calibrated_on": "failtrace-lab 1a7f3d9783a8971f: validation + calibration system (pooled: no errors on the calibration system alone), cross-fitted threshold",
+  "operating_points": [
+    {
+      "risk_target": 0.05,
+      "threshold": 0.0175,
+      "coverage": 0.3429,
+      "selective_risk": 0.0457,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.1,
+      "threshold": 0.0025,
+      "coverage": 0.353,
+      "selective_risk": 0.0731,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.2,
+      "threshold": 0.0025,
+      "coverage": 0.353,
+      "selective_risk": 0.0731,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.3,
+      "threshold": 0.0025,
+      "coverage": 0.353,
+      "selective_risk": 0.0731,
+      "feasible": true
+    }
+  ]
+}

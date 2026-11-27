@@ -1,0 +1,15 @@
+{
+  "tag": "ft-v0.1",
+  "split": "test_ood",
+  "prompts_file": "failtrace-sft-v0.6.0-test_ood.jsonl",
+  "prompts_sha256": "f9ee8c0e5558df959e5004668a5b5fb89bc0ece6f91a3706fc274d160d039d7e",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "adapter": "training\\checkpoints\\failtrace-slm-v0.1\\best",
+  "adapter_sha256": "2849e3159975378c3c9245dd9aa0cbd4fc06ed35af7e76550436a0e5dca2748a",
+  "quant": "nf4 double-quant bf16-compute",
+  "decoding": "greedy",
+  "max_new_tokens": 160,
+  "batch": 4,
+  "started_utc": "2026-11-27T10:00:29+00:00"
+}

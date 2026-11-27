@@ -1,0 +1,86 @@
+{
+  "run_utc": "2026-11-26T07:27:30+00:00",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "machine": {
+    "gpu": "NVIDIA GeForce RTX 3050",
+    "gpu_total_gib": 6.0,
+    "ram_total_gib": 7.9,
+    "ram_available_at_start_gib": 0.98,
+    "python": "3.12.10",
+    "torch": "2.11.0+cu128"
+  },
+  "config": {
+    "quant": "nf4, double quant, bf16 compute",
+    "lora": {
+      "r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "batch_size": 1,
+    "gradient_checkpointing": true,
+    "optimizer": "PagedAdamW8bit lr 2e-4",
+    "steps": 3,
+    "trainable_params": 18464768,
+    "total_params_reported": 907081216
+  },
+  "load": {
+    "seconds": 367.3,
+    "gpu_allocated_gib": 1.07,
+    "peak_process_ram_gib": 1.29,
+    "min_system_available_gib": 0.31
+  },
+  "training": [
+    {
+      "seq_len": 512,
+      "ok": true,
+      "loss_finite": true,
+      "peak_gpu_allocated_gib": 2.56,
+      "peak_gpu_reserved_gib": 3.02,
+      "peak_process_ram_gib": 1.16,
+      "min_system_available_gib": 0.59,
+      "step_seconds_first": 28.11,
+      "step_seconds_steady": 1.2
+    },
+    {
+      "seq_len": 1024,
+      "ok": true,
+      "loss_finite": true,
+      "peak_gpu_allocated_gib": 3.52,
+      "peak_gpu_reserved_gib": 4.18,
+      "peak_process_ram_gib": 1.16,
+      "min_system_available_gib": 0.61,
+      "step_seconds_first": 2.61,
+      "step_seconds_steady": 2.39
+    },
+    {
+      "seq_len": 2048,
+      "ok": true,
+      "loss_finite": true,
+      "peak_gpu_allocated_gib": 5.43,
+      "peak_gpu_reserved_gib": 6.06,
+      "peak_process_ram_gib": 1.71,
+      "min_system_available_gib": 0.01,
+      "step_seconds_first": 9.23,
+      "step_seconds_steady": 8.8
+    }
+  ],
+  "inference": {
+    "prompt_tokens": 1500,
+    "generated_tokens": 256,
+    "seconds": 42.49,
+    "tokens_per_second": 6.0,
+    "peak_gpu_allocated_gib": 2.01,
+    "peak_process_ram_gib": 0.97,
+    "note": "with LoRA adapters attached, unmerged"
+  }
+}

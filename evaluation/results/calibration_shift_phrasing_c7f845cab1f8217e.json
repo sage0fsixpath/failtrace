@@ -1,0 +1,105 @@
+{
+  "dataset": {
+    "file": "failtrace-lab-v0.5.0.jsonl",
+    "fingerprint": "c7f845cab1f8217e"
+  },
+  "fold_mode": "phrasing",
+  "folds": 4,
+  "fold_keys": {
+    "db_connection_refused|scenarios._db_down:243#0": 0,
+    "db_connection_refused|scenarios._db_down:243#1": 1,
+    "db_migration_failure|scenarios._missing_table:220#0": 1,
+    "db_migration_failure|scenarios._missing_table:220#1": 2,
+    "db_migration_failure|scenarios._missing_table:220#2": 3,
+    "db_pool_exhaustion|scenarios._pool:175#0": 2,
+    "db_pool_exhaustion|scenarios._pool:175#1": 3,
+    "db_pool_exhaustion|scenarios._pool:175#2": 0,
+    "db_pool_exhaustion|scenarios._pool:189#0": 1,
+    "db_pool_exhaustion|scenarios._pool:189#1": 2,
+    "db_pool_exhaustion|scenarios._pool:189#2": 3,
+    "dependency_incompatibility|scenarios._dependency:521#0": 3,
+    "dependency_incompatibility|scenarios._dependency:521#1": 0,
+    "dependency_incompatibility|scenarios._dependency:521#2": 1,
+    "dns_resolution_failure|scenarios._dns:302#0": 0,
+    "dns_resolution_failure|scenarios._dns:302#1": 1,
+    "dns_resolution_failure|scenarios._dns:302#2": 2,
+    "incorrect_service_port|scenarios._port:324#0": 1,
+    "incorrect_service_port|scenarios._port:324#1": 2,
+    "incorrect_service_port|scenarios._port:324#2": 3,
+    "incorrect_service_port|scenarios._port:338#0": 0,
+    "incorrect_service_port|scenarios._port:338#1": 1,
+    "incorrect_service_port|scenarios._port:338#2": 2,
+    "invalid_configuration|scenarios._config:438#0": 2,
+    "invalid_configuration|scenarios._config:438#2": 3,
+    "invalid_configuration|scenarios._config:461#0": 0,
+    "invalid_configuration|scenarios._config:461#1": 1,
+    "invalid_configuration|scenarios._config:478#0": 2,
+    "invalid_configuration|scenarios._config:478#1": 3,
+    "memory_exhaustion|scenarios._memory:542#0": 3,
+    "memory_exhaustion|scenarios._memory:542#1": 0,
+    "memory_exhaustion|scenarios._memory:555#0": 1,
+    "memory_exhaustion|scenarios._memory:555#1": 2,
+    "memory_exhaustion|scenarios._memory:555#2": 3,
+    "missing_env_var|scenarios._env:421#0": 0,
+    "missing_env_var|scenarios._env:421#1": 1,
+    "missing_env_var|scenarios._env:421#2": 2,
+    "network_failure|scenarios._network:394#0": 1,
+    "network_failure|scenarios._network:394#1": 2,
+    "network_failure|scenarios._network:394#2": 3,
+    "request_timeout|scenarios._timeout:360#0": 2,
+    "request_timeout|scenarios._timeout:360#1": 3,
+    "request_timeout|scenarios._timeout:360#2": 0
+  },
+  "target_risk": 0.1,
+  "run_utc": "2026-11-25T17:43:53+00:00",
+  "methods": {
+    "tfidf-logreg": {
+      "candidates_cross_fitted": {
+        "A_indistribution_gate": {
+          "aurc": 0.0025025530690791545
+        },
+        "base_score_only": {
+          "aurc": 0.004943193420578876
+        },
+        "B_shift_base_features": {
+          "aurc": 0.0033957979592534205
+        },
+        "C_shift_plus_unseen_tokens": {
+          "aurc": 0.0025444716772150063
+        },
+        "D_shift_score_only": {
+          "aurc": 0.004862229189372748
+        }
+      },
+      "selected": "A_indistribution_gate",
+      "shifted_oof": {
+        "rows": 856,
+        "base_answer_accuracy": 0.9626168224299065
+      }
+    },
+    "svd-hgboost": {
+      "candidates_cross_fitted": {
+        "A_indistribution_gate": {
+          "aurc": 0.00832437977639838
+        },
+        "base_score_only": {
+          "aurc": 0.007762562191571411
+        },
+        "B_shift_base_features": {
+          "aurc": 0.009162244564405685
+        },
+        "C_shift_plus_unseen_tokens": {
+          "aurc": 0.020890996328478458
+        },
+        "D_shift_score_only": {
+          "aurc": 0.018572628179851974
+        }
+      },
+      "selected": "A_indistribution_gate",
+      "shifted_oof": {
+        "rows": 802,
+        "base_answer_accuracy": 0.92643391521197
+      }
+    }
+  }
+}

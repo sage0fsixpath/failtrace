@@ -1,0 +1,2909 @@
+{
+  "model": {
+    "name": "rule-based-baseline",
+    "version": "0.1.0",
+    "is_baseline": true
+  },
+  "dataset": {
+    "file": "failtrace-lab-v0.1.0.jsonl",
+    "fingerprint": "c5f17df8de4804bc"
+  },
+  "run": {
+    "utc": "2026-11-25T13:23:41+00:00",
+    "python": "3.14.6",
+    "platform": "Windows-11"
+  },
+  "splits": {
+    "validation": {
+      "n": 54,
+      "accuracy": 0.5925925925925926,
+      "accuracy_ci95": [
+        0.46296296296296297,
+        0.7222222222222222
+      ],
+      "macro_precision": 0.5059523809523809,
+      "macro_recall": 0.5666666666666667,
+      "macro_f1": 0.5152162652162652,
+      "macro_f1_ci95": [
+        0.4603238594369415,
+        0.5935828877005348
+      ],
+      "top3_accuracy": 0.6851851851851852,
+      "evidence": {
+        "precision": 0.8611111111111112,
+        "recall": 0.3522727272727273,
+        "f1": 0.5
+      },
+      "selective": {
+        "fault_incidents": 49,
+        "coverage": 0.673469387755102,
+        "selective_accuracy": 0.8181818181818182,
+        "false_abstention_rate": 0.326530612244898,
+        "healthy_incidents": 5,
+        "healthy_abstention_rate": 1.0
+      },
+      "per_class": {
+        "abstain": {
+          "precision": 0.23809523809523808,
+          "recall": 1.0,
+          "f1": 0.3846153846153846,
+          "support": 5
+        },
+        "db_connection_refused": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "db_migration_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "db_pool_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "dependency_incompatibility": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "dns_resolution_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "failed_health_check": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "incorrect_service_port": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "invalid_configuration": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "support": 5
+        },
+        "memory_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "missing_env_var": {
+          "precision": 0.8333333333333334,
+          "recall": 1.0,
+          "f1": 0.9090909090909091,
+          "support": 5
+        },
+        "network_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        },
+        "request_timeout": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 5
+        }
+      },
+      "confusion": {
+        "abstain": {
+          "abstain": 5
+        },
+        "db_connection_refused": {
+          "failed_health_check": 5
+        },
+        "db_migration_failure": {
+          "abstain": 5
+        },
+        "db_pool_exhaustion": {
+          "db_pool_exhaustion": 3
+        },
+        "dependency_incompatibility": {
+          "dependency_incompatibility": 5
+        },
+        "dns_resolution_failure": {
+          "dns_resolution_failure": 5
+        },
+        "incorrect_service_port": {
+          "abstain": 1
+        },
+        "invalid_configuration": {
+          "invalid_configuration": 4,
+          "missing_env_var": 1
+        },
+        "memory_exhaustion": {
+          "memory_exhaustion": 5
+        },
+        "missing_env_var": {
+          "missing_env_var": 5
+        },
+        "network_failure": {
+          "abstain": 5
+        },
+        "request_timeout": {
+          "abstain": 5
+        }
+      },
+      "latency_ms": {
+        "median": 11.79725000019971,
+        "max": 21.254500001305132
+      },
+      "predictions": [
+        {
+          "incident_id": "FTL-ORD-missing_table-009",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-010",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-014",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-006",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-007",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-012",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-006",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-008",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-000",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-003",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-004",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-011",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-002",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-006",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-012",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-000",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-005",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-000",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-005",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-008",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-011",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-005",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-002",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-003",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-006",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-014",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-001",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-007",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-014",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-007",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-011",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-009",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-013",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-004",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-006",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-009",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-008",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-000",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-005",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-011",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-012",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-014",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-012",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-005",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-006",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-000",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-003",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-005",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-010",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-002",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-005",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-006",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-012",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-000",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        }
+      ]
+    },
+    "test": {
+      "n": 43,
+      "accuracy": 0.6046511627906976,
+      "accuracy_ci95": [
+        0.46511627906976744,
+        0.7441860465116279
+      ],
+      "macro_precision": 0.5499999999999999,
+      "macro_recall": 0.6136363636363636,
+      "macro_f1": 0.5587301587301587,
+      "macro_f1_ci95": [
+        0.48012593467138925,
+        0.6323232323232324
+      ],
+      "top3_accuracy": 0.6976744186046512,
+      "evidence": {
+        "precision": 0.8666666666666667,
+        "recall": 0.3939393939393939,
+        "f1": 0.5416666666666666
+      },
+      "selective": {
+        "fault_incidents": 39,
+        "coverage": 0.6923076923076923,
+        "selective_accuracy": 0.8148148148148148,
+        "false_abstention_rate": 0.3076923076923077,
+        "healthy_incidents": 4,
+        "healthy_abstention_rate": 1.0
+      },
+      "per_class": {
+        "abstain": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "support": 4
+        },
+        "db_connection_refused": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "db_migration_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "db_pool_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "dependency_incompatibility": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "dns_resolution_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "failed_health_check": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "invalid_configuration": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 4
+        },
+        "memory_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 4
+        },
+        "missing_env_var": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "support": 4
+        },
+        "network_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "request_timeout": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        }
+      },
+      "confusion": {
+        "abstain": {
+          "abstain": 4
+        },
+        "db_connection_refused": {
+          "failed_health_check": 4
+        },
+        "db_migration_failure": {
+          "abstain": 4
+        },
+        "db_pool_exhaustion": {
+          "db_pool_exhaustion": 3
+        },
+        "dependency_incompatibility": {
+          "dependency_incompatibility": 4
+        },
+        "dns_resolution_failure": {
+          "dns_resolution_failure": 4
+        },
+        "invalid_configuration": {
+          "invalid_configuration": 3,
+          "missing_env_var": 1
+        },
+        "memory_exhaustion": {
+          "memory_exhaustion": 4
+        },
+        "missing_env_var": {
+          "missing_env_var": 4
+        },
+        "network_failure": {
+          "abstain": 4
+        },
+        "request_timeout": {
+          "abstain": 4
+        }
+      },
+      "latency_ms": {
+        "median": 10.836299999937182,
+        "max": 18.083999999362277
+      },
+      "predictions": [
+        {
+          "incident_id": "FTL-ORD-db_not_listening-002",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-005",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-010",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-013",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-009",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-013",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-008",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-013",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-006",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-004",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-006",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-000",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-001",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-000",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-002",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-008",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-000",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-004",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-005",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-008",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-000",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-005",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-008",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-013",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-004",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-007",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-013",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-002",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-005",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-010",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-000",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-004",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-011",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-013",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-009",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-011",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-002",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-006",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-012",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-007",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-008",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-004",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-010",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        }
+      ]
+    },
+    "test_ood": {
+      "n": 180,
+      "accuracy": 0.5277777777777778,
+      "accuracy_ci95": [
+        0.45555555555555555,
+        0.6055555555555555
+      ],
+      "macro_precision": 0.48519736842105265,
+      "macro_recall": 0.5277777777777778,
+      "macro_f1": 0.46965390930908174,
+      "macro_f1_ci95": [
+        0.4342116217116217,
+        0.5008691566831102
+      ],
+      "top3_accuracy": 0.6111111111111112,
+      "evidence": {
+        "precision": 0.8739495798319328,
+        "recall": 0.34551495016611294,
+        "f1": 0.49523809523809514
+      },
+      "selective": {
+        "fault_incidents": 165,
+        "coverage": 0.6303030303030303,
+        "selective_accuracy": 0.7692307692307693,
+        "false_abstention_rate": 0.36969696969696975,
+        "healthy_incidents": 15,
+        "healthy_abstention_rate": 1.0
+      },
+      "per_class": {
+        "abstain": {
+          "precision": 0.19736842105263158,
+          "recall": 1.0,
+          "f1": 0.32967032967032966,
+          "support": 15
+        },
+        "db_connection_refused": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "db_migration_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "db_pool_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "dependency_incompatibility": {
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104,
+          "support": 15
+        },
+        "dns_resolution_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "failed_health_check": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "incorrect_service_port": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "invalid_configuration": {
+          "precision": 1.0,
+          "recall": 0.4,
+          "f1": 0.5714285714285715,
+          "support": 15
+        },
+        "memory_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "missing_env_var": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692307692307693,
+          "support": 15
+        },
+        "network_failure": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        },
+        "request_timeout": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 15
+        }
+      },
+      "confusion": {
+        "abstain": {
+          "abstain": 15
+        },
+        "db_connection_refused": {
+          "failed_health_check": 15
+        },
+        "db_migration_failure": {
+          "abstain": 15
+        },
+        "db_pool_exhaustion": {
+          "db_pool_exhaustion": 15
+        },
+        "dependency_incompatibility": {
+          "dependency_incompatibility": 14,
+          "abstain": 1
+        },
+        "dns_resolution_failure": {
+          "dns_resolution_failure": 15
+        },
+        "incorrect_service_port": {
+          "abstain": 15
+        },
+        "invalid_configuration": {
+          "missing_env_var": 9,
+          "invalid_configuration": 6
+        },
+        "memory_exhaustion": {
+          "memory_exhaustion": 15
+        },
+        "missing_env_var": {
+          "missing_env_var": 15
+        },
+        "network_failure": {
+          "abstain": 15
+        },
+        "request_timeout": {
+          "abstain": 15
+        }
+      },
+      "latency_ms": {
+        "median": 13.165900000785768,
+        "max": 28.558300000440795
+      },
+      "predictions": [
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-000",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-001",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-002",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-003",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-004",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-005",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-006",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-007",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-008",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-009",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-010",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-011",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-012",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-013",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-pool_exhaustion-014",
+          "gold": "db_pool_exhaustion",
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-000",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-001",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-002",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-003",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-004",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-005",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-006",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-007",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-008",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-009",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-010",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-011",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-012",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-013",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_table-014",
+          "gold": "db_migration_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-000",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-001",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-002",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-003",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-004",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-005",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-006",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-007",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-008",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-009",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-010",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-011",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-012",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-013",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-db_not_listening-014",
+          "gold": "db_connection_refused",
+          "predicted": "failed_health_check",
+          "ranked": [
+            "failed_health_check",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-000",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-001",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-002",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-003",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-004",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-005",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-006",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-007",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-008",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-009",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-010",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-011",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-012",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-013",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dns_failure-014",
+          "gold": "dns_resolution_failure",
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "application_startup_failure",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-000",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-001",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-002",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-003",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-004",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-005",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-006",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-007",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-008",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-009",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-010",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-011",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-012",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-013",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-port_in_use-014",
+          "gold": "incorrect_service_port",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-000",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-001",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-002",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-003",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-004",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-005",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-006",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-007",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-008",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-009",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-010",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-011",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-012",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-013",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-upstream_timeout-014",
+          "gold": "request_timeout",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-000",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-001",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-002",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-003",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-004",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-005",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-006",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-007",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-008",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-009",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-010",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-011",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-012",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-013",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-connection_reset-014",
+          "gold": "network_failure",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-000",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-001",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-002",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-003",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-004",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-005",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-006",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-007",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-008",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-009",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-010",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-011",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-012",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-013",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-missing_env_var-014",
+          "gold": "missing_env_var",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-000",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-001",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-002",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-003",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-004",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-005",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-006",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-007",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-008",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-009",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-010",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-011",
+          "gold": "invalid_configuration",
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-012",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-013",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-invalid_config-014",
+          "gold": "invalid_configuration",
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-000",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-001",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-002",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-003",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-004",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-005",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-006",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-007",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-008",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-009",
+          "gold": "dependency_incompatibility",
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure",
+            "request_timeout",
+            "upstream_unavailable"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-010",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-011",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-012",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-013",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-dependency_mismatch-014",
+          "gold": "dependency_incompatibility",
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure",
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-000",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-001",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-002",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-003",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-004",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-005",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-006",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-007",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-008",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-009",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-010",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-011",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-012",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-013",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-memory_exhaustion-014",
+          "gold": "memory_exhaustion",
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-000",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-001",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-002",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-003",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-004",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-005",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-006",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-007",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-008",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": []
+        },
+        {
+          "incident_id": "FTL-INV-healthy-009",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-010",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-011",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-012",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-013",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        },
+        {
+          "incident_id": "FTL-INV-healthy-014",
+          "gold": "abstain",
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "$defs": {
+    "AdditionalRootCause": {
+      "additionalProperties": false,
+      "description": "A second, independent root cause in a multi-fault incident.",
+      "properties": {
+        "category": {
+          "title": "Category",
+          "type": "string"
+        },
+        "root_cause": {
+          "title": "Root Cause",
+          "type": "string"
+        },
+        "supporting_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Supporting Evidence",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "root_cause",
+        "supporting_evidence"
+      ],
+      "title": "AdditionalRootCause",
+      "type": "object"
+    },
+    "EventRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "file": {
+          "title": "File",
+          "type": "string"
+        },
+        "line_start": {
+          "title": "Line Start",
+          "type": "integer"
+        },
+        "line_end": {
+          "title": "Line End",
+          "type": "integer"
+        },
+        "timestamp": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Timestamp"
+        },
+        "available_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "When this evidence reached the investigation (DTM)",
+          "title": "Available At"
+        },
+        "service": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Service"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Severity"
+        },
+        "error_class": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Error Class"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "occurrence_count": {
+          "title": "Occurrence Count",
+          "type": "integer"
+        },
+        "gold_role": {
+          "enum": [
+            "root",
+            "effect",
+            "adversarial",
+            "distractor",
+            "background"
+          ],
+          "title": "Gold Role",
+          "type": "string"
+        },
+        "gold_fault": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Index of the injected fault (root/effect events)",
+          "title": "Gold Fault"
+        }
+      },
+      "required": [
+        "event_id",
+        "file",
+        "line_start",
+        "line_end",
+        "timestamp",
+        "available_at",
+        "service",
+        "severity",
+        "error_class",
+        "message",
+        "occurrence_count",
+        "gold_role"
+      ],
+      "title": "EventRecord",
+      "type": "object"
+    },
+    "EvidenceCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "title": "Artifact",
+          "type": "string"
+        },
+        "cost": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "minutes, effort (1-5), privacy (0-1), operational (0-1)",
+          "title": "Cost",
+          "type": "object"
+        }
+      },
+      "required": [
+        "artifact",
+        "cost"
+      ],
+      "title": "EvidenceCandidate",
+      "type": "object"
+    },
+    "GenerationChoice": {
+      "additionalProperties": false,
+      "description": "Which phrasing / fault-variant option the lab drew (side channel; never in log text).",
+      "properties": {
+        "kind": {
+          "enum": [
+            "pick",
+            "variant"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "site": {
+          "description": "Lab function and line that made the choice",
+          "title": "Site",
+          "type": "string"
+        },
+        "index": {
+          "description": "Index within the full option list",
+          "minimum": 0,
+          "title": "Index",
+          "type": "integer"
+        },
+        "options": {
+          "minimum": 1,
+          "title": "Options",
+          "type": "integer"
+        },
+        "line": {
+          "description": "Index of the log line written right after the choice",
+          "minimum": 0,
+          "title": "Line",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "site",
+        "index",
+        "options",
+        "line"
+      ],
+      "title": "GenerationChoice",
+      "type": "object"
+    },
+    "PropagationEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        },
+        "relationship": {
+          "const": "causes",
+          "title": "Relationship",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target",
+        "relationship"
+      ],
+      "title": "PropagationEdge",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "const": "failtrace-lab",
+          "title": "Source",
+          "type": "string"
+        },
+        "generator_version": {
+          "title": "Generator Version",
+          "type": "string"
+        },
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "seed": {
+          "title": "Seed",
+          "type": "integer"
+        },
+        "run": {
+          "title": "Run",
+          "type": "integer"
+        },
+        "host_platform": {
+          "title": "Host Platform",
+          "type": "string"
+        },
+        "python": {
+          "title": "Python",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "generator_version",
+        "method",
+        "seed",
+        "run",
+        "host_platform",
+        "python"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "SourceFile": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "text": {
+          "description": "Log text as an investigator would upload it",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "text"
+      ],
+      "title": "SourceFile",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "incident_id": {
+      "title": "Incident Id",
+      "type": "string"
+    },
+    "family_id": {
+      "description": "All records of one family always share a split",
+      "title": "Family Id",
+      "type": "string"
+    },
+    "subset": {
+      "default": "standard",
+      "description": "standard | multi_fault | incomplete (root lines removed) | adversarial (false-claim text)",
+      "enum": [
+        "standard",
+        "multi_fault",
+        "incomplete",
+        "adversarial"
+      ],
+      "title": "Subset",
+      "type": "string"
+    },
+    "derived_from": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Base incident of an incomplete variant",
+      "title": "Derived From"
+    },
+    "system": {
+      "title": "System",
+      "type": "string"
+    },
+    "format_variant": {
+      "default": "default",
+      "title": "Format Variant",
+      "type": "string"
+    },
+    "vocabulary": {
+      "default": "seen",
+      "description": "Phrasing/exception-variant pool (held-out system uses 'heldout')",
+      "enum": [
+        "seen",
+        "heldout"
+      ],
+      "title": "Vocabulary",
+      "type": "string"
+    },
+    "scenario": {
+      "title": "Scenario",
+      "type": "string"
+    },
+    "designation": {
+      "enum": [
+        "real",
+        "simulated",
+        "synthetic"
+      ],
+      "title": "Designation",
+      "type": "string"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "license": {
+      "title": "License",
+      "type": "string"
+    },
+    "environment": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Environment",
+      "type": "object"
+    },
+    "incident_onset": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Incident Onset"
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/SourceFile"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/EventRecord"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "root_cause": {
+      "title": "Root Cause",
+      "type": "string"
+    },
+    "root_cause_category": {
+      "description": "Primary (earliest) root cause; 'unknown' for healthy incidents",
+      "title": "Root Cause Category",
+      "type": "string"
+    },
+    "supporting_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supporting Evidence",
+      "type": "array"
+    },
+    "additional_root_causes": {
+      "items": {
+        "$ref": "#/$defs/AdditionalRootCause"
+      },
+      "title": "Additional Root Causes",
+      "type": "array"
+    },
+    "adversarial_claim": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "False category claimed by injected text (adversarial subset)",
+      "title": "Adversarial Claim"
+    },
+    "evidence_complete": {
+      "default": true,
+      "description": "False when the evidence for the true cause was removed",
+      "title": "Evidence Complete",
+      "type": "boolean"
+    },
+    "contradictory_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contradictory Evidence",
+      "type": "array"
+    },
+    "alternative_hypotheses": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Alternative Hypotheses",
+      "type": "array"
+    },
+    "failure_propagation": {
+      "items": {
+        "$ref": "#/$defs/PropagationEdge"
+      },
+      "title": "Failure Propagation",
+      "type": "array"
+    },
+    "missing_evidence_candidates": {
+      "items": {
+        "$ref": "#/$defs/EvidenceCandidate"
+      },
+      "title": "Missing Evidence Candidates",
+      "type": "array"
+    },
+    "remediation": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Remediation",
+      "type": "array"
+    },
+    "generation_choices": {
+      "description": "Lab phrasing/variant choices (v0.5+); for shift-simulation folds only",
+      "items": {
+        "$ref": "#/$defs/GenerationChoice"
+      },
+      "title": "Generation Choices",
+      "type": "array"
+    },
+    "verification_outcome": {
+      "enum": [
+        "not_run",
+        "sandbox_verified",
+        "sandbox_failed"
+      ],
+      "title": "Verification Outcome",
+      "type": "string"
+    },
+    "annotation_confidence": {
+      "enum": [
+        "by_construction",
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Annotation Confidence",
+      "type": "string"
+    },
+    "abstain": {
+      "description": "Expected behaviour is to abstain: healthy incidents and incomplete evidence",
+      "title": "Abstain",
+      "type": "boolean"
+    },
+    "split": {
+      "anyOf": [
+        {
+          "enum": [
+            "train",
+            "validation",
+            "test",
+            "test_ood"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Split"
+    }
+  },
+  "required": [
+    "incident_id",
+    "family_id",
+    "system",
+    "scenario",
+    "designation",
+    "provenance",
+    "license",
+    "environment",
+    "incident_onset",
+    "files",
+    "events",
+    "root_cause",
+    "root_cause_category",
+    "supporting_evidence",
+    "contradictory_evidence",
+    "alternative_hypotheses",
+    "failure_propagation",
+    "missing_evidence_candidates",
+    "remediation",
+    "verification_outcome",
+    "annotation_confidence",
+    "abstain"
+  ],
+  "title": "IncidentRecord",
+  "type": "object"
+}

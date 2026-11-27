@@ -1,0 +1,9 @@
+﻿
+{'event': 'config', 'run': 'failtrace-slm-v0.1', 'started_utc': '2026-11-26T11:39:31+00:00', 'model': 
+'Qwen/Qwen2.5-Coder-1.5B-Instruct', 'revision': '2e1fd397ee46e1388853d2af2c993145b0f1098a', 'max_seq': 1024, 'lora': 
+{'r': 16, 'lora_alpha': 32, 'lora_dropout': 0.05, 'target_modules': ['q_proj', 'k_proj', 'v_proj', 'o_proj', 
+'gate_proj', 'up_proj', 'down_proj']}, 'quant': 'nf4 double-quant bf16-compute', 'optimizer': 'PagedAdamW8bit', 'lr': 
+0.0002, 'schedule': 'cosine', 'warmup_steps': 10, 'batch_size': 1, 'grad_accum': 8, 'epochs': 2.0, 'optimizer_steps': 
+288, 'seed': 13, 'train_examples': 1152, 'validation_examples': 255, 'train_sha256': 
+'59497067a6f771fe3617cdf9bc6e05d43513bf405186254e2daa0cf08879fc7b', 'loss': 'answer tokens only', 'smoke': False}
+{'event': 'eval', 'step': 0, 'val_loss': 0.4427}

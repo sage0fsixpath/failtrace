@@ -1,0 +1,18 @@
+# FailTrace-SLM training environment (Python 3.12; separate from the backend's Python 3.14 venv).
+#
+#   py -3.12 -m venv training\.venv
+#   training\.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   training\.venv\Scripts\python -m pip install -r training\requirements-train.txt
+#   training\.venv\Scripts\python training\check_gpu.py
+#
+# PyTorch's CUDA wheels bundle the CUDA runtime; only the NVIDIA driver is needed (no CUDA toolkit).
+# Unsloth is not used: its Windows support is unreliable. Plain PEFT + bitsandbytes covers QLoRA.
+transformers>=4.46
+peft>=0.13
+bitsandbytes>=0.45
+accelerate>=1.0
+datasets>=3.0
+safetensors
+sentencepiece
+numpy
+scikit-learn

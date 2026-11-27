@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "backend",
+      "runtimeExecutable": "G:\\fde project\\backend\\.venv\\Scripts\\uvicorn.exe",
+      "runtimeArgs": ["app.main:app", "--app-dir", "G:\\fde project\\backend", "--port", "8000"],
+      "cwd": "G:\\fde project\\backend",
+      "port": 8000
+    },
+    {
+      "name": "backend-slm",
+      "runtimeExecutable": "powershell.exe",
+      "runtimeArgs": ["-NoProfile", "-Command", "$env:FAILTRACE_INFERENCE_BACKEND='hf_local'; & 'G:\\fde project\\backend\\.venv\\Scripts\\uvicorn.exe' app.main:app --app-dir 'G:\\fde project\\backend' --port 8000"],
+      "cwd": "G:\\fde project\\backend",
+      "port": 8000
+    },
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "G:\\fde project\\frontend", "run", "dev"],
+      "cwd": "G:\\fde project\\frontend",
+      "port": 3000
+    }
+  ]
+}

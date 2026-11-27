@@ -1,0 +1,148 @@
+{
+  "dataset": {
+    "file": "failtrace-lab-v0.6.0.jsonl",
+    "fingerprint": "1a7f3d9783a8971f"
+  },
+  "budget": 3,
+  "start_ranking": "rule-based-baseline 0.2.0 with its gate; or FailTrace-SLM v0.1 (+slm_belief)",
+  "responder": "lab discriminator table, noise-free (see module docstring)",
+  "run_utc": "2026-11-27T12:53:12+00:00",
+  "splits": {
+    "test": {
+      "incidents": 31,
+      "top_correct_before_any_request": 0.0,
+      "top_correct_before_any_request_slm_belief": 0.0967741935483871,
+      "med": {
+        "n": 31,
+        "top_correct": 0.12903225806451613,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0967741935483871,
+        "requests_mean": 2.806451612903226,
+        "cost_mean": 0.31451612903225806,
+        "cost_per_confident_correct": null
+      },
+      "entropy_only": {
+        "n": 31,
+        "top_correct": 0.22580645161290322,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0967741935483871,
+        "requests_mean": 2.806451612903226,
+        "cost_mean": 0.577741935483871,
+        "cost_per_confident_correct": null
+      },
+      "random": {
+        "n": 31,
+        "top_correct": 0.1935483870967742,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.7046774193548387,
+        "cost_per_confident_correct": null
+      },
+      "checklist": {
+        "n": 31,
+        "top_correct": 0.22580645161290322,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0967741935483871,
+        "requests_mean": 2.806451612903226,
+        "cost_mean": 0.2225806451612903,
+        "cost_per_confident_correct": null
+      },
+      "slm_missing": {
+        "n": 31,
+        "top_correct": 0.45161290322580644,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0967741935483871,
+        "requests_mean": 2.806451612903226,
+        "cost_mean": 0.41016129032258064,
+        "cost_per_confident_correct": null
+      },
+      "med+slm_belief": {
+        "n": 31,
+        "top_correct": 0.45161290322580644,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.3251612903225807,
+        "cost_per_confident_correct": null
+      },
+      "slm_missing+slm_belief": {
+        "n": 31,
+        "top_correct": 0.5483870967741935,
+        "confident_and_correct": 0.0967741935483871,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.47403225806451615,
+        "cost_per_confident_correct": 4.898333333333333
+      }
+    },
+    "test_ood": {
+      "incidents": 110,
+      "top_correct_before_any_request": 0.0,
+      "top_correct_before_any_request_slm_belief": 0.06363636363636363,
+      "med": {
+        "n": 110,
+        "top_correct": 0.2727272727272727,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.31636363636363635,
+        "cost_per_confident_correct": null
+      },
+      "entropy_only": {
+        "n": 110,
+        "top_correct": 0.45454545454545453,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.7427272727272728,
+        "cost_per_confident_correct": null
+      },
+      "random": {
+        "n": 110,
+        "top_correct": 0.17272727272727273,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.7395454545454545,
+        "cost_per_confident_correct": null
+      },
+      "checklist": {
+        "n": 110,
+        "top_correct": 0.2727272727272727,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.24,
+        "cost_per_confident_correct": null
+      },
+      "slm_missing": {
+        "n": 110,
+        "top_correct": 0.6181818181818182,
+        "confident_and_correct": 0.05454545454545454,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.4939090909090909,
+        "cost_per_confident_correct": 9.055
+      },
+      "med+slm_belief": {
+        "n": 110,
+        "top_correct": 0.33636363636363636,
+        "confident_and_correct": 0.0,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.32563636363636367,
+        "cost_per_confident_correct": null
+      },
+      "slm_missing+slm_belief": {
+        "n": 110,
+        "top_correct": 0.6,
+        "confident_and_correct": 0.05454545454545454,
+        "confident_but_wrong": 0.0,
+        "requests_mean": 3,
+        "cost_mean": 0.4939090909090909,
+        "cost_per_confident_correct": 9.055
+      }
+    }
+  }
+}

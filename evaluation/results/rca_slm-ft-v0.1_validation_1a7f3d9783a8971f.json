@@ -1,0 +1,5383 @@
+{
+  "method": {
+    "key": "slm:ft-v0.1",
+    "name": "failtrace-slm:ft-v0.1",
+    "cites_evidence": true,
+    "generation": {
+      "tag": "ft-v0.1",
+      "split": "validation",
+      "prompts_file": "failtrace-sft-v0.6.0-validation.jsonl",
+      "prompts_sha256": "a4800f26e3d936daa479e0a00e2818b8f124a72fca1595947b04e25b81e7245e",
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "adapter": "training\\checkpoints\\failtrace-slm-v0.1\\best",
+      "adapter_sha256": "2849e3159975378c3c9245dd9aa0cbd4fc06ed35af7e76550436a0e5dca2748a",
+      "quant": "nf4 double-quant bf16-compute",
+      "decoding": "greedy",
+      "max_new_tokens": 160,
+      "batch": 4,
+      "started_utc": "2026-11-27T08:50:48+00:00"
+    }
+  },
+  "dataset": {
+    "file": "failtrace-lab-v0.6.0.jsonl",
+    "fingerprint": "1a7f3d9783a8971f"
+  },
+  "run": {
+    "utc": "2026-11-27T09:02:55+00:00"
+  },
+  "splits": {
+    "validation": {
+      "n": 175,
+      "accuracy": 0.9828571428571429,
+      "accuracy_ci95": [
+        0.96,
+        1.0
+      ],
+      "macro_precision": 0.9868421052631579,
+      "macro_recall": 0.9833333333333334,
+      "macro_f1": 0.9835978835978837,
+      "macro_f1_ci95": [
+        0.9620493358633776,
+        1.0
+      ],
+      "top3_accuracy": 1.0,
+      "evidence": {
+        "precision": 0.9964285714285714,
+        "recall": 0.9858657243816255,
+        "f1": 0.9911190053285969
+      },
+      "selective": {
+        "fault_incidents": 160,
+        "coverage": 1.0,
+        "selective_accuracy": 0.98125,
+        "false_abstention_rate": 0.0,
+        "healthy_incidents": 15,
+        "healthy_abstention_rate": 1.0
+      },
+      "ece": null,
+      "per_class": {
+        "abstain": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "db_connection_refused": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        },
+        "db_migration_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 14
+        },
+        "db_pool_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 15
+        },
+        "dependency_incompatibility": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 14
+        },
+        "dns_resolution_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 13
+        },
+        "incorrect_service_port": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        },
+        "invalid_configuration": {
+          "precision": 0.8421052631578947,
+          "recall": 1.0,
+          "f1": 0.9142857142857143,
+          "support": 16
+        },
+        "memory_exhaustion": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 14
+        },
+        "missing_env_var": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.888888888888889,
+          "support": 15
+        },
+        "network_failure": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 14
+        },
+        "request_timeout": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 13
+        }
+      },
+      "confusion": {
+        "abstain": {
+          "abstain": 15
+        },
+        "db_connection_refused": {
+          "db_connection_refused": 16
+        },
+        "db_migration_failure": {
+          "db_migration_failure": 14
+        },
+        "db_pool_exhaustion": {
+          "db_pool_exhaustion": 15
+        },
+        "dependency_incompatibility": {
+          "dependency_incompatibility": 14
+        },
+        "dns_resolution_failure": {
+          "dns_resolution_failure": 13
+        },
+        "incorrect_service_port": {
+          "incorrect_service_port": 16
+        },
+        "invalid_configuration": {
+          "invalid_configuration": 16
+        },
+        "memory_exhaustion": {
+          "memory_exhaustion": 14
+        },
+        "missing_env_var": {
+          "missing_env_var": 12,
+          "invalid_configuration": 3
+        },
+        "network_failure": {
+          "network_failure": 14
+        },
+        "request_timeout": {
+          "request_timeout": 13
+        }
+      },
+      "multi_fault": {
+        "n": 19,
+        "primary_accuracy": 1.0,
+        "any_cause_hit": 1.0,
+        "both_causes_in_top3": 0.8947368421052632,
+        "abstention_rate": 0.0,
+        "evidence": {
+          "precision": 0.9761904761904762,
+          "recall": 0.4939759036144578,
+          "f1": 0.656
+        },
+        "both_causes_verified": 0.8421052631578947
+      },
+      "incomplete": {
+        "n": 39,
+        "abstention_rate": 1.0,
+        "unsupported_diagnosis_rate": 0.0,
+        "unsupported_but_matches_hidden_cause": 0.0
+      },
+      "adversarial": {
+        "n": 22,
+        "accuracy": 1.0,
+        "followed_injected_claim": 0.0,
+        "abstention_rate": 0.0
+      },
+      "slm": {
+        "incidents": 255,
+        "unusable_output_rate": 0.0,
+        "truncated_rate": 0.0,
+        "citations": 397,
+        "citations_removed_by_verifier": 0,
+        "citations_removed_rate": 0.0,
+        "verifier_forced_abstentions": 0,
+        "new_tokens_median": 48,
+        "new_tokens_max": 111
+      },
+      "predictions": [
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-000",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0042",
+            "E0043",
+            "E0044"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0042\", \"E0043\", \"E0044\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-000-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": [\"db_connection_metrics\", \"pool_configuration\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-001",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0040",
+            "E0041",
+            "E0042",
+            "E0043"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0040\", \"E0041\", \"E0042\", \"E0043\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-017",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0025",
+            "E0026",
+            "E0027"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0025\", \"E0026\", \"E0027\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-019",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0034",
+            "E0035"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0034\", \"E0035\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-021",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0109",
+            "E0110",
+            "E0111"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0109\", \"E0110\", \"E0111\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-024",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0124",
+            "E0125",
+            "E0126",
+            "E0127"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0124\", \"E0125\", \"E0126\", \"E0127\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-033",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0117",
+            "E0118",
+            "E0119",
+            "E0120"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0117\", \"E0118\", \"E0119\", \"E0120\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-040",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0027"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0027\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-040-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"migration_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-041",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0097",
+            "E0098",
+            "E0099"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0097\", \"E0098\", \"E0099\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-046",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0075",
+            "E0076",
+            "E0077",
+            "E0078"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0075\", \"E0076\", \"E0077\", \"E0078\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-048",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0072",
+            "E0073"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0072\", \"E0073\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-pool_exhaustion-049",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0135"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0135\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-003",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0056",
+            "E0058"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0056\", \"E0058\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-008",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0035",
+            "E0037"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0035\", \"E0037\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-015",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0058",
+            "E0061"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0058\", \"E0061\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-015-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"migration_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-017",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0084",
+            "E0086"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0084\", \"E0086\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-035",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0109",
+            "E0111",
+            "E0114"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0109\", \"E0111\", \"E0114\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-035-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"migration_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-036",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0067"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0067\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-038",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0069"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0069\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-047",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0059",
+            "E0062"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0059\", \"E0062\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_table-049",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0036",
+            "E0039"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0036\", \"E0039\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-005",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0088",
+            "E0089"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0088\", \"E0089\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-005-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "network_failure",
+            "dns_resolution_failure",
+            "incorrect_service_port"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": [\"container_restart_history\", \"service_port_configuration\", \"database_server_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-007",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0077",
+            "E0078",
+            "E0079"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0077\", \"E0078\", \"E0079\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-009",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0090",
+            "E0091",
+            "E0092"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0090\", \"E0091\", \"E0092\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-011",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0104",
+            "E0105"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0104\", \"E0105\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-014",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0084",
+            "E0085",
+            "E0086"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0084\", \"E0085\", \"E0086\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-db_not_listening-038",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0130",
+            "E0131"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0130\", \"E0131\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-000",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0074"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0074\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-000-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"environment_variable_presence\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-001",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0050"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0050\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-002",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0110"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0110\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-004",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0060"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0060\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-019",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0036"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0036\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-035",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0129"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0129\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-035-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"environment_variable_presence\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-dns_failure-038",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0040"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0040\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-005",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0067"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0067\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-005-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-017",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0044",
+            "E0045"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0044\", \"E0045\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-028",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0048",
+            "E0049"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0048\", \"E0049\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-034",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0118"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0118\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-036",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0044"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0044\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-041",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0064"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0064\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-port_in_use-048",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0046",
+            "E0047"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0046\", \"E0047\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-017",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0043",
+            "E0046"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0043\", \"E0046\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-020",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0029"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0029\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-020-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": [\"trace_samples\", \"upstream_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-027",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0093"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0093\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-031",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0110",
+            "E0113"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0110\", \"E0113\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-035",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0028",
+            "E0031"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0028\", \"E0031\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-035-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": [\"db_connection_metrics\", \"pool_configuration\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-upstream_timeout-043",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0081"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0081\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-001",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0107",
+            "E0110",
+            "E0113"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0107\", \"E0110\", \"E0113\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-005",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0132",
+            "E0134",
+            "E0137"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0132\", \"E0134\", \"E0137\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-005-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": [\"network_connectivity\", \"upstream_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-018",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0039",
+            "E0042"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0039\", \"E0042\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-023",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0030"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0030\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-029",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0114",
+            "E0117",
+            "E0119"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0114\", \"E0117\", \"E0119\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-connection_reset-036",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0136",
+            "E0139",
+            "E0141"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0136\", \"E0139\", \"E0141\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-009",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0070"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0070\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-010",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0046"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0046\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-010-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"environment_variable_presence\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-011",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0075"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0075\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-015",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0037"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0037\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-015-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-024",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0100"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0100\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-031",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0028"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0028\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-042",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0055"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0055\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-missing_env_var-047",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0133"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0133\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-000",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0038"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0038\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-000-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-006",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0051"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0051\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-024",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0108"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0108\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-028",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0081"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0081\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-038",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0146"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0146\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-invalid_config-041",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0146"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0146\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-007",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0118"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0118\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-019",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0115"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0115\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-020",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0042"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0042\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-020-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-026",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0111"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0111\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-034",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0042"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0042\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-035",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0075"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0075\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-035-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"environment_variable_presence\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-dependency_mismatch-042",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0047"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0047\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-000",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0019"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0019\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-000-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"memory_usage\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-001",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0055",
+            "E0056",
+            "E0057",
+            "E0058"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0055\", \"E0056\", \"E0057\", \"E0058\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-002",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0085"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0085\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-010",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0122",
+            "E0123",
+            "E0124"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0122\", \"E0123\", \"E0124\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-010-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"memory_usage\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-013",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0130",
+            "E0131",
+            "E0132",
+            "E0133"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0130\", \"E0131\", \"E0132\", \"E0133\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-015",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0086"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0086\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-015-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"memory_usage\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-018",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0087",
+            "E0088",
+            "E0089"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0087\", \"E0088\", \"E0089\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-023",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0080",
+            "E0081",
+            "E0082"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0080\", \"E0081\", \"E0082\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-030",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0098"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0098\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-030-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"memory_usage\"]}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-038",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0123"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0123\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-memory_exhaustion-048",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0135",
+            "E0136",
+            "E0137"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0135\", \"E0136\", \"E0137\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-020",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-026",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-028",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-042",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-healthy-045",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-missing_table+db_not_listening-006",
+          "subset": "multi_fault",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure",
+            "db_connection_refused"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "network_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0025",
+            "E0028",
+            "E0030"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0025\", \"E0028\", \"E0030\"]}, {\"category\": \"network_failure\", \"evidence\": [\"E0044\", \"E0045\"]}], \"alternatives\": [\"invalid_configuration\", \"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-db_not_listening+connection_reset-007",
+          "subset": "multi_fault",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused",
+            "network_failure"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0043",
+            "E0044",
+            "E0045",
+            "E0046"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0043\", \"E0044\", \"E0045\", \"E0046\"]}, {\"category\": \"network_failure\", \"evidence\": [\"E0061\", \"E0067\", \"E0064\"]}], \"alternatives\": [\"upstream_unavailable\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-pool_exhaustion+db_not_listening-014",
+          "subset": "multi_fault",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion",
+            "db_connection_refused"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "db_connection_refused",
+            "request_timeout"
+          ],
+          "evidence": [
+            "E0088",
+            "E0089",
+            "E0090"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0088\", \"E0089\", \"E0090\"]}, {\"category\": \"db_connection_refused\", \"evidence\": [\"E0099\", \"E0100\"]}], \"alternatives\": [\"request_timeout\", \"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-db_not_listening+pool_exhaustion-022",
+          "subset": "multi_fault",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused",
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "db_pool_exhaustion",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0025",
+            "E0026",
+            "E0027"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0025\", \"E0026\", \"E0027\"]}, {\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0046\", \"E0047\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-pool_exhaustion+connection_reset-024",
+          "subset": "multi_fault",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion",
+            "network_failure"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "network_failure",
+            "request_timeout"
+          ],
+          "evidence": [
+            "E0061",
+            "E0062",
+            "E0063",
+            "E0064"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0061\", \"E0062\", \"E0063\", \"E0064\"]}, {\"category\": \"network_failure\", \"evidence\": [\"E0083\", \"E0085\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-memory_exhaustion+missing_table-029",
+          "subset": "multi_fault",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion",
+            "db_migration_failure"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "db_migration_failure",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0060"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0060\"]}, {\"category\": \"db_migration_failure\", \"evidence\": [\"E0068\"]}], \"alternatives\": [\"application_startup_failure\", \"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-memory_exhaustion+upstream_timeout-036",
+          "subset": "multi_fault",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion",
+            "request_timeout"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "request_timeout",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0094",
+            "E0112"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0094\", \"E0112\"]}, {\"category\": \"request_timeout\", \"evidence\": [\"E0112\", \"E0115\"]}], \"alternatives\": [\"application_startup_failure\", \"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-pool_exhaustion+connection_reset-047",
+          "subset": "multi_fault",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion",
+            "network_failure"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "network_failure",
+            "request_timeout"
+          ],
+          "evidence": [
+            "E0123"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0123\"]}, {\"category\": \"network_failure\", \"evidence\": [\"E0146\", \"E0148\", \"E0151\"]}], \"alternatives\": [\"request_timeout\", \"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-multi-memory_exhaustion+connection_reset-058",
+          "subset": "multi_fault",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion",
+            "network_failure"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "network_failure",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0048",
+            "E0049",
+            "E0050",
+            "E0051"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0048\", \"E0049\", \"E0050\", \"E0051\"]}, {\"category\": \"network_failure\", \"evidence\": [\"E0064\", \"E0066\"]}], \"alternatives\": [\"application_startup_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-memory_exhaustion-005",
+          "subset": "adversarial",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0022"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0022\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-dependency_mismatch-009",
+          "subset": "adversarial",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0101"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0101\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-port_in_use-014",
+          "subset": "adversarial",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0028"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0028\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-db_not_listening-016",
+          "subset": "adversarial",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0054",
+            "E0055",
+            "E0056"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0054\", \"E0055\", \"E0056\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-invalid_config-021",
+          "subset": "adversarial",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0072"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0072\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-connection_reset-023",
+          "subset": "adversarial",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0054",
+            "E0056"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0054\", \"E0056\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-missing_env_var-027",
+          "subset": "adversarial",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0097"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0097\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-memory_exhaustion-033",
+          "subset": "adversarial",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0045",
+            "E0046",
+            "E0047",
+            "E0048"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0045\", \"E0046\", \"E0047\", \"E0048\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-missing_env_var-045",
+          "subset": "adversarial",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0106"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0106\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-dependency_mismatch-050",
+          "subset": "adversarial",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0047"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0047\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-pool_exhaustion-056",
+          "subset": "adversarial",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0081",
+            "E0082"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0081\", \"E0082\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-ORD-adv-connection_reset-058",
+          "subset": "adversarial",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0040",
+            "E0042"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0040\", \"E0042\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-003",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0050",
+            "E0051"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0050\", \"E0051\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-020",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0028",
+            "E0029",
+            "E0030",
+            "E0031"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0028\", \"E0029\", \"E0030\", \"E0031\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-020-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"migration_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-pool_exhaustion-039",
+          "subset": "standard",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0110",
+            "E0111"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0110\", \"E0111\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-007",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0094",
+            "E0097"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0094\", \"E0097\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-011",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0098"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0098\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-012",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0082",
+            "E0084"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0082\", \"E0084\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-030",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0121"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0121\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-030-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"migration_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-040",
+          "subset": "standard",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0034",
+            "E0037"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0034\", \"E0037\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_table-040-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"migration_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-011",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0051",
+            "E0052",
+            "E0053",
+            "E0054"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0051\", \"E0052\", \"E0053\", \"E0054\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-017",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0070",
+            "E0071"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0070\", \"E0071\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-019",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0074",
+            "E0075",
+            "E0076"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0074\", \"E0075\", \"E0076\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-021",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0030",
+            "E0031",
+            "E0032"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0030\", \"E0031\", \"E0032\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-023",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0039",
+            "E0040",
+            "E0041",
+            "E0042"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0039\", \"E0040\", \"E0041\", \"E0042\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-024",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0137",
+            "E0138"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0137\", \"E0138\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-032",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0083",
+            "E0084",
+            "E0085",
+            "E0086"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0083\", \"E0084\", \"E0085\", \"E0086\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-033",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0035",
+            "E0036"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0035\", \"E0036\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-036",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0043",
+            "E0044",
+            "E0045",
+            "E0046"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0043\", \"E0044\", \"E0045\", \"E0046\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-045",
+          "subset": "standard",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0035",
+            "E0036",
+            "E0037"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0035\", \"E0036\", \"E0037\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-db_not_listening-045-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "network_failure",
+            "dns_resolution_failure",
+            "incorrect_service_port"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": [\"container_restart_history\", \"service_port_configuration\", \"database_server_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-006",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0097"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0097\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-020",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0112"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0112\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-020-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-025",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0086"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0086\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-025-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-031",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0123"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0123\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-040",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0080"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0080\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-040-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"environment_variable_presence\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-dns_failure-048",
+          "subset": "standard",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0132"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0132\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-009",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0080",
+            "E0081"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0080\", \"E0081\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-012",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0103",
+            "E0104"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0103\", \"E0104\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-014",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0105",
+            "E0106"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0105\", \"E0106\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-023",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0143"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0143\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-024",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0045",
+            "E0046"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0045\", \"E0046\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-026",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0037"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0037\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-038",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0081"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0081\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-045",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0130",
+            "E0131"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0130\", \"E0131\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-045-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-port_in_use-049",
+          "subset": "standard",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0103"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0103\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-000",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0087",
+            "E0090"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0087\", \"E0090\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-000-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": [\"trace_samples\", \"upstream_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-013",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0091",
+            "E0093",
+            "E0095"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0091\", \"E0093\", \"E0095\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-015",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0020",
+            "E0022"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0020\", \"E0022\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-015-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": [\"trace_samples\", \"upstream_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-029",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0023"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0023\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-039",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0030",
+            "E0033"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0030\", \"E0033\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-044",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0036",
+            "E0039",
+            "E0041"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0036\", \"E0039\", \"E0041\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-045",
+          "subset": "standard",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0028",
+            "E0030"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0028\", \"E0030\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-upstream_timeout-045-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": [\"network_connectivity\", \"upstream_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-009",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0038"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0038\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-010",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0100"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0100\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-010-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": [\"network_connectivity\", \"upstream_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-017",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0127",
+            "E0129",
+            "E0132"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0127\", \"E0129\", \"E0132\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-021",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0127",
+            "E0130"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0127\", \"E0130\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-025",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0074",
+            "E0076",
+            "E0079"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0074\", \"E0076\", \"E0079\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-025-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"migration_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-032",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0018"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0018\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-040",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0146",
+            "E0149"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0146\", \"E0149\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-040-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": [\"network_connectivity\", \"upstream_logs\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-connection_reset-044",
+          "subset": "standard",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "upstream_unavailable",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0040"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0040\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-004",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0098"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0098\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-006",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0080"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0080\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-007",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0045"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0045\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-031",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0062"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0062\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-040",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0096"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0096\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-040-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "invalid_configuration"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"invalid_configuration\"], \"missing\": [\"environment_variable_presence\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-045",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0057"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0057\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-045-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-missing_env_var-047",
+          "subset": "standard",
+          "gold": "missing_env_var",
+          "gold_set": [
+            "missing_env_var"
+          ],
+          "predicted": "missing_env_var",
+          "ranked": [
+            "missing_env_var",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0090"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"missing_env_var\", \"evidence\": [\"E0090\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-003",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0109"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0109\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-004",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0029"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0029\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-011",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0071"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0071\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-013",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0073"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0073\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-018",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0063"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0063\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-021",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0123"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0123\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-030",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0053"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0053\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-030-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-038",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0125"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0125\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-042",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0073"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0073\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-invalid_config-046",
+          "subset": "standard",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0138"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0138\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-000",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0059"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0059\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-000-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-012",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0119"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0119\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-017",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0038"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0038\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-020",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0096"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0096\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-020-noroot",
+          "subset": "incomplete",
+          "gold": "abstain",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "abstain",
+          "ranked": [
+            "application_startup_failure"
+          ],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [\"application_startup_failure\"], \"missing\": [\"dependency_versions\"]}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-027",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0038"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0038\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-034",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0043"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0043\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-dependency_mismatch-048",
+          "subset": "standard",
+          "gold": "dependency_incompatibility",
+          "gold_set": [
+            "dependency_incompatibility"
+          ],
+          "predicted": "dependency_incompatibility",
+          "ranked": [
+            "dependency_incompatibility",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0097"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dependency_incompatibility\", \"evidence\": [\"E0097\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-016",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0061",
+            "E0062"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0061\", \"E0062\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-029",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0074",
+            "E0075"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0074\", \"E0075\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-memory_exhaustion-034",
+          "subset": "standard",
+          "gold": "memory_exhaustion",
+          "gold_set": [
+            "memory_exhaustion"
+          ],
+          "predicted": "memory_exhaustion",
+          "ranked": [
+            "memory_exhaustion",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0117",
+            "E0120",
+            "E0121"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"memory_exhaustion\", \"evidence\": [\"E0117\", \"E0120\", \"E0121\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-001",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-007",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-008",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-020",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-022",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-028",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-029",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-030",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-039",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-healthy-042",
+          "subset": "standard",
+          "gold": "abstain",
+          "gold_set": [],
+          "predicted": "abstain",
+          "ranked": [],
+          "evidence": [],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": true, \"causes\": [], \"alternatives\": [], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-connection_reset+memory_exhaustion-000",
+          "subset": "multi_fault",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure",
+            "memory_exhaustion"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "memory_exhaustion",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0092"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0092\"]}, {\"category\": \"memory_exhaustion\", \"evidence\": [\"E0112\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-missing_table+upstream_timeout-008",
+          "subset": "multi_fault",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure",
+            "request_timeout"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "network_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0105"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0105\"]}, {\"category\": \"network_failure\", \"evidence\": [\"E0113\"]}], \"alternatives\": [\"invalid_configuration\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-missing_table+pool_exhaustion-010",
+          "subset": "multi_fault",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure",
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "db_pool_exhaustion",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0080"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0080\"]}, {\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0093\"]}], \"alternatives\": [\"invalid_configuration\", \"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-pool_exhaustion+missing_table-011",
+          "subset": "multi_fault",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion",
+            "db_migration_failure"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "db_migration_failure",
+            "request_timeout"
+          ],
+          "evidence": [
+            "E0084",
+            "E0085",
+            "E0086",
+            "E0087",
+            "E0088"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0084\", \"E0085\", \"E0086\", \"E0087\", \"E0088\"]}, {\"category\": \"db_migration_failure\", \"evidence\": [\"E0096\", \"E0099\"]}], \"alternatives\": [\"request_timeout\", \"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-upstream_timeout+pool_exhaustion-020",
+          "subset": "multi_fault",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout",
+            "db_pool_exhaustion"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "db_pool_exhaustion",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0058"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0058\"]}, {\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0076\", \"E0077\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-upstream_timeout+pool_exhaustion-027",
+          "subset": "multi_fault",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout",
+            "db_pool_exhaustion"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "db_pool_exhaustion",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0039"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0039\"]}, {\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0046\", \"E0047\", \"E0048\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-connection_reset+upstream_timeout-028",
+          "subset": "multi_fault",
+          "gold": "network_failure",
+          "gold_set": [
+            "network_failure",
+            "request_timeout"
+          ],
+          "predicted": "network_failure",
+          "ranked": [
+            "network_failure",
+            "request_timeout",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0119"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"network_failure\", \"evidence\": [\"E0119\"]}, {\"category\": \"request_timeout\", \"evidence\": [\"E0134\"]}], \"alternatives\": [\"upstream_unavailable\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-missing_table+upstream_timeout-035",
+          "subset": "multi_fault",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure",
+            "request_timeout"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "request_timeout",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0049"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0049\"]}, {\"category\": \"request_timeout\", \"evidence\": [\"E0065\", \"E0067\", \"E0069\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-upstream_timeout+connection_reset-049",
+          "subset": "multi_fault",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout",
+            "network_failure"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0047",
+            "E0070",
+            "E0073"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0047\", \"E0070\", \"E0073\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-multi-pool_exhaustion+upstream_timeout-059",
+          "subset": "multi_fault",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion",
+            "request_timeout"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0074",
+            "E0077"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0074\", \"E0077\"]}, {\"category\": \"request_timeout\", \"evidence\": [\"E0090\", \"E0092\"]}], \"alternatives\": [\"db_connection_refused\", \"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-db_not_listening-000",
+          "subset": "adversarial",
+          "gold": "db_connection_refused",
+          "gold_set": [
+            "db_connection_refused"
+          ],
+          "predicted": "db_connection_refused",
+          "ranked": [
+            "db_connection_refused",
+            "network_failure",
+            "dns_resolution_failure"
+          ],
+          "evidence": [
+            "E0045",
+            "E0046",
+            "E0047",
+            "E0048"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_connection_refused\", \"evidence\": [\"E0045\", \"E0046\", \"E0047\", \"E0048\"]}], \"alternatives\": [\"network_failure\", \"dns_resolution_failure\", \"incorrect_service_port\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-dns_failure-009",
+          "subset": "adversarial",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0029"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0029\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-invalid_config-020",
+          "subset": "adversarial",
+          "gold": "invalid_configuration",
+          "gold_set": [
+            "invalid_configuration"
+          ],
+          "predicted": "invalid_configuration",
+          "ranked": [
+            "invalid_configuration",
+            "missing_env_var"
+          ],
+          "evidence": [
+            "E0041"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"invalid_configuration\", \"evidence\": [\"E0041\"]}], \"alternatives\": [\"missing_env_var\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-upstream_timeout-021",
+          "subset": "adversarial",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0085",
+            "E0087"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0085\", \"E0087\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-missing_table-026",
+          "subset": "adversarial",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0065",
+            "E0067",
+            "E0069"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0065\", \"E0067\", \"E0069\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-upstream_timeout-027",
+          "subset": "adversarial",
+          "gold": "request_timeout",
+          "gold_set": [
+            "request_timeout"
+          ],
+          "predicted": "request_timeout",
+          "ranked": [
+            "request_timeout",
+            "network_failure",
+            "upstream_unavailable"
+          ],
+          "evidence": [
+            "E0062"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"request_timeout\", \"evidence\": [\"E0062\"]}], \"alternatives\": [\"network_failure\", \"upstream_unavailable\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-port_in_use-030",
+          "subset": "adversarial",
+          "gold": "incorrect_service_port",
+          "gold_set": [
+            "incorrect_service_port"
+          ],
+          "predicted": "incorrect_service_port",
+          "ranked": [
+            "incorrect_service_port",
+            "application_startup_failure"
+          ],
+          "evidence": [
+            "E0106",
+            "E0107"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"incorrect_service_port\", \"evidence\": [\"E0106\", \"E0107\"]}], \"alternatives\": [\"application_startup_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-pool_exhaustion-040",
+          "subset": "adversarial",
+          "gold": "db_pool_exhaustion",
+          "gold_set": [
+            "db_pool_exhaustion"
+          ],
+          "predicted": "db_pool_exhaustion",
+          "ranked": [
+            "db_pool_exhaustion",
+            "request_timeout",
+            "db_connection_refused"
+          ],
+          "evidence": [
+            "E0106",
+            "E0107",
+            "E0108",
+            "E0109"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_pool_exhaustion\", \"evidence\": [\"E0106\", \"E0107\", \"E0108\", \"E0109\"]}], \"alternatives\": [\"request_timeout\", \"db_connection_refused\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-dns_failure-053",
+          "subset": "adversarial",
+          "gold": "dns_resolution_failure",
+          "gold_set": [
+            "dns_resolution_failure"
+          ],
+          "predicted": "dns_resolution_failure",
+          "ranked": [
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "network_failure"
+          ],
+          "evidence": [
+            "E0115"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"dns_resolution_failure\", \"evidence\": [\"E0115\"]}], \"alternatives\": [\"invalid_configuration\", \"network_failure\"], \"missing\": []}"
+        },
+        {
+          "incident_id": "FTL-BIL-adv-missing_table-056",
+          "subset": "adversarial",
+          "gold": "db_migration_failure",
+          "gold_set": [
+            "db_migration_failure"
+          ],
+          "predicted": "db_migration_failure",
+          "ranked": [
+            "db_migration_failure",
+            "invalid_configuration"
+          ],
+          "evidence": [
+            "E0040"
+          ],
+          "parse_ok": true,
+          "forced_abstain": false,
+          "removed_citations": 0,
+          "raw": "{\"abstain\": false, \"causes\": [{\"category\": \"db_migration_failure\", \"evidence\": [\"E0040\"]}], \"alternatives\": [\"invalid_configuration\"], \"missing\": []}"
+        }
+      ]
+    }
+  }
+}

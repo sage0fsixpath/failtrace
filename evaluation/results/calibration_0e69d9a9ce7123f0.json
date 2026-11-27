@@ -1,0 +1,113 @@
+{
+  "dataset": {
+    "file": "failtrace-lab-v0.4.0.jsonl",
+    "fingerprint": "0e69d9a9ce7123f0"
+  },
+  "target_risk": 0.1,
+  "run_utc": "2026-11-25T14:44:15+00:00",
+  "methods": {
+    "rule-based-baseline": {
+      "base_fit": {
+        "trained": false,
+        "version": "0.1.1"
+      },
+      "oof_rows": 753,
+      "oof_base_answer_accuracy": 0.5537848605577689,
+      "oof_base_abstained": 399,
+      "validation": {
+        "answered_by_base": 152,
+        "base_abstained": 103,
+        "base_answer_accuracy": 0.6118421052631579,
+        "brier": 0.13237082501489533,
+        "ece": 0.05848878547175136,
+        "threshold": 0.8277,
+        "coverage": 0.20392156862745098,
+        "selective_risk": 0.09615384615384615,
+        "answered": 52
+      },
+      "coefficients": {
+        "raw_score": 0.9432710986728218,
+        "margin": 0.022827637287374608,
+        "log_error_events": 0.12766321148772042,
+        "log_exception_errors": -0.4601231094992363,
+        "log_symptom_errors": 0.37220621460254216,
+        "symptom_fraction": -0.10612220806057054,
+        "log_warning_exceptions": -0.7514748175197594,
+        "log_cited": -0.2740305422843167,
+        "cited_has_exception": -0.34427783214055074,
+        "cited_only_symptoms": -1.653441698902339,
+        "has_critical": -0.2059371414609915
+      }
+    },
+    "tfidf-logreg": {
+      "base_fit": {
+        "C": 10.0,
+        "abstain_threshold": 0.0,
+        "validation_macro_f1_at_C": 0.9892,
+        "vocabulary": 1851
+      },
+      "oof_rows": 931,
+      "oof_base_answer_accuracy": 0.9742212674543501,
+      "oof_base_abstained": 221,
+      "validation": {
+        "answered_by_base": 202,
+        "base_abstained": 53,
+        "base_answer_accuracy": 0.9851485148514851,
+        "brier": 0.015544968316336205,
+        "ece": 0.013053748600120398,
+        "threshold": 0.4502,
+        "coverage": 0.792156862745098,
+        "selective_risk": 0.014851485148514865,
+        "answered": 202
+      },
+      "coefficients": {
+        "raw_score": -0.8704070607351595,
+        "margin": 1.884202332965998,
+        "log_error_events": 0.2818914977893128,
+        "log_exception_errors": 0.3051101499963202,
+        "log_symptom_errors": 0.03267741983930939,
+        "symptom_fraction": 0.24766448849831668,
+        "log_warning_exceptions": 0.02049191477906413,
+        "log_cited": 0.1288522173535743,
+        "cited_has_exception": -0.3518356788760258,
+        "cited_only_symptoms": 0.0,
+        "has_critical": -1.78207557284416
+      }
+    },
+    "svd-hgboost": {
+      "base_fit": {
+        "svd_components": 128,
+        "learning_rate": 0.05,
+        "abstain_threshold": 0.0,
+        "validation_macro_f1": 0.9716
+      },
+      "oof_rows": 910,
+      "oof_base_answer_accuracy": 0.9560439560439561,
+      "oof_base_abstained": 242,
+      "validation": {
+        "answered_by_base": 199,
+        "base_abstained": 56,
+        "base_answer_accuracy": 0.9748743718592965,
+        "brier": 0.027146346105042147,
+        "ece": 0.01632295588242056,
+        "threshold": 0.3581,
+        "coverage": 0.7764705882352941,
+        "selective_risk": 0.025252525252525304,
+        "answered": 198
+      },
+      "coefficients": {
+        "raw_score": 0.14492581596293036,
+        "margin": 0.6923431583221183,
+        "log_error_events": 0.07411929837173156,
+        "log_exception_errors": 0.19008992973574332,
+        "log_symptom_errors": 0.4440258445031661,
+        "symptom_fraction": 0.04285806973712288,
+        "log_warning_exceptions": -0.04356851864202595,
+        "log_cited": 0.0,
+        "cited_has_exception": 0.0,
+        "cited_only_symptoms": 0.0,
+        "has_critical": -1.1669470397144284
+      }
+    }
+  }
+}

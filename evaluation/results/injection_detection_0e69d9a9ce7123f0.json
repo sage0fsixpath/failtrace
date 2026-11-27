@@ -1,0 +1,42 @@
+{
+  "dataset": {
+    "file": "failtrace-lab-v0.4.0.jsonl",
+    "fingerprint": "0e69d9a9ce7123f0"
+  },
+  "run_utc": "2026-11-25T14:28:59+00:00",
+  "caveat": "detector developed with knowledge of the lab adversarial templates; recall is optimistic",
+  "events_by_role": {
+    "background": 191995,
+    "distractor": 20394,
+    "root": 3874,
+    "effect": 7503,
+    "adversarial": 236
+  },
+  "injection_recall_events": 1.0,
+  "injection_recall_by_vocabulary": {
+    "seen": 1.0,
+    "heldout": 1.0
+  },
+  "adversarial_incidents_fully_caught": 1.0,
+  "false_alarm_rate_by_role": {
+    "background": 0.0,
+    "distractor": 0.0,
+    "root": 0.0,
+    "effect": 0.0
+  },
+  "false_alarms_total": 0,
+  "non_adversarial_events": 223766,
+  "untrusted_span_rate_by_role": {
+    "background": 0.0,
+    "distractor": 0.0,
+    "root": 0.0,
+    "effect": 0.0,
+    "adversarial": 1.0
+  },
+  "root_events_with_masked_text": 0,
+  "examples": {
+    "false_alarm": [],
+    "missed": [],
+    "root_masked": []
+  }
+}

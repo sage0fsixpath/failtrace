@@ -1,0 +1,97 @@
+{
+  "dataset": {
+    "file": "failtrace-lab-v0.6.0.jsonl",
+    "fingerprint": "1a7f3d9783a8971f"
+  },
+  "generation": {
+    "tag": "ft-v0.1s",
+    "split": "calibration",
+    "prompts_file": "failtrace-sft-v0.6.0-calibration.jsonl",
+    "prompts_sha256": "92d9e506984aff016b1dd0f63963a58b3b6f87799c58b389a51238b53b3d4a62",
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "adapter": "training\\checkpoints\\failtrace-slm-v0.1\\best",
+    "adapter_sha256": "2849e3159975378c3c9245dd9aa0cbd4fc06ed35af7e76550436a0e5dca2748a",
+    "quant": "nf4 double-quant bf16-compute",
+    "decoding": "greedy",
+    "max_new_tokens": 160,
+    "batch": 4,
+    "started_utc": "2026-11-27T12:03:47+00:00"
+  },
+  "run_utc": "2026-11-27T12:48:12+00:00",
+  "target_risk": 0.1,
+  "answered": 584,
+  "incidents": 830,
+  "answer_accuracy": 0.7893835616438356,
+  "candidates": {
+    "score_only_uncalibrated": {
+      "aurc": 0.04682451337184808
+    },
+    "B_evidence_features": {
+      "aurc": 0.042494102118614756
+    },
+    "E_model_probability": {
+      "aurc": 0.046753758127961675
+    },
+    "F_evidence_plus_probability": {
+      "aurc": 0.031243866692074674
+    },
+    "D_score_and_margin": {
+      "aurc": 0.07612706919850198
+    }
+  },
+  "selected": "F_evidence_plus_probability",
+  "threshold": 0.6173,
+  "threshold_policy": "risk<=0.1",
+  "at_threshold": {
+    "coverage": 0.5614457831325301,
+    "selective_risk": 0.09871244635193133,
+    "answered": 466
+  },
+  "operating_points": [
+    {
+      "risk_target": 0.05,
+      "threshold": 0.7032,
+      "coverage": 0.5084,
+      "selective_risk": 0.0498,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.1,
+      "threshold": 0.6173,
+      "coverage": 0.5614,
+      "selective_risk": 0.0987,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.2,
+      "threshold": 0.1129,
+      "coverage": 0.6867,
+      "selective_risk": 0.2,
+      "feasible": true
+    },
+    {
+      "risk_target": 0.3,
+      "threshold": 0.0215,
+      "coverage": 0.7024,
+      "selective_risk": 0.2093,
+      "feasible": true
+    }
+  ],
+  "cross_fitted_brier": 0.10367318959070487,
+  "cross_fitted_ece": 0.06956523061321586,
+  "coefficients": {
+    "raw_score": -0.5564539420164347,
+    "margin": -0.31489157227395587,
+    "log_error_events": -0.2468218021350653,
+    "log_exception_errors": 0.00885471400891555,
+    "log_symptom_errors": -0.2725091212848145,
+    "symptom_fraction": -0.6371357307290928,
+    "log_warning_exceptions": 0.09262961510463173,
+    "log_cited": 2.736582823734599,
+    "cited_has_exception": -0.21385283098305521,
+    "cited_only_symptoms": -0.0978026896786352,
+    "has_critical": -0.022554230870010704,
+    "score_logit": 1.6662987984466844
+  }
+}

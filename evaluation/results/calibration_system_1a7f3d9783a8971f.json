@@ -1,0 +1,258 @@
+{
+  "dataset": {
+    "file": "failtrace-lab-v0.6.0.jsonl",
+    "fingerprint": "1a7f3d9783a8971f"
+  },
+  "target_risk": 0.1,
+  "run_utc": "2026-11-27T12:43:25+00:00",
+  "methods": {
+    "rule-based-baseline": {
+      "base_fit": {
+        "trained": false,
+        "version": "0.2.0"
+      },
+      "answered": 384,
+      "base_answer_accuracy": 0.9244791666666666,
+      "candidates": {
+        "base_score_only": {
+          "aurc": 0.008446607605299822
+        },
+        "B_shift_base_features": {
+          "aurc": 0.002008675182015283
+        },
+        "D_shift_score_only": {
+          "aurc": 0.006836416933862947
+        }
+      },
+      "selected": "B_shift_base_features",
+      "pooled_with_validation": true,
+      "threshold": 0.0025,
+      "threshold_policy": "risk<=0.1",
+      "at_threshold": {
+        "coverage": 0.3529953917050691,
+        "selective_risk": 0.07310704960835512,
+        "answered": 383
+      },
+      "operating_points": [
+        {
+          "risk_target": 0.05,
+          "threshold": 0.0175,
+          "coverage": 0.3429,
+          "selective_risk": 0.0457,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.1,
+          "threshold": 0.0025,
+          "coverage": 0.353,
+          "selective_risk": 0.0731,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.2,
+          "threshold": 0.0025,
+          "coverage": 0.353,
+          "selective_risk": 0.0731,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.3,
+          "threshold": 0.0025,
+          "coverage": 0.353,
+          "selective_risk": 0.0731,
+          "feasible": true
+        }
+      ],
+      "cross_fitted_brier": 0.017858267704174906,
+      "cross_fitted_ece": 0.008134595758894192,
+      "coefficients": {
+        "raw_score": -0.5325566372002722,
+        "margin": 1.01008500139604,
+        "log_error_events": 0.36280403296527586,
+        "log_exception_errors": -0.059515663107707145,
+        "log_symptom_errors": 0.07351464736311801,
+        "symptom_fraction": -0.8677594670939252,
+        "log_warning_exceptions": -0.0019977612298225545,
+        "log_cited": 0.12813371273612142,
+        "cited_has_exception": 0.20711565080746494,
+        "cited_only_symptoms": -1.9898691595289093,
+        "has_critical": -1.2762878111022327
+      },
+      "in_distribution_params_kept_as": "reliability-rule-based-baseline.indist.json"
+    },
+    "tfidf-logreg": {
+      "base_fit": {
+        "C": 10.0,
+        "abstain_threshold": 0.0,
+        "validation_macro_f1_at_C": 0.9892,
+        "vocabulary": 1851
+      },
+      "answered": 630,
+      "base_answer_accuracy": 0.7444444444444445,
+      "candidates": {
+        "base_score_only": {
+          "aurc": 0.04217583769521257
+        },
+        "A_current_gate": {
+          "aurc": 0.1257144509574699,
+          "at_current_threshold": {
+            "coverage": 0.7566265060240964,
+            "selective_risk": 0.2547770700636943
+          }
+        },
+        "B_shift_base_features": {
+          "aurc": 0.04148581180381196
+        },
+        "C_shift_plus_unseen_tokens": {
+          "aurc": 0.040919890206689215
+        },
+        "D_shift_score_only": {
+          "aurc": 0.04291172014049639
+        }
+      },
+      "selected": "C_shift_plus_unseen_tokens",
+      "pooled_with_validation": false,
+      "threshold": 0.4679,
+      "threshold_policy": "risk<=0.1",
+      "at_threshold": {
+        "coverage": 0.572289156626506,
+        "selective_risk": 0.09894736842105267,
+        "answered": 475
+      },
+      "operating_points": [
+        {
+          "risk_target": 0.05,
+          "threshold": 0.6062,
+          "coverage": 0.5133,
+          "selective_risk": 0.0493,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.1,
+          "threshold": 0.4679,
+          "coverage": 0.5723,
+          "selective_risk": 0.0989,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.2,
+          "threshold": 0.2554,
+          "coverage": 0.6819,
+          "selective_risk": 0.1996,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.3,
+          "threshold": 0.0035,
+          "coverage": 0.759,
+          "selective_risk": 0.2556,
+          "feasible": true
+        }
+      ],
+      "cross_fitted_brier": 0.09396683985366779,
+      "cross_fitted_ece": 0.028293557269647232,
+      "coefficients": {
+        "raw_score": 2.1073467134014567,
+        "margin": 1.2351934306275878,
+        "log_error_events": -0.5576316131227065,
+        "log_exception_errors": 0.067052814941462,
+        "log_symptom_errors": 0.7331435058058082,
+        "symptom_fraction": -0.2062729409332382,
+        "log_warning_exceptions": 0.0963179766963385,
+        "log_cited": -0.08952701017690398,
+        "cited_has_exception": 0.4090611929481224,
+        "cited_only_symptoms": -0.15825934390654958,
+        "has_critical": 0.43905936905772225,
+        "unseen_token_fraction": -0.4421552346797301
+      },
+      "in_distribution_params_kept_as": "reliability-tfidf-logreg.indist.json"
+    },
+    "svd-hgboost": {
+      "base_fit": {
+        "svd_components": 128,
+        "learning_rate": 0.05,
+        "abstain_threshold": 0.0,
+        "validation_macro_f1": 0.9716
+      },
+      "answered": 578,
+      "base_answer_accuracy": 0.6730103806228374,
+      "candidates": {
+        "base_score_only": {
+          "aurc": 0.07060887729520805
+        },
+        "A_current_gate": {
+          "aurc": 0.11688968982300019,
+          "at_current_threshold": {
+            "coverage": 0.6337349397590362,
+            "selective_risk": 0.29847908745247154
+          }
+        },
+        "B_shift_base_features": {
+          "aurc": 0.08947774170964409
+        },
+        "C_shift_plus_unseen_tokens": {
+          "aurc": 0.0736709119081741
+        },
+        "D_shift_score_only": {
+          "aurc": 0.08157933876094046
+        }
+      },
+      "selected": "C_shift_plus_unseen_tokens",
+      "pooled_with_validation": false,
+      "threshold": 0.6697,
+      "threshold_policy": "risk<=0.1",
+      "at_threshold": {
+        "coverage": 0.42530120481927713,
+        "selective_risk": 0.09915014164305946,
+        "answered": 353
+      },
+      "operating_points": [
+        {
+          "risk_target": 0.05,
+          "threshold": 0.854,
+          "coverage": 0.2952,
+          "selective_risk": 0.049,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.1,
+          "threshold": 0.6697,
+          "coverage": 0.4253,
+          "selective_risk": 0.0992,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.2,
+          "threshold": 0.4032,
+          "coverage": 0.5313,
+          "selective_risk": 0.1995,
+          "feasible": true
+        },
+        {
+          "risk_target": 0.3,
+          "threshold": 0.1194,
+          "coverage": 0.6614,
+          "selective_risk": 0.2987,
+          "feasible": true
+        }
+      ],
+      "cross_fitted_brier": 0.13542345426907273,
+      "cross_fitted_ece": 0.06014032385693202,
+      "coefficients": {
+        "raw_score": 0.01159824317434611,
+        "margin": 1.0566558769886756,
+        "log_error_events": -1.2535864134602004,
+        "log_exception_errors": 0.606692882253801,
+        "log_symptom_errors": 1.3785535889128027,
+        "symptom_fraction": 0.2916933622048743,
+        "log_warning_exceptions": -0.42288853017131584,
+        "log_cited": 0.0,
+        "cited_has_exception": 0.0,
+        "cited_only_symptoms": 0.0,
+        "has_critical": 1.4018411986029244,
+        "unseen_token_fraction": -1.2293919663998378
+      },
+      "in_distribution_params_kept_as": "reliability-svd-hgboost.indist.json"
+    }
+  }
+}

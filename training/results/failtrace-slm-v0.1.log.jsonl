@@ -1,0 +1,65 @@
+{"event": "config", "run": "failtrace-slm-v0.1", "started_utc": "2026-11-27T07:02:44+00:00", "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct", "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a", "max_seq": 1024, "lora": {"r": 16, "lora_alpha": 32, "lora_dropout": 0.05, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]}, "quant": "nf4 double-quant bf16-compute", "optimizer": "PagedAdamW8bit", "lr": 0.0002, "schedule": "cosine", "warmup_steps": 10, "batch_size": 1, "grad_accum": 8, "epochs": 2.0, "optimizer_steps": 288, "seed": 13, "train_examples": 1152, "validation_examples": 255, "train_sha256": "59497067a6f771fe3617cdf9bc6e05d43513bf405186254e2daa0cf08879fc7b", "loss": "answer tokens only", "smoke": false}
+{"event": "eval", "step": 0, "val_loss": 0.4427}
+{"event": "train", "step": 5, "of": 288, "epoch": 0.035, "loss": 0.3958, "lr": 0.0001, "elapsed_min": 1.2, "eta_min": 66.7, "gpu_reserved_gib": 2.24, "ram_free_gib": 1.54}
+{"event": "train", "step": 10, "of": 288, "epoch": 0.069, "loss": 0.2342, "lr": 0.0002, "elapsed_min": 2.3, "eta_min": 64.9, "gpu_reserved_gib": 2.24, "ram_free_gib": 1.81}
+{"event": "train", "step": 15, "of": 288, "epoch": 0.104, "loss": 0.1908, "lr": 0.0001998, "elapsed_min": 3.5, "eta_min": 63.6, "gpu_reserved_gib": 2.24, "ram_free_gib": 1.77}
+{"event": "train", "step": 20, "of": 288, "epoch": 0.139, "loss": 0.1136, "lr": 0.0001994, "elapsed_min": 4.7, "eta_min": 62.4, "gpu_reserved_gib": 2.24, "ram_free_gib": 1.79}
+{"event": "train", "step": 25, "of": 288, "epoch": 0.174, "loss": 0.1089, "lr": 0.0001986, "elapsed_min": 5.8, "eta_min": 61.0, "gpu_reserved_gib": 2.24, "ram_free_gib": 1.66}
+{"event": "train", "step": 30, "of": 288, "epoch": 0.208, "loss": 0.0832, "lr": 0.0001975, "elapsed_min": 7.0, "eta_min": 59.9, "gpu_reserved_gib": 2.24, "ram_free_gib": 1.72}
+{"event": "train", "step": 35, "of": 288, "epoch": 0.243, "loss": 0.0589, "lr": 0.000196, "elapsed_min": 8.1, "eta_min": 58.8, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.27}
+{"event": "train", "step": 40, "of": 288, "epoch": 0.278, "loss": 0.0664, "lr": 0.0001943, "elapsed_min": 9.2, "eta_min": 57.3, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.11}
+{"event": "train", "step": 45, "of": 288, "epoch": 0.312, "loss": 0.0954, "lr": 0.0001923, "elapsed_min": 10.4, "eta_min": 56.1, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.09}
+{"event": "train", "step": 50, "of": 288, "epoch": 0.347, "loss": 0.0745, "lr": 0.00019, "elapsed_min": 11.6, "eta_min": 55.0, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.14}
+{"event": "train", "step": 55, "of": 288, "epoch": 0.382, "loss": 0.0576, "lr": 0.0001873, "elapsed_min": 12.7, "eta_min": 53.8, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.21}
+{"event": "train", "step": 60, "of": 288, "epoch": 0.417, "loss": 0.0533, "lr": 0.0001845, "elapsed_min": 13.8, "eta_min": 52.6, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.2}
+{"event": "train", "step": 65, "of": 288, "epoch": 0.451, "loss": 0.0538, "lr": 0.0001813, "elapsed_min": 15.0, "eta_min": 51.3, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.21}
+{"event": "train", "step": 70, "of": 288, "epoch": 0.486, "loss": 0.0512, "lr": 0.0001779, "elapsed_min": 16.1, "eta_min": 50.2, "gpu_reserved_gib": 2.24, "ram_free_gib": 2.19}
+{"event": "eval", "step": 72, "val_loss": 0.0384, "best": true}
+{"event": "train", "step": 75, "of": 288, "epoch": 0.521, "loss": 0.0388, "lr": 0.0001742, "elapsed_min": 19.5, "eta_min": 55.4, "gpu_reserved_gib": 2.25, "ram_free_gib": 2.34}
+{"event": "train", "step": 80, "of": 288, "epoch": 0.556, "loss": 0.0381, "lr": 0.0001703, "elapsed_min": 20.6, "eta_min": 53.6, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 85, "of": 288, "epoch": 0.59, "loss": 0.0343, "lr": 0.0001662, "elapsed_min": 21.8, "eta_min": 52.0, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.37}
+{"event": "train", "step": 90, "of": 288, "epoch": 0.625, "loss": 0.0366, "lr": 0.0001618, "elapsed_min": 22.8, "eta_min": 50.3, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 95, "of": 288, "epoch": 0.66, "loss": 0.0342, "lr": 0.0001573, "elapsed_min": 24.0, "eta_min": 48.8, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.36}
+{"event": "train", "step": 100, "of": 288, "epoch": 0.694, "loss": 0.0332, "lr": 0.0001526, "elapsed_min": 25.1, "eta_min": 47.2, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 105, "of": 288, "epoch": 0.729, "loss": 0.0306, "lr": 0.0001477, "elapsed_min": 26.3, "eta_min": 45.8, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 110, "of": 288, "epoch": 0.764, "loss": 0.016, "lr": 0.0001427, "elapsed_min": 27.4, "eta_min": 44.3, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 115, "of": 288, "epoch": 0.799, "loss": 0.011, "lr": 0.0001375, "elapsed_min": 28.5, "eta_min": 42.9, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 120, "of": 288, "epoch": 0.833, "loss": 0.0217, "lr": 0.0001322, "elapsed_min": 29.7, "eta_min": 41.5, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 125, "of": 288, "epoch": 0.868, "loss": 0.0171, "lr": 0.0001268, "elapsed_min": 30.8, "eta_min": 40.2, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 130, "of": 288, "epoch": 0.903, "loss": 0.0221, "lr": 0.0001213, "elapsed_min": 32.0, "eta_min": 38.8, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.35}
+{"event": "train", "step": 135, "of": 288, "epoch": 0.938, "loss": 0.0141, "lr": 0.0001158, "elapsed_min": 33.1, "eta_min": 37.5, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.3}
+{"event": "train", "step": 140, "of": 288, "epoch": 0.972, "loss": 0.014, "lr": 0.0001102, "elapsed_min": 34.2, "eta_min": 36.2, "gpu_reserved_gib": 2.26, "ram_free_gib": 2.29}
+{"event": "eval", "step": 144, "val_loss": 0.0171, "best": true}
+{"event": "train", "step": 145, "of": 288, "epoch": 1.007, "loss": 0.015, "lr": 0.0001045, "elapsed_min": 37.6, "eta_min": 37.0, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.19}
+{"event": "train", "step": 150, "of": 288, "epoch": 1.042, "loss": 0.0174, "lr": 9.89e-05, "elapsed_min": 38.7, "eta_min": 35.6, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.25}
+{"event": "train", "step": 155, "of": 288, "epoch": 1.076, "loss": 0.007, "lr": 9.32e-05, "elapsed_min": 39.7, "eta_min": 34.1, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.25}
+{"event": "train", "step": 160, "of": 288, "epoch": 1.111, "loss": 0.0057, "lr": 8.76e-05, "elapsed_min": 40.8, "eta_min": 32.7, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.25}
+{"event": "train", "step": 165, "of": 288, "epoch": 1.146, "loss": 0.0148, "lr": 8.2e-05, "elapsed_min": 42.0, "eta_min": 31.3, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.26}
+{"event": "train", "step": 170, "of": 288, "epoch": 1.181, "loss": 0.0091, "lr": 7.65e-05, "elapsed_min": 43.1, "eta_min": 29.9, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.23}
+{"event": "train", "step": 175, "of": 288, "epoch": 1.215, "loss": 0.0049, "lr": 7.1e-05, "elapsed_min": 44.2, "eta_min": 28.6, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.28}
+{"event": "train", "step": 180, "of": 288, "epoch": 1.25, "loss": 0.0073, "lr": 6.57e-05, "elapsed_min": 45.4, "eta_min": 27.2, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.28}
+{"event": "train", "step": 185, "of": 288, "epoch": 1.285, "loss": 0.0188, "lr": 6.04e-05, "elapsed_min": 46.5, "eta_min": 25.9, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.32}
+{"event": "train", "step": 190, "of": 288, "epoch": 1.319, "loss": 0.0135, "lr": 5.53e-05, "elapsed_min": 47.7, "eta_min": 24.6, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.3}
+{"event": "train", "step": 195, "of": 288, "epoch": 1.354, "loss": 0.0027, "lr": 5.03e-05, "elapsed_min": 48.8, "eta_min": 23.3, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.3}
+{"event": "train", "step": 200, "of": 288, "epoch": 1.389, "loss": 0.0089, "lr": 4.55e-05, "elapsed_min": 50.0, "eta_min": 22.0, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.16}
+{"event": "train", "step": 205, "of": 288, "epoch": 1.424, "loss": 0.0066, "lr": 4.09e-05, "elapsed_min": 51.1, "eta_min": 20.7, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.18}
+{"event": "train", "step": 210, "of": 288, "epoch": 1.458, "loss": 0.0085, "lr": 3.64e-05, "elapsed_min": 52.3, "eta_min": 19.4, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.18}
+{"event": "train", "step": 215, "of": 288, "epoch": 1.493, "loss": 0.0136, "lr": 3.21e-05, "elapsed_min": 53.5, "eta_min": 18.2, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.18}
+{"event": "eval", "step": 216, "val_loss": 0.009, "best": true}
+{"event": "train", "step": 220, "of": 288, "epoch": 1.528, "loss": 0.0071, "lr": 2.81e-05, "elapsed_min": 56.9, "eta_min": 17.6, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.17}
+{"event": "train", "step": 225, "of": 288, "epoch": 1.562, "loss": 0.0062, "lr": 2.43e-05, "elapsed_min": 57.9, "eta_min": 16.2, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.16}
+{"event": "train", "step": 230, "of": 288, "epoch": 1.597, "loss": 0.011, "lr": 2.07e-05, "elapsed_min": 59.1, "eta_min": 14.9, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.17}
+{"event": "train", "step": 235, "of": 288, "epoch": 1.632, "loss": 0.004, "lr": 1.74e-05, "elapsed_min": 60.3, "eta_min": 13.6, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.16}
+{"event": "train", "step": 240, "of": 288, "epoch": 1.667, "loss": 0.0042, "lr": 1.44e-05, "elapsed_min": 61.4, "eta_min": 12.3, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.08}
+{"event": "train", "step": 245, "of": 288, "epoch": 1.701, "loss": 0.0072, "lr": 1.16e-05, "elapsed_min": 62.5, "eta_min": 11.0, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.05}
+{"event": "train", "step": 250, "of": 288, "epoch": 1.736, "loss": 0.0063, "lr": 9.1e-06, "elapsed_min": 63.7, "eta_min": 9.7, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.09}
+{"event": "train", "step": 255, "of": 288, "epoch": 1.771, "loss": 0.0059, "lr": 6.9e-06, "elapsed_min": 64.9, "eta_min": 8.4, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.07}
+{"event": "train", "step": 260, "of": 288, "epoch": 1.806, "loss": 0.0042, "lr": 5e-06, "elapsed_min": 66.0, "eta_min": 7.1, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.08}
+{"event": "train", "step": 265, "of": 288, "epoch": 1.84, "loss": 0.0053, "lr": 3.4e-06, "elapsed_min": 67.1, "eta_min": 5.8, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.0}
+{"event": "train", "step": 270, "of": 288, "epoch": 1.875, "loss": 0.0056, "lr": 2.1e-06, "elapsed_min": 68.3, "eta_min": 4.6, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.1}
+{"event": "train", "step": 275, "of": 288, "epoch": 1.91, "loss": 0.0043, "lr": 1.1e-06, "elapsed_min": 69.4, "eta_min": 3.3, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.09}
+{"event": "train", "step": 280, "of": 288, "epoch": 1.944, "loss": 0.0055, "lr": 4e-07, "elapsed_min": 70.5, "eta_min": 2.0, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.08}
+{"event": "train", "step": 285, "of": 288, "epoch": 1.979, "loss": 0.007, "lr": 1e-07, "elapsed_min": 71.7, "eta_min": 0.8, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.1}
+{"event": "train", "step": 288, "of": 288, "epoch": 2.0, "loss": 0.005, "lr": 0.0, "elapsed_min": 72.4, "eta_min": 0.0, "gpu_reserved_gib": 2.27, "ram_free_gib": 2.1}
+{"event": "eval", "step": 288, "val_loss": 0.0086, "best": true}
+{"event": "done", "steps": 288, "best_val_loss": 0.0086, "minutes": 74.6}

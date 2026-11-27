@@ -1,0 +1,17 @@
+api-1  | 2026-11-25 10:00:00,120 INFO uvicorn Started server process [pid=41]
+api-1  | 2026-11-25 10:00:00,410 INFO app connecting to postgresql://orders:example-not-real-pw@db:5432/orders
+db-1   | 2026-11-25 10:00:01.002 UTC [77] LOG:  database system is ready to accept connections
+api-1  | 2026-11-25 10:02:11,004 WARNING app pool size 20 reached, waiting for connection request_id=r-1001
+api-1  | 2026-11-25 10:02:11,005 WARNING app pool size 20 reached, waiting for connection request_id=r-1001
+api-1  | 2026-11-25 10:02:11,006 WARNING app pool size 20 reached, waiting for connection request_id=r-1001
+db-1   | 2026-11-25 10:02:12.300 UTC [91] FATAL:  sorry, too many clients already
+api-1  | 2026-11-25 10:02:14,551 ERROR app unhandled exception request_id=r-1002 trace_id=9f2c1d
+Traceback (most recent call last):
+  File "/app/orders/db.py", line 42, in get_session
+    conn = pool.connect()
+  File "/usr/local/lib/python3.11/site-packages/sqlalchemy/pool/base.py", line 449, in connect
+    return _ConnectionFairy._checkout(self)
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00
+api-1  | 2026-11-25 10:02:14,560 ERROR uvicorn "POST /orders HTTP/1.1" 503 request_id=r-1002 trace_id=9f2c1d
+api-1  | 2026-11-25 10:02:15,002 WARNING app slow request GET /health took 2100ms
+gateway-1 | 2026-11-25 10:02:15,880 ERROR nginx upstream timed out while reading response header from upstream, status=504
