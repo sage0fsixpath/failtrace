@@ -6,11 +6,12 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, Request, UploadFile
 from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
 from app.api.audit import record_audit
 from app.auth.deps import AppSettings, CurrentUser, DbSession, load_incident, require_membership
 from app.core.rate_limit import upload_limiter
-from app.database.models import Incident, LogEvent, UploadedFile, Workspace
+from app.database.models import AuditEvent, Incident, LogEvent, UploadedFile, Workspace
 from app.ingestion.pipeline import process_upload
 from app.ingestion.validation import UploadRejected
 from app.schemas.api import (
@@ -84,8 +85,23 @@ def delete_incident(incident_id: uuid.UUID, request: Request, user: CurrentUser,
     db.commit()
 
 
+def purge_expired(db: Session) -> int:
+    """Delete incidents past their retention date, with their files, events and investigations.
+
+    shortcut: runs only at API startup, so a server that is never restarted keeps expired incidents;
+    add a periodic job when the API runs for days without restarts.
+    """
+    rows = db.scalars(select(Incident).where(Incident.expires_at < datetime.now(UTC))).all()
+    for incident in rows:
+        db.add(AuditEvent(action="incident.expire", workspace_id=incident.workspace_id,
+                          resource_type="incident", resource_id=str(incident.id), details={}))
+        db.delete(incident)
+    db.commit()
+    return len(rows)
+
+
 @router.post("/{incident_id}/files", response_model=UploadResult, status_code=201)
-async def upload_file(
+def upload_file(
     incident_id: uuid.UUID,
     request: Request,
     user: CurrentUser,
@@ -100,7 +116,8 @@ async def upload_file(
         raise HTTPException(409, "File limit for this incident reached")
 
     # Read at most max+1 bytes so oversized uploads are rejected without buffering them fully.
-    data = await file.read(settings.max_upload_bytes + 1)
+    # sync handler: FastAPI runs it in a worker thread, so slow parsing doesn't block other requests
+    data = file.file.read(settings.max_upload_bytes + 1)
     existing_events = db.scalar(select(func.count()).where(LogEvent.incident_id == incident.id)) or 0
     try:
         processed = process_upload(

@@ -28,6 +28,14 @@ def test_syslog_and_time_only_flag_assumed_date() -> None:
     assert t is not None and t.value.hour == 10 and t.date_assumed
 
 
+def test_impossible_dates_do_not_fail_the_upload() -> None:
+    ref = datetime(2026, 3, 1, tzinfo=UTC)
+    assert find_timestamp("Feb 29 10:00:00 host app: boom", reference_date=ref) is None
+    assert find_timestamp('1.2.3.4 - - [31/Feb/2026:10:00:00 +0000] "GET / HTTP/1.1" 500 1') is None
+    text = b"Feb 29 10:00:00 host app: boom\nFeb 28 10:00:01 host app: ok\n"
+    assert process_upload("a.log", text, max_bytes=10_000, start_index=1, reference_date=ref).events
+
+
 def test_text_line_fields() -> None:
     [rec] = parse_log_text(
         "api-1  | 2026-11-25 10:00:04 ERROR request_id=abc123 trace_id=t-9 "

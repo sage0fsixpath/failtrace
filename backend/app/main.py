@@ -12,6 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app import __version__
 from app.api import auth_routes, evidence, incidents, investigations, workspaces
+from app.api.incidents import purge_expired
 from app.controller.investigation import fail_interrupted
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
@@ -26,8 +27,9 @@ async def _lifespan(_app: FastAPI):
     try:
         with get_sessionmaker()() as db:
             fail_interrupted(db)
+            purge_expired(db)  # the dashboard promises deletion at expires_at
     except SQLAlchemyError:  # schema not migrated yet: /ready reports the database problem
-        logging.getLogger("failtrace").warning("could not check for interrupted investigations")
+        logging.getLogger("failtrace").warning("could not check for interrupted or expired investigations")
     yield
 
 

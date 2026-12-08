@@ -86,13 +86,19 @@ def find_timestamp(
         month = _MONTHS.get(m["mon"].lower())
         if month:
             tz, _ = _tz(m["tz"])
-            dt = datetime(int(m["y"]), month, int(m["d"]), int(m["h"]), int(m["mi"]), int(m["s"]), tzinfo=tz)
+            try:
+                dt = datetime(int(m["y"]), month, int(m["d"]), int(m["h"]), int(m["mi"]), int(m["s"]), tzinfo=tz)
+            except ValueError:  # impossible date (e.g. 31 Feb): no timestamp rather than a failed upload
+                return None
             return ParsedTimestamp(dt.astimezone(UTC), m.group(0), m.span(), False)
 
     if m := _SYSLOG.search(head):
         year = (reference_date or datetime.now(UTC)).year
-        dt = datetime(year, _MONTHS[m["mon"].lower()], int(m["d"]), int(m["h"]), int(m["mi"]),
-                      int(m["s"]), tzinfo=UTC)
+        try:
+            dt = datetime(year, _MONTHS[m["mon"].lower()], int(m["d"]), int(m["h"]), int(m["mi"]),
+                          int(m["s"]), tzinfo=UTC)
+        except ValueError:  # e.g. Feb 29 against a non-leap reference year
+            return None
         return ParsedTimestamp(dt, m.group(0), m.span(), True, date_assumed=True)
 
     if reference_date is not None and (m := _TIME_ONLY.match(line)):

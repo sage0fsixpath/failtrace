@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import uuid
+from datetime import UTC, datetime, timedelta
+
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from app.database.models import AuditEvent, UploadedFile
+from app.api.incidents import purge_expired
+from app.database.models import AuditEvent, Incident, UploadedFile
 from app.database.session import get_sessionmaker
 from tests.conftest import first_workspace, register
 
@@ -165,6 +169,19 @@ def test_delete_cascades(client: TestClient) -> None:
     assert client.get(f"/api/v1/incidents/{incident_id}", headers=h).status_code == 404
     with get_sessionmaker()() as db:
         assert db.scalars(select(UploadedFile)).all() == []
+
+
+def test_expired_incidents_are_purged(client: TestClient) -> None:
+    h = register(client, "e@example.com")
+    old, keep = _incident(client, h), _incident(client, h)
+    client.post(f"/api/v1/incidents/{old}/files", headers=h, files={"file": ("app.log", LOG, "text/plain")})
+    with get_sessionmaker()() as db:
+        db.get(Incident, uuid.UUID(old)).expires_at = datetime.now(UTC) - timedelta(minutes=1)
+        db.commit()
+        assert purge_expired(db) == 1
+        assert db.scalars(select(UploadedFile)).all() == []
+    assert client.get(f"/api/v1/incidents/{old}", headers=h).status_code == 404
+    assert client.get(f"/api/v1/incidents/{keep}", headers=h).status_code == 200
 
 
 def test_login_rate_limited(client: TestClient) -> None:
