@@ -3,6 +3,30 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Diagnostic collisions across diagnosers, failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
+
+**Method:** `evaluation/collisions.py` → `collisions_1a7f3d9783a8971f.json`.
+- It uses empirical classifier confusion on standard single-fault incidents from the ungated result
+  files of four diagnosers: rule v0.2, TF-IDF LR, SVD-HGB and FailTrace-SLM v0.1.
+- A pair is reported when at least 10% of cause A, and at least 3 incidents, are diagnosed as cause B.
+- Abstentions don't count as collisions.
+
+**Confused by three diagnosers:**
+
+| Split | True cause → diagnosed as | Rates |
+|---|---|---|
+| test | invalid configuration → missing env var | rule 86%, TF-IDF 43%, SVD 43% |
+| test_ood | missing env var → invalid configuration | TF-IDF 54%, SVD 32%, SLM 100% |
+| test_ood | DB connection refused → DB migration failure | TF-IDF 80%, SVD 72%, SLM 24% |
+
+**Reading:**
+- The env-var / configuration pair collides in *both* directions, on both splits, across methods that
+  share no model. That points at the evidence: both failures surface as a configuration-loading
+  error. A single model's weakness wouldn't explain it.
+- It is the first target for an instrumentation experiment (roadmap 1.2–1.3).
+- On test_ood every confused cause joins one large collision group. With only one comparison method
+  this is an upper bound on how much is truly indistinguishable.
+
 ## FailTrace-SLM gate, rule baseline v0.2, DTM, RCSI and MED, failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-11-27
 
 ### FailTrace-SLM v0.1 with its reliability gate

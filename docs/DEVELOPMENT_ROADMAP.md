@@ -1,0 +1,61 @@
+# Development roadmap and backlog
+
+Updated 2026-12-08. Status: **done**, **in progress**, **next**, **blocked**, **later**.
+A phase starts only when the previous one works and is tested.
+
+## Phase 0: audit and preparation (done 2026-12-08)
+
+- Hardware and environment measured; baseline tests recorded ([CURRENT_STATE_AUDIT.md](CURRENT_STATE_AUDIT.md)).
+- Outdated README / status / architecture text corrected.
+- Gap analysis, technical debt, commercial and research-verification documents written.
+- Research and competitor verification: **not done**; protocol in [RESEARCH_VERIFICATION.md](RESEARCH_VERIFICATION.md).
+
+## Phase 1: diagnostic readiness MVP (in progress)
+
+Goal: demonstrate one genuine blind spot, find the missing evidence, and measure whether an
+instrumentation change helps. Runs on the in-process lab because Docker is unavailable.
+
+| # | Item | Status |
+|---|---|---|
+| 1.1 | Collision measurement from stored blind-diagnosis results (`evaluation/collisions.py`) | **done** |
+| 1.2 | Lab *instrumentation profiles*: the same fault logged two ways (e.g. bare `KeyError` vs a named "required environment variable … is not set" error), same seeds | next |
+| 1.3 | Paired before/after blind diagnosis + bootstrap CI → verification artifact | next |
+| 1.4 | Diagnostic Coverage report (per category / per service) from one experiment manifest | next |
+| 1.5 | Coverage + collision pages in the UI, read from artifacts | next |
+| 1.6 | Containerized demo app (gateway, auth, orders, payments, Postgres, worker) + durable experiment state machine | **blocked: Docker** |
+
+## Phase 2: evidence optimisation
+
+Candidate-evidence registry with measured (not assumed) usefulness; MED re-fitted on measured
+evidence with separate optimisation and evaluation data; greedy and CMI baselines; information-
+removing RCSI transformations; instrumentation recommendations (templates first).
+
+## Phase 3: verified instrumentation
+
+Reviewable patches for supported cases (Python logging, SQLAlchemy pool events, HTTP client
+instrumentation); isolated validation; overhead measurement; verification dashboard and export.
+
+## Phase 4: developer distribution
+
+`failtrace` CLI, GitHub Action (advisory diagnostic check), GitHub App with least-privilege
+permissions, onboarding, public read-only demo on sample data.
+
+## Phase 5: research and model
+
+New held-out environments; FailTrace-SLM v0.2 trained only after new evidence exists; semantic
+evidence verification evaluated on labelled examples; agent comparison; ablations.
+
+## Phase 6: commercial readiness
+
+httpOnly cookie sessions + CSRF, PostgreSQL by default in production, durable DB-claimed workers
+with leases, isolated experiment runner, analytics with opt-out, pilot support.
+
+## Phase 7: later
+
+Failure Atlas, cross-infrastructure learning, agent auditing at scale, enterprise deployment.
+
+## Owner actions that unblock work
+
+1. Install Docker Desktop (WSL 2 backend). Unblocks 1.6 and every containerized experiment.
+2. Install the GitHub CLI (`winget install GitHub.cli`) to check CI runs and, later, open PRs.
+3. Decide whether to verify licences of LogHub-2.0 / RCAEval / AIOpsLab for real-data validation.

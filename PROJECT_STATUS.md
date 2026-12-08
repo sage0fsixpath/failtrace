@@ -1,6 +1,14 @@
 # FailTrace — Project Status
 
-Last updated: 2026-11-27 · Current phase: **FailTrace-SLM v0.1 in the product; MED, DTM and RCSI built and evaluated on lab data**
+Last updated: 2026-12-08 · Current phase: **Phase 1 of the diagnostic-readiness roadmap** (`docs/DEVELOPMENT_ROADMAP.md`)
+
+**2026-12-08, Phase 0 done:**
+- Audit recorded in `docs/CURRENT_STATE_AUDIT.md`. Baseline: backend 179 passed, research 132 passed, frontend typecheck, lint and build clean.
+- Gap analysis, technical debt, commercial and research-verification documents added under `docs/`.
+- First Phase 1 slice: `evaluation/collisions.py`.
+  - Missing environment variable vs invalid configuration is confused by 3 independent diagnosers on both test splits.
+  - That makes it the first instrumentation target.
+- Docker is still the main blocker.
 
 Everything below was actually run on the development machine unless marked *not run*.
 
@@ -67,9 +75,10 @@ Everything below was actually run on the development machine unless marked *not 
 | CPU | Ryzen 7 7435HS | AMD Ryzen 5 5500 (6C/12T) |
 | GPU | RTX 4060 Laptop, 8 GB | **NVIDIA RTX 3050, 6 GB**, driver 610.88, CUDA 13.3 |
 | RAM | 16 GB | **7.9 GB** |
-| Python | 3.11 | 3.14.6 (only interpreter installed) |
+| Python | 3.11 | 3.14.6 (backend), 3.12.10 (training environment, CUDA PyTorch) |
 | Node / npm | – | 24.16.0 / 11.13.0 |
-| git, Docker, PostgreSQL, WSL distro | – | **not installed** |
+| git | – | 2.56.1 (installed 2026-11-27) |
+| Docker, PostgreSQL | – | **not installed** (re-checked 2026-12-08) |
 
 ## Completed
 
@@ -306,8 +315,8 @@ No language model has been trained or evaluated yet.
   - lab recall is optimistic because the detector was written knowing the templates.
 
   Events uploaded before this change carry no flags; re-upload to re-parse.
-- The rule diagnoser treats a harmless "optional module not installed" `ModuleNotFoundError` as a
-  dependency failure. This explains its remaining v0.4 adversarial and healthy-incident errors.
+- ~~The rule diagnoser treats a harmless "optional module not installed" `ModuleNotFoundError` as a
+  dependency failure.~~ Fixed in rule baseline v0.2 (2026-11-27).
 - Category labels are duplicated in `frontend/.../diagnosis-panel.tsx` and
   `backend/app/schemas/diagnosis.py`; generating the frontend from OpenAPI would remove the copy.
 - Investigations run synchronously inside the request. Fine for the baseline, but model inference
@@ -418,8 +427,9 @@ SQLite for local dev (0002), redact before persisting (0003).
 
 ## Resource consumption
 
-Backend test suite: about 20 s on this machine. Frontend production build: about 7 s (Turbopack).
-No GPU used yet.
+Measured 2026-12-08: backend tests 179 passed in 71 s; research tests 132 passed in 186 s;
+frontend production build 15.5 s. GPU: QLoRA fine-tuning took 75 min; SLM inference is about
+2.5 s per incident batched and about 10 s one at a time. See `docs/CURRENT_STATE_AUDIT.md`.
 
 ## Next recommended action
 

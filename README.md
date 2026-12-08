@@ -2,23 +2,35 @@
 
 **Find the root cause. Prove the evidence. Challenge the diagnosis.**
 
-FailTrace is an open-source software incident investigation platform. It turns logs, stack traces
-and configuration into structured, evidence-grounded root cause investigations. FailTrace-ARX
-(Adaptive and Robust Explainable Root Cause Investigation) is its research framework.
+FailTrace is open-source diagnostic intelligence infrastructure: it investigates software failures
+from their evidence and measures whether failures *can* be told apart with the evidence you collect
+([vision](docs/PRODUCT_VISION.md)).
 
-> **Status: early development.** Secure ingestion, redaction, parsing, workspaces and the evidence
-> workspace UI work. Diagnosis, the fine-tuned model and the research modules (MED, DTM, RCSI) are
-> not built yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for verified results and blockers.
+> **Status: research prototype, lab-validated only.** Working and tested:
+>
+> - ingestion, redaction and parsing;
+> - evidence-grounded diagnosis: rule baseline, classical baselines, and FailTrace-SLM (a fine-tuned 1.5B open-weight model), each with a reliability gate;
+> - causal graph and Failure Map;
+> - replay (DTM), stress test (RCSI) and evidence planning (MED);
+> - a collision report.
+>
+> Every result is on synthetic FailTrace-Lab incidents. Nothing has been validated on real
+> production systems. See [PROJECT_STATUS.md](PROJECT_STATUS.md),
+> [docs/CURRENT_STATE_AUDIT.md](docs/CURRENT_STATE_AUDIT.md) and the
+> [roadmap](docs/DEVELOPMENT_ROADMAP.md).
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `backend/` | FastAPI service: ingestion, redaction, parsing, API, (later) controller and research modules |
-| `frontend/` | Next.js investigation workspace |
-| `docs/architecture/` | Architecture plan, backlog, ADRs |
-| `datasets/samples/` | Small redistributable sample incidents |
-| `training/`, `evaluation/`, `failure_lab/`, `inference_server/` | Reserved for later phases |
+| `backend/` | FastAPI service: ingestion, diagnosis pipeline, verifier, gates, MED / DTM / RCSI, Failure Map |
+| `frontend/` | Next.js investigation workspace and `/benchmarks` |
+| `failure_lab/` | In-process fault injection that produces labelled incidents |
+| `datasets/` | Dataset tooling, fine-tuning files, samples (processed data is not committed) |
+| `training/` | QLoRA fine-tuning, generation, gate calibration |
+| `inference_server/` | Local FailTrace-SLM server (127.0.0.1 only) |
+| `evaluation/` | Metrics, baselines, evaluation scripts and stored results |
+| `docs/` | Vision, audit, roadmap, architecture, ADRs |
 
 ## Run locally (Windows, macOS, Linux)
 
@@ -51,12 +63,23 @@ set `FAILTRACE_DATABASE_URL=postgresql+psycopg://…` and install `pip install -
 - Secrets are redacted before storage, and line numbers are preserved. Raw uploads aren't kept.
   Redaction is best-effort ([ADR-0003](docs/architecture/adr/0003-redact-before-persist.md)).
 - Every incident is scoped to a workspace. Non-members get 404s.
-- Core inference will use a locally fine-tuned open-weight model, never a proprietary LLM API.
+- Core inference uses a locally fine-tuned open-weight model, never a proprietary LLM API.
+
+To diagnose with FailTrace-SLM instead of the rule baseline, start the model server
+(needs the training environment and an NVIDIA GPU) and set `FAILTRACE_INFERENCE_BACKEND=hf_local`:
+
+```bash
+training/.venv/Scripts/python inference_server/server.py --adapter training/checkpoints/failtrace-slm-v0.1/best
+```
 
 ## Documentation
 
-- [Architecture plan and backlog](docs/architecture/ARCHITECTURE.md)
-- [Project status](PROJECT_STATUS.md)
+- [Product vision](docs/PRODUCT_VISION.md) · [Current state audit](docs/CURRENT_STATE_AUDIT.md) ·
+  [Gap analysis](docs/GAP_ANALYSIS.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [Technical debt](docs/TECHNICAL_DEBT.md) · [Commercial strategy](docs/COMMERCIAL_STRATEGY.md) ·
+  [Research verification](docs/RESEARCH_VERIFICATION.md)
+- [Architecture plan](docs/architecture/ARCHITECTURE.md) · [Project status](PROJECT_STATUS.md) ·
+  [Evaluation results](evaluation/results/README.md)
 
 ## License
 

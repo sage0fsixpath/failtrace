@@ -1,6 +1,7 @@
 # FailTrace-ARX Architecture Plan
 
-Status: Phase 1 (foundation). This document is the working architecture plan; decisions with
+Status: written in Phase 1 and kept as the base plan; current state is in `docs/CURRENT_STATE_AUDIT.md`
+and the order of work in `docs/DEVELOPMENT_ROADMAP.md`. This document is the working architecture plan; decisions with
 lasting consequences are recorded as ADRs in [`adr/`](adr/).
 
 ## 1. Shape of the system
