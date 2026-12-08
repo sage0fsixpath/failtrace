@@ -3,6 +3,46 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Reworded settings check, chosen on train only (roadmap 1.3e), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
+
+Artifacts: `instrumentation_config_validation_reworded_1a7f3d9783a8971f.json` (new wording) and
+`instrumentation_config_validation_1a7f3d9783a8971f.json` (old wording, re-run so it is also scored on
+the calibration split). Command: `evaluation/instrumentation_experiment.py --profile <profile> [--retrain]`.
+
+**Wording rule (train / validation only):** no word of the line's prefix may occur in any train /
+validation incident of another cause (`prefix_overlap`, stored in the artifact). The old prefix
+`settings check failed` fails it (`failed` in 1,028 incidents, `check` in 206, `settings` in 9). The
+new prefix `setting validator` passes (0, 0). Only the prefix differs between the two profiles.
+
+**Held-out check:** the `calibration` split (catalog-svc, its own formats and vocabulary). It was
+never used to fit these models, to choose the wording, or in 1.3d. It *was* used earlier to fit
+reliability gates; the numbers below are ungated. test_ood is reported too, but it is not a clean check
+of the rule: the rule was written after 1.3d found the problem there.
+
+Retrained TF-IDF / SVD, accuracy on the two target causes and the paired 95% CI on the *other*
+categories (inputs unchanged, only the model differs):
+
+| Method | Split | Old wording: targets | Old: other categories | New wording: targets | New: other categories |
+|---|---|---|---|---|---|
+| tfidf-logreg | test_ood | 0.47 → 0.99 | 0.716 → 0.642, [-0.098, -0.050] degraded | 0.47 → 0.98 | 0.716 → 0.712, [-0.012, +0.004] inconclusive |
+| tfidf-logreg | calibration | 0.45 → 0.99 | 0.744 → 0.756, [+0.004, +0.022] improved | 0.45 → 0.99 | 0.744 → 0.756, [+0.004, +0.022] improved |
+| svd-hgboost | test_ood | 0.50 → 0.98 | 0.674 → 0.644, [-0.056, -0.002] degraded | 0.50 → 0.95 | 0.674 → 0.644, [-0.056, -0.004] degraded |
+| svd-hgboost | calibration | 0.33 → 0.73 | 0.638 → 0.610, [-0.060, +0.002] inconclusive | 0.33 → 0.69 | 0.638 → 0.630, [-0.036, +0.022] inconclusive |
+
+Without retraining, the new wording changes no target accuracy on test or test_ood (same as the old).
+On calibration, the rule baseline goes 0.00 → 0.50 with either wording; it does not learn, so the
+check line's own message is what it reads. Test (seen systems) numbers are in the artifacts.
+
+**What this shows:**
+- The train-only rule removes TF-IDF's test_ood regression, which supports the 1.3d explanation.
+- On the clean held-out system the two wordings are indistinguishable. That system has no phrase
+  like "check failed" in other causes, so it cannot test the rule; it only shows that the new
+  wording does no harm there.
+- **Negative result:** SVD's test_ood regression is unchanged with the new wording, so for SVD the
+  wording is not the cause. Its cause is not identified yet.
+- FailTrace-SLM was not re-scored with the new wording (the old file still holds its 1.3 run, test and
+  test_ood only).
+
 ## Diagnostic coverage per category, failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
 
 **Method:** `evaluation/diagnostic_coverage.py` → `coverage_1a7f3d9783a8971f.json` (the manifest lists every

@@ -93,6 +93,9 @@ If a candidate contribution already exists, revise the claim and cite the prior 
     0.67 → 0.64): a new dependency → configuration shortcut.
   - Cause (1.3d): the phrase "check failed" in the instrumentation line also appears in all 50 unseen-system
     dependency errors and in no training dependency error. Instrumentation wording can collide with unseen phrasing.
+  - 1.3e: a prefix chosen by a train-only rule (no word shared with other causes) removed TF-IDF's test_ood
+    regression; on a clean held-out system both wordings performed the same. SVD's regression stayed, so
+    the wording explains only part of it.
 - **RQ4:** Can regression checks detect meaningful evidence loss between versions?
 - **RQ5:** Can independent evaluation separate reliable from overconfident agents?
 - **RQ6:** How do performance and evidence cost change on unseen infrastructure?

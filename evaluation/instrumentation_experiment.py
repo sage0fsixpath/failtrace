@@ -20,6 +20,11 @@ With ``--slm`` FailTrace-SLM is scored instead, through the running model server
 (inference_server/server.py) and the product's parse + verify path, ungated. Its results are merged
 into the same result file.
 
+Roadmap 1.3e: the ``config_validation_reworded`` prefix was chosen with ``prefix_overlap`` on
+train / validation only (no word of it occurs in any non-target train / validation incident), and is
+also scored on the ``calibration`` split: the catalog-svc system with its own vocabulary, never used
+for fitting, for choosing the wording, or by test_ood.
+
 With ``--retrain`` (roadmap 1.3c) the intervention is "deploy the check *and* retrain": the classical
 methods are refitted on train / validation where every env-var / config incident (standard,
 incomplete, adversarial) was regenerated with the check, then scored on the instrumented test arm.
@@ -32,6 +37,7 @@ import argparse
 import json
 import platform
 import random
+import re
 import sys
 import time
 from datetime import UTC, datetime
@@ -47,7 +53,7 @@ from evaluate_rca import DEFAULT_DATASET, METHODS, RESULTS, is_correct  # noqa: 
 
 from baselines.pipeline import build_view  # noqa: E402
 from failure_lab.generate import generate_adversarial, generate_incident, make_incomplete  # noqa: E402
-from failure_lab.scenarios import PROFILES, use_profile  # noqa: E402
+from failure_lab.scenarios import PREFIXES, PROFILES, use_profile  # noqa: E402
 from ftdataset.build import build_record  # noqa: E402
 from ftdataset.report import dataset_fingerprint  # noqa: E402
 from ftdataset.schema import IncidentRecord  # noqa: E402
@@ -55,7 +61,7 @@ from ftdataset.schema import IncidentRecord  # noqa: E402
 TARGETS = ("missing_env_var", "invalid_configuration")
 SCENARIOS = ("missing_env_var", "invalid_config")  # lab scenario keys that the check changes
 PROFILE = "config_validation"  # default; --profile picks another (results go to a file per profile)
-SPLITS = ("test", "test_ood")
+SPLITS = ("test", "test_ood", "calibration")
 
 
 class SlmMethod:
@@ -107,6 +113,19 @@ def regenerate(rec: IncidentRecord, profile: str) -> IncidentRecord:
         else:
             raise ValueError(f"{rec.incident_id}: subset {rec.subset} is not regenerated")
     return build_record(raw).model_copy(update={"split": rec.split, "family_id": rec.family_id})
+
+
+def prefix_overlap(prefix: str, records: list[IncidentRecord]) -> dict[str, int]:
+    """Per word of ``prefix``: in how many train / validation incidents of *other* causes it occurs.
+    The 1.3e wording rule is that every count is 0. Uses no test data."""
+    words = re.findall(r"[a-z]+", prefix.lower())
+    counts = dict.fromkeys(words, 0)
+    for r in records:
+        if r.split in ("train", "validation") and r.root_cause_category not in TARGETS:
+            seen = {w for f in r.files for w in re.findall(r"[a-z]+", f.text.lower())}
+            for w in words:
+                counts[w] += w in seen
+    return counts
 
 
 def paired_delta_ci(before: list[bool], after: list[bool], n: int = 2000, seed: int = 7) -> tuple[float, float]:
@@ -189,6 +208,8 @@ def main() -> int:
         "dataset": {"file": DEFAULT_DATASET.name, "fingerprint": fingerprint},
         "run": {"utc": datetime.now(UTC).isoformat(timespec="seconds"), "python": platform.python_version(),
                 "platform": platform.platform(terse=True)},
+        "prefix": PREFIXES[PROFILE],
+        "prefix_overlap_train_validation": prefix_overlap(PREFIXES[PROFILE], records),
         "reproducibility": {"regenerated": len(targets), "baseline_differs_from_stored": mismatched,
                             "extra_events_per_incident": sorted(set(extra))},
         "methods": previous,
@@ -212,10 +233,12 @@ def main() -> int:
             if args.retrain:  # regression check: inputs unchanged, only the model differs
                 other = [build_view(r) for r in records
                          if r.split == split and r.subset == "standard" and r.scenario not in SCENARIOS]
-                def acc(m, vs=other) -> float:
-                    return sum(is_correct(v, m.predict(v).predicted) for v in vs) / len(vs)
-                res["other_categories"] = {"n": len(other), "accuracy_before": acc(before_method),
-                                           "accuracy_after": acc(method)}
+                ob = [is_correct(v, before_method.predict(v).predicted) for v in other]
+                oa = [is_correct(v, method.predict(v).predicted) for v in other]
+                oci = paired_delta_ci(ob, oa)
+                res["other_categories"] = {"n": len(other), "accuracy_before": sum(ob) / len(ob),
+                                           "accuracy_after": sum(oa) / len(oa), "delta_ci95": list(oci),
+                                           "verdict": verdict(oci)}
                 print(f"   other categories {split}: {res['other_categories']}")
             res["predictions"] = [{"incident_id": r.incident_id, "gold": v.gold, "before": b, "after": a}
                                   for r, v, b, a in zip(rows, vb, pb, pa, strict=True)]

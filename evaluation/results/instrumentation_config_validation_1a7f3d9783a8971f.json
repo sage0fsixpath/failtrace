@@ -10,12 +10,18 @@
     "fingerprint": "1a7f3d9783a8971f"
   },
   "run": {
-    "utc": "2026-12-08T12:59:25+00:00",
+    "utc": "2026-12-08T14:55:25+00:00",
     "python": "3.14.6",
     "platform": "Windows-11"
   },
+  "prefix": "settings check failed",
+  "prefix_overlap_train_validation": {
+    "settings": 9,
+    "check": 206,
+    "failed": 1028
+  },
   "reproducibility": {
-    "regenerated": 129,
+    "regenerated": 229,
     "baseline_differs_from_stored": [],
     "extra_events_per_incident": [
       0,
@@ -845,6 +851,630 @@
             "after": "abstain"
           }
         ]
+      },
+      "calibration": {
+        "n": 100,
+        "accuracy_before": 0.0,
+        "accuracy_after": 0.5,
+        "delta": 0.5,
+        "delta_ci95": [
+          0.4,
+          0.59
+        ],
+        "fixed": 50,
+        "broken": 0,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 0.0,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.0,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "predictions_changed": 50,
+        "verdict": "improved",
+        "predictions": [
+          {
+            "incident_id": "FTL-CAT-missing_env_var-000",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-001",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-002",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-003",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-004",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-005",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-006",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-007",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-008",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-009",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-010",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-012",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-015",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-016",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-018",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-019",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-021",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-024",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-026",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-027",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-028",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-029",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-030",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-031",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-032",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-033",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-034",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-038",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-039",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-040",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-041",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-042",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-044",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-045",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-047",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-048",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-001",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-002",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-003",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-004",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-006",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-007",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-008",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-009",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-010",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-011",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-013",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-015",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-016",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-017",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-018",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-021",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-022",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-023",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-025",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-026",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-027",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-028",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-029",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-030",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-034",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-035",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-036",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-037",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-038",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-039",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-041",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-043",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-045",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-046",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-047",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-048",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-049",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          }
+        ]
       }
     },
     "tfidf-logreg": {
@@ -1669,6 +2299,630 @@
             "after": "invalid_configuration"
           }
         ]
+      },
+      "calibration": {
+        "n": 100,
+        "accuracy_before": 0.45,
+        "accuracy_after": 0.45,
+        "delta": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "fixed": 0,
+        "broken": 0,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 0.54,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.72,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "predictions_changed": 10,
+        "verdict": "no change",
+        "predictions": [
+          {
+            "incident_id": "FTL-CAT-missing_env_var-000",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-001",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-002",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-003",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-004",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-005",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-006",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-007",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-008",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-009",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-010",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-012",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-015",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-016",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-018",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "dependency_incompatibility"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-019",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-021",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-024",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-026",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-027",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-028",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "dependency_incompatibility"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-029",
+            "gold": "missing_env_var",
+            "before": "request_timeout",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-030",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-031",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-032",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-033",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-034",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-038",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-039",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-040",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-041",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-042",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-044",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "dependency_incompatibility"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-045",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-047",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-048",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-001",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-002",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-003",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-004",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-006",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-007",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-008",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-009",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-010",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-011",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-013",
+            "gold": "invalid_configuration",
+            "before": "request_timeout",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-015",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-016",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-017",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-018",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-021",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-022",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-023",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-025",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-026",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-027",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-028",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-029",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-030",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "network_failure",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-034",
+            "gold": "invalid_configuration",
+            "before": "request_timeout",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-035",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-036",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-037",
+            "gold": "invalid_configuration",
+            "before": "request_timeout",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-038",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-039",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-041",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-043",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-045",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-046",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-047",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-048",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-049",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          }
+        ]
       }
     },
     "svd-hgboost": {
@@ -2488,6 +3742,630 @@
           },
           {
             "incident_id": "FTL-INV-invalid_config-049",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          }
+        ]
+      },
+      "calibration": {
+        "n": 100,
+        "accuracy_before": 0.33,
+        "accuracy_after": 0.34,
+        "delta": 0.01,
+        "delta_ci95": [
+          0.0,
+          0.03
+        ],
+        "fixed": 1,
+        "broken": 0,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 0.26,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.34,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "predictions_changed": 13,
+        "verdict": "inconclusive",
+        "predictions": [
+          {
+            "incident_id": "FTL-CAT-missing_env_var-000",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-001",
+            "gold": "missing_env_var",
+            "before": "request_timeout",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-002",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-003",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-004",
+            "gold": "missing_env_var",
+            "before": "db_pool_exhaustion",
+            "after": "db_pool_exhaustion"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-005",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-006",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "db_pool_exhaustion"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-007",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-008",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-009",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-010",
+            "gold": "missing_env_var",
+            "before": "db_pool_exhaustion",
+            "after": "db_pool_exhaustion"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-012",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "dns_resolution_failure",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "incorrect_service_port",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-015",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-016",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-018",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-019",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-021",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-024",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "dependency_incompatibility"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-026",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-027",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-028",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "dependency_incompatibility"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-029",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-030",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-031",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-032",
+            "gold": "missing_env_var",
+            "before": "db_migration_failure",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-033",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-034",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-038",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-039",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-040",
+            "gold": "missing_env_var",
+            "before": "db_pool_exhaustion",
+            "after": "db_pool_exhaustion"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-041",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-042",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-044",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-045",
+            "gold": "missing_env_var",
+            "before": "request_timeout",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "memory_exhaustion",
+            "after": "memory_exhaustion"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-047",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-048",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-001",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "dns_resolution_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-002",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-003",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-004",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-006",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-007",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "dns_resolution_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-008",
+            "gold": "invalid_configuration",
+            "before": "db_pool_exhaustion",
+            "after": "db_pool_exhaustion"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-009",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-010",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-011",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-013",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "network_failure",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-015",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-016",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-017",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-018",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-021",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-022",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-023",
+            "gold": "invalid_configuration",
+            "before": "dependency_incompatibility",
+            "after": "dependency_incompatibility"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-025",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-026",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-027",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-028",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-029",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-030",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "dns_resolution_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-034",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-035",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-036",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-037",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-038",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-039",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-041",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "dns_resolution_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-043",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-045",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-046",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-047",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-048",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-049",
             "gold": "invalid_configuration",
             "before": "invalid_configuration",
             "after": "invalid_configuration"
@@ -3344,7 +5222,12 @@
         "other_categories": {
           "n": 154,
           "accuracy_before": 0.4935064935064935,
-          "accuracy_after": 0.4935064935064935
+          "accuracy_after": 0.4935064935064935,
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "verdict": "no change"
         },
         "predictions": [
           {
@@ -3547,7 +5430,12 @@
         "other_categories": {
           "n": 500,
           "accuracy_before": 0.4,
-          "accuracy_after": 0.4
+          "accuracy_after": 0.4,
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "verdict": "no change"
         },
         "predictions": [
           {
@@ -4151,6 +6039,640 @@
             "after": "abstain"
           }
         ]
+      },
+      "calibration": {
+        "n": 100,
+        "accuracy_before": 0.0,
+        "accuracy_after": 0.5,
+        "delta": 0.5,
+        "delta_ci95": [
+          0.4,
+          0.59
+        ],
+        "fixed": 50,
+        "broken": 0,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 0.0,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.0,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "predictions_changed": 50,
+        "verdict": "improved",
+        "other_categories": {
+          "n": 500,
+          "accuracy_before": 0.5,
+          "accuracy_after": 0.5,
+          "delta_ci95": [
+            0.0,
+            0.0
+          ],
+          "verdict": "no change"
+        },
+        "predictions": [
+          {
+            "incident_id": "FTL-CAT-missing_env_var-000",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-001",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-002",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-003",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-004",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-005",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-006",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-007",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-008",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-009",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-010",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-012",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-015",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-016",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-018",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-019",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-021",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-024",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-026",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-027",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-028",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-029",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-030",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-031",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-032",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-033",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-034",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-038",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-039",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-040",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-041",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-042",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-044",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-045",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-047",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-048",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-001",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-002",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-003",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-004",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-006",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-007",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-008",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-009",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-010",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-011",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-013",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-015",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-016",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-017",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-018",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-021",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-022",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-023",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-025",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-026",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-027",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-028",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-029",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-030",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-034",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-035",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-036",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-037",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-038",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-039",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-041",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-043",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-045",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-046",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-047",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-048",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-049",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          }
+        ]
       }
     },
     "tfidf-logreg retrained with check": {
@@ -4178,7 +6700,12 @@
         "other_categories": {
           "n": 154,
           "accuracy_before": 1.0,
-          "accuracy_after": 0.9935064935064936
+          "accuracy_after": 0.9935064935064936,
+          "delta_ci95": [
+            -0.01948051948051948,
+            0.0
+          ],
+          "verdict": "inconclusive"
         },
         "predictions": [
           {
@@ -4381,7 +6908,12 @@
         "other_categories": {
           "n": 500,
           "accuracy_before": 0.716,
-          "accuracy_after": 0.642
+          "accuracy_after": 0.642,
+          "delta_ci95": [
+            -0.098,
+            -0.05
+          ],
+          "verdict": "degraded"
         },
         "predictions": [
           {
@@ -4985,6 +7517,640 @@
             "after": "invalid_configuration"
           }
         ]
+      },
+      "calibration": {
+        "n": 100,
+        "accuracy_before": 0.45,
+        "accuracy_after": 0.99,
+        "delta": 0.54,
+        "delta_ci95": [
+          0.45,
+          0.63
+        ],
+        "fixed": 54,
+        "broken": 0,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 0.54,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.0,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "predictions_changed": 54,
+        "verdict": "improved",
+        "other_categories": {
+          "n": 500,
+          "accuracy_before": 0.744,
+          "accuracy_after": 0.756,
+          "delta_ci95": [
+            0.004,
+            0.022
+          ],
+          "verdict": "improved"
+        },
+        "predictions": [
+          {
+            "incident_id": "FTL-CAT-missing_env_var-000",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-001",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-002",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-003",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-004",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-005",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-006",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-007",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-008",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-009",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-010",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-012",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-015",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-016",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-018",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-019",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-021",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-024",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-026",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-027",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-028",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-029",
+            "gold": "missing_env_var",
+            "before": "request_timeout",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-030",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-031",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-032",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-033",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-034",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-038",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-039",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-040",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-041",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-042",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-044",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-045",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-047",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-048",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-001",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-002",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-003",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-004",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-006",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-007",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-008",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-009",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-010",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-011",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-013",
+            "gold": "invalid_configuration",
+            "before": "request_timeout",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-015",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-016",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-017",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-018",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-021",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-022",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-023",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-025",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-026",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-027",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-028",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-029",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-030",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "network_failure",
+            "after": "network_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-034",
+            "gold": "invalid_configuration",
+            "before": "request_timeout",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-035",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-036",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-037",
+            "gold": "invalid_configuration",
+            "before": "request_timeout",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-038",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-039",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-041",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-043",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-045",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-046",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-047",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-048",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-049",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          }
+        ]
       }
     },
     "svd-hgboost retrained with check": {
@@ -5012,7 +8178,12 @@
         "other_categories": {
           "n": 154,
           "accuracy_before": 0.974025974025974,
-          "accuracy_after": 0.987012987012987
+          "accuracy_after": 0.987012987012987,
+          "delta_ci95": [
+            0.0,
+            0.032467532467532464
+          ],
+          "verdict": "inconclusive"
         },
         "predictions": [
           {
@@ -5215,7 +8386,12 @@
         "other_categories": {
           "n": 500,
           "accuracy_before": 0.674,
-          "accuracy_after": 0.644
+          "accuracy_after": 0.644,
+          "delta_ci95": [
+            -0.056,
+            -0.002
+          ],
+          "verdict": "degraded"
         },
         "predictions": [
           {
@@ -5814,6 +8990,640 @@
           },
           {
             "incident_id": "FTL-INV-invalid_config-049",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          }
+        ]
+      },
+      "calibration": {
+        "n": 100,
+        "accuracy_before": 0.33,
+        "accuracy_after": 0.73,
+        "delta": 0.4,
+        "delta_ci95": [
+          0.27,
+          0.53
+        ],
+        "fixed": 52,
+        "broken": 12,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 0.26,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.0,
+          "invalid_configuration->missing_env_var": 0.04
+        },
+        "predictions_changed": 73,
+        "verdict": "improved",
+        "other_categories": {
+          "n": 500,
+          "accuracy_before": 0.638,
+          "accuracy_after": 0.61,
+          "delta_ci95": [
+            -0.06,
+            0.002
+          ],
+          "verdict": "inconclusive"
+        },
+        "predictions": [
+          {
+            "incident_id": "FTL-CAT-missing_env_var-000",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-001",
+            "gold": "missing_env_var",
+            "before": "request_timeout",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-002",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-003",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-004",
+            "gold": "missing_env_var",
+            "before": "db_pool_exhaustion",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-005",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-006",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-007",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-008",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-009",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-010",
+            "gold": "missing_env_var",
+            "before": "db_pool_exhaustion",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-012",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "dns_resolution_failure",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "incorrect_service_port",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-015",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-016",
+            "gold": "missing_env_var",
+            "before": "network_failure",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-018",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-019",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-021",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-024",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-026",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-027",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-028",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-029",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-030",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-031",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-032",
+            "gold": "missing_env_var",
+            "before": "db_migration_failure",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-033",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-034",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "dependency_incompatibility",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-038",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-039",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-040",
+            "gold": "missing_env_var",
+            "before": "db_pool_exhaustion",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-041",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-042",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-044",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-045",
+            "gold": "missing_env_var",
+            "before": "request_timeout",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "memory_exhaustion",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-047",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-048",
+            "gold": "missing_env_var",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-001",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-002",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-003",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-004",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-006",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-007",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-008",
+            "gold": "invalid_configuration",
+            "before": "db_pool_exhaustion",
+            "after": "db_pool_exhaustion"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-009",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-010",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-011",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "dns_resolution_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-013",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "network_failure",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-015",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-016",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-017",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-018",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-021",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-022",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-023",
+            "gold": "invalid_configuration",
+            "before": "dependency_incompatibility",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-025",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "request_timeout"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-026",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-027",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-028",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "dependency_incompatibility"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-029",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-030",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-034",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-035",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-036",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-037",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-038",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-039",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-041",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "dns_resolution_failure",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-043",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-045",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-046",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "db_migration_failure"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-047",
+            "gold": "invalid_configuration",
+            "before": "abstain",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-048",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-CAT-invalid_config-049",
             "gold": "invalid_configuration",
             "before": "invalid_configuration",
             "after": "invalid_configuration"

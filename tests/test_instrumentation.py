@@ -8,6 +8,7 @@ from instrumentation_experiment import paired_delta_ci, verdict
 from failure_lab.generate import generate_incident
 from failure_lab.scenarios import use_profile
 from failure_lab.systems import SYSTEMS
+from ftdataset.build import build_record
 
 MARK = "settings check failed"
 
@@ -69,3 +70,20 @@ def test_full_profile_also_reports_unparseable_config_files() -> None:
         assert len([line for line in full if MARK in line]) == 1  # every config failure gets one check line
         if any("could not be parsed" in line for line in full):
             assert not any(MARK in line for line in partial)  # the first profile skips parse errors
+
+
+def test_reworded_profile_changes_only_the_prefix() -> None:
+    for run in range(4):
+        old = _text("billing-worker", "missing_env_var", run, "config_validation")
+        new = _text("billing-worker", "missing_env_var", run, "config_validation_reworded")
+        assert [line.replace(MARK, "setting validator") for line in old] == new
+
+
+def test_prefix_overlap_counts_other_causes_in_train_only() -> None:
+    from instrumentation_experiment import prefix_overlap
+
+    raw = generate_incident(sorted(SYSTEMS)[0], "pool_exhaustion", 0)
+    rec = build_record(raw)
+    word = next(w for w in ("connection", "pool", "timeout") if w in rec.files[0].text.lower())
+    assert prefix_overlap(f"{word} zzqx", [rec.model_copy(update={"split": "train"})]) == {word: 1, "zzqx": 0}
+    assert prefix_overlap(word, [rec.model_copy(update={"split": "test"})]) == {word: 0}  # test data never counts

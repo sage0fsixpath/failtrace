@@ -33,8 +33,12 @@ from failure_lab.vocab import variant as _variant
 # Instrumentation profile (roadmap 1.2). "baseline" is what the lab has always logged.
 # "config_validation" adds the line a startup settings check would log, naming the missing or invalid
 # setting. "full_config_validation" also reports config files it could not parse (roadmap 1.3d).
+# "config_validation_reworded" is config_validation with a prefix chosen on train/validation only
+# (roadmap 1.3e, see evaluation/instrumentation_experiment.py: prefix_overlap).
 # Profiles add log lines but never draw from ``rng``, so one seed gives the same incident otherwise.
-PROFILES = ("baseline", "config_validation", "full_config_validation")
+PROFILES = ("baseline", "config_validation", "full_config_validation", "config_validation_reworded")
+PREFIXES = {"config_validation": "settings check failed", "full_config_validation": "settings check failed",
+            "config_validation_reworded": "setting validator"}
 _PROFILE: ContextVar[str] = ContextVar("failtrace_lab_profile", default="baseline")
 
 
@@ -50,8 +54,9 @@ def use_profile(profile: str) -> Iterator[None]:
 
 
 def _validation_line(rec: LogRecorder, ctx: RunContext, message: str, *, parse_error: bool = False) -> None:
-    if _PROFILE.get() == "full_config_validation" or (_PROFILE.get() == "config_validation" and not parse_error):
-        rec.log("ERROR", ctx.main_service, f"settings check failed: {message}", Role.ROOT)
+    profile = _PROFILE.get()
+    if profile == "full_config_validation" or (profile != "baseline" and not parse_error):
+        rec.log("ERROR", ctx.main_service, f"{PREFIXES[profile]}: {message}", Role.ROOT)
 
 
 # Documented acquisition-cost constants for MED (design assumptions, not measurements):
