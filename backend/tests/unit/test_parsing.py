@@ -36,6 +36,13 @@ def test_impossible_dates_do_not_fail_the_upload() -> None:
     assert process_upload("a.log", text, max_bytes=10_000, start_index=1, reference_date=ref).events
 
 
+def test_syslog_date_after_reference_is_last_year() -> None:
+    new_year = datetime(2027, 1, 1, 0, 5, tzinfo=UTC)
+    assert find_timestamp("Dec 31 23:59:58 host app: x", reference_date=new_year).value.year == 2026
+    assert find_timestamp("Jan  1 00:00:01 host app: x", reference_date=new_year).value.year == 2027
+    assert find_timestamp("Nov 25 10:00:00 host app: x", reference_date=REF).value.year == REF.year
+
+
 def test_text_line_fields() -> None:
     [rec] = parse_log_text(
         "api-1  | 2026-11-25 10:00:04 ERROR request_id=abc123 trace_id=t-9 "

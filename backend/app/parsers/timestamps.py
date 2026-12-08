@@ -93,11 +93,13 @@ def find_timestamp(
             return ParsedTimestamp(dt.astimezone(UTC), m.group(0), m.span(), False)
 
     if m := _SYSLOG.search(head):
-        year = (reference_date or datetime.now(UTC)).year
+        ref = reference_date or datetime.now(UTC)
+        month = _MONTHS[m["mon"].lower()]
+        # syslog has no year: a date later than the reference belongs to the year before (Dec 31 seen on Jan 1)
+        year = ref.year - 1 if (month, int(m["d"])) > (ref.month, ref.day + 1) else ref.year
         try:
-            dt = datetime(year, _MONTHS[m["mon"].lower()], int(m["d"]), int(m["h"]), int(m["mi"]),
-                          int(m["s"]), tzinfo=UTC)
-        except ValueError:  # e.g. Feb 29 against a non-leap reference year
+            dt = datetime(year, month, int(m["d"]), int(m["h"]), int(m["mi"]), int(m["s"]), tzinfo=UTC)
+        except ValueError:  # e.g. Feb 29 against a non-leap year
             return None
         return ParsedTimestamp(dt, m.group(0), m.span(), True, date_assumed=True)
 

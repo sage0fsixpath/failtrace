@@ -28,6 +28,7 @@ for p in (ROOT, ROOT / "backend", ROOT / "datasets" / "processing", ROOT / "eval
         sys.path.insert(0, str(p))
 
 import numpy as np  # noqa: E402
+from evaluate_rca import is_correct  # noqa: E402
 from sklearn.linear_model import LogisticRegression  # noqa: E402
 from sklearn.model_selection import GroupKFold  # noqa: E402
 
@@ -43,13 +44,6 @@ DATASET = ROOT / "datasets" / "processed" / "failtrace-lab-v0.6.0.jsonl"
 TARGET_RISK = 0.10
 FOLDS = 5
 SEED = 1234
-
-
-def is_correct(view: IncidentView, predicted: str) -> bool:
-    rec = view.record
-    if rec.subset == "multi_fault":
-        return predicted in {rec.root_cause_category, *(a.category for a in rec.additional_root_causes)}
-    return predicted == view.gold  # healthy / incomplete: gold is "abstain", so any answer is wrong
 
 
 def rows_for(method, views: list[IncidentView]) -> tuple[np.ndarray, np.ndarray, int]:

@@ -39,6 +39,7 @@ import numpy as np  # noqa: E402
 from calibrate_model import TARGET_RISK, ece  # noqa: E402
 from calibrate_on_system import cross_fit, operating_points, threshold_for  # noqa: E402
 from calibrate_shift_aware import _fit  # noqa: E402
+from evaluate_rca import is_correct  # noqa: E402
 from evaluate_slm import DATASET, GEN_DIR, SFT_DIR, verified_answer, visible_ids  # noqa: E402
 
 from app.calibration.reliability import FEATURE_NAMES, PARAMS_DIR, ReliabilityModel  # noqa: E402
@@ -54,14 +55,6 @@ CANDIDATES: dict[str, tuple[str, ...]] = {
     "F_evidence_plus_probability": (*FEATURE_NAMES, "score_logit"),
     "D_score_and_margin": ("raw_score", "margin"),
 }
-
-
-def correct(rec: IncidentRecord, predicted: str) -> bool:
-    if rec.abstain:
-        return False  # any answer on a healthy or incomplete incident is wrong
-    if rec.subset == "multi_fault":
-        return predicted in {rec.root_cause_category, *(a.category for a in rec.additional_root_causes)}
-    return predicted == rec.root_cause_category
 
 
 def main() -> int:
@@ -90,7 +83,7 @@ def main() -> int:
                             g.get("cause_probs"))
         if v["predicted"] == ABSTAIN:
             continue
-        rows.append({"family": rec.family_id, "correct": correct(rec, v["predicted"]), "features": v["features"]})
+        rows.append({"family": rec.family_id, "correct": is_correct(view, v["predicted"]), "features": v["features"]})
     n_total = len(calibration)
     y = np.array([r["correct"] for r in rows], dtype=int)
     groups = [r["family"] for r in rows]

@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from app.api.incidents import purge_expired
-from app.database.models import AuditEvent, Incident, UploadedFile
+from app.database.models import AuditEvent, Incident, LogEvent, UploadedFile
 from app.database.session import get_sessionmaker
 from tests.conftest import first_workspace, register
 
@@ -182,6 +182,21 @@ def test_expired_incidents_are_purged(client: TestClient) -> None:
         assert db.scalars(select(UploadedFile)).all() == []
     assert client.get(f"/api/v1/incidents/{old}", headers=h).status_code == 404
     assert client.get(f"/api/v1/incidents/{keep}", headers=h).status_code == 200
+
+
+def test_upload_racing_another_gets_409_not_500(client: TestClient) -> None:
+    h = register(client, "race@example.com")
+    incident_id = _incident(client, h)
+    client.post(f"/api/v1/incidents/{incident_id}/files", headers=h, files={"file": ("a.log", LOG, "text/plain")})
+    # Simulate a concurrent upload that counted events before the last one was written: the next
+    # upload then numbers its first event like an existing one.
+    with get_sessionmaker()() as db:
+        db.delete(db.scalars(select(LogEvent).order_by(LogEvent.event_key)).first())
+        db.commit()
+    r = client.post(f"/api/v1/incidents/{incident_id}/files", headers=h, files={"file": ("b.log", LOG, "text/plain")})
+    assert r.status_code == 409
+    with get_sessionmaker()() as db:  # the failed upload left nothing behind
+        assert [f.original_filename for f in db.scalars(select(UploadedFile))] == ["a.log"]
 
 
 def test_login_rate_limited(client: TestClient) -> None:

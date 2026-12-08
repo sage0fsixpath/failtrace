@@ -6,6 +6,7 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, HTTPException, Query, Request, UploadFile
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.audit import record_audit
@@ -159,7 +160,11 @@ def upload_file(
         details={"kind": stored.kind, "size_bytes": stored.size_bytes,
                  "redactions": len(processed.redaction.redactions)},
     )
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError as exc:  # another upload to this incident took the same event numbers first
+        db.rollback()
+        raise HTTPException(409, "Another upload to this incident is in progress; try again") from exc
     return UploadResult(
         file=UploadedFileOut.model_validate(stored),
         events_created=len(processed.events),

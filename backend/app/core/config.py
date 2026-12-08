@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     max_files_per_incident: int = Field(default=20, ge=1)
     store_raw_uploads: bool = False
 
-    inference_backend: Literal["rule_based", "hf_local", "llama_cpp", "remote"] = "rule_based"
+    inference_backend: Literal["rule_based", "hf_local"] = "rule_based"
     # FailTrace-SLM inference server (inference_server/server.py); loopback only.
     slm_url: str = "http://127.0.0.1:8765"
     slm_token: str | None = None
