@@ -20,7 +20,8 @@ instrumentation change helps. Runs on the in-process lab because Docker is unava
 | 1.1 | Collision measurement from stored blind-diagnosis results (`evaluation/collisions.py`) | **done** |
 | 1.2 | Lab *instrumentation profiles*: the same fault logged two ways (e.g. bare `KeyError` vs a named "required environment variable … is not set" error), same seeds | **done** (`config_validation` profile) |
 | 1.3 | Paired before/after blind diagnosis + bootstrap CI → verification artifact | **done**: negative result, no accuracy change; collision worse for learned models ([results](../evaluation/results/README.md)) |
-| 1.3b | Diagnoser that reads the settings-check line, designed on train only; SLM scored on both arms | next |
+| 1.3b | SLM scored on both arms | **done**: no change (49/50 still confused on test_ood) |
+| 1.3c | Diagnoser that reads the settings-check line, designed on train only, then re-measured | next |
 | 1.4 | Diagnostic Coverage report (per category / per service) from one experiment manifest | next |
 | 1.5 | Coverage + collision pages in the UI, read from artifacts | next |
 | 1.6 | Containerized demo app (gateway, auth, orders, payments, Postgres, worker) + durable experiment state machine | **blocked: Docker** |

@@ -16,11 +16,14 @@ Protocol:
   Accuracy verdict: improved (CI > 0), degraded (CI < 0), no change (CI = [0, 0]), else inconclusive.
   Collision rates before/after and the number of changed predictions are reported beside it.
 
-FailTrace-SLM is not scored here (needs the GPU generation stage; see the roadmap).
+With ``--slm`` FailTrace-SLM is scored instead, through the running model server
+(inference_server/server.py) and the product's parse + verify path, ungated. Its results are merged
+into the same result file.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import platform
 import random
@@ -28,6 +31,7 @@ import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[1]
 for p in (ROOT, ROOT / "backend", ROOT / "datasets" / "processing", ROOT / "evaluation"):
@@ -46,6 +50,43 @@ from ftdataset.schema import IncidentRecord  # noqa: E402
 TARGETS = ("missing_env_var", "invalid_configuration")
 PROFILE = "config_validation"
 SPLITS = ("test", "test_ood")
+
+
+class SlmMethod:
+    """FailTrace-SLM v0.1 via the local model server: product prompt, greedy answer, product verifier."""
+
+    name = "failtrace-slm v0.1"
+
+    def __init__(self) -> None:
+        from app.core.config import get_settings
+        from app.inference.slm import SlmClient
+
+        settings = get_settings()
+        self.client = SlmClient(settings.slm_url, settings.slm_token, settings.slm_timeout_s)
+        self.identity = self.client.health()
+
+    def fit(self, *_: object) -> None:
+        pass
+
+    def predict(self, view):
+        from evaluate_slm import verified_answer
+
+        from app.inference.slm import SlmUnavailable
+        from app.inference.slm_prompt import render_prompt
+
+        budget = 2600  # render_prompt's default; shrunk like build_sft.py when the server says it's too long
+        while True:
+            prompt = render_prompt(view.shown, environment=view.record.environment, line_counts=view.line_counts,
+                                   max_chars=budget)
+            try:
+                reply = self.client.generate(prompt.messages())
+                break
+            except SlmUnavailable as exc:
+                if "returned 400" not in str(exc) or budget < 400:
+                    raise
+                budget = int(budget * 0.85)
+        v = verified_answer(reply.get("text", ""), view, set(prompt.shown_keys), reply.get("cause_probs"))
+        return SimpleNamespace(predicted=v["predicted"])
 
 
 def regenerate(rec: IncidentRecord, profile: str) -> IncidentRecord:
@@ -94,6 +135,9 @@ def compare(golds: list[str], before: list[str], after: list[str], ok_b: list[bo
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--slm", action="store_true", help="score FailTrace-SLM (model server must be running)")
+    args = ap.parse_args()
     records = [IncidentRecord.model_validate_json(x) for x in DEFAULT_DATASET.read_text(encoding="utf-8").splitlines()]
     fingerprint = dataset_fingerprint(records)
     targets = [r for r in records if r.split in SPLITS and r.subset == "standard" and r.root_cause_category in TARGETS]
@@ -105,7 +149,10 @@ def main() -> int:
     print(f"regenerated {len(targets)} incidents x 2 in {time.perf_counter() - t0:.0f}s; "
           f"{len(mismatched)} differ from the stored text; extra events per incident {sorted(set(extra))}")
 
-    views = {s: [build_view(r) for r in records if r.split == s] for s in ("train", "validation")}
+    path = RESULTS / f"instrumentation_{PROFILE}_{fingerprint}.json"
+    previous = json.loads(path.read_text(encoding="utf-8"))["methods"] if path.exists() else {}
+    methods = [SlmMethod] if args.slm else list(METHODS.values())
+    views = {} if args.slm else {s: [build_view(r) for r in records if r.split == s] for s in ("train", "validation")}
     report: dict = {
         "experiment": "instrumentation: startup settings check names the missing/invalid setting",
         "profile": PROFILE,
@@ -115,11 +162,11 @@ def main() -> int:
                 "platform": platform.platform(terse=True)},
         "reproducibility": {"regenerated": len(targets), "baseline_differs_from_stored": mismatched,
                             "extra_events_per_incident": sorted(set(extra))},
-        "methods": {},
+        "methods": previous,
     }
-    for cls in METHODS.values():
+    for cls in methods:
         method = cls()
-        method.fit(views["train"], views["validation"])
+        method.fit(views.get("train"), views.get("validation"))
         out: dict = {}
         for split in SPLITS:
             rows = [r for r in targets if r.split == split]
@@ -139,7 +186,6 @@ def main() -> int:
                   f"changed {res['predictions_changed']}  {res['verdict']}  collisions {res['confusion_before']} -> "
                   f"{res['confusion_after']}")
         report["methods"][method.name] = out
-    path = RESULTS / f"instrumentation_{PROFILE}_{fingerprint}.json"
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"-> {path.relative_to(ROOT)}")
     return 0

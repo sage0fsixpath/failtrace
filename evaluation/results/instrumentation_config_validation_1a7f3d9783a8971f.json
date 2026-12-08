@@ -10,7 +10,7 @@
     "fingerprint": "1a7f3d9783a8971f"
   },
   "run": {
-    "utc": "2026-12-08T11:30:35+00:00",
+    "utc": "2026-12-08T12:00:41+00:00",
     "python": "3.14.6",
     "platform": "Windows-11"
   },
@@ -2184,6 +2184,830 @@
             "incident_id": "FTL-INV-missing_env_var-048",
             "gold": "missing_env_var",
             "before": "db_connection_refused",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-001",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-002",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-003",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-004",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-006",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-007",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-008",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-009",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-010",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-011",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-013",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-015",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-016",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-017",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-018",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-021",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-022",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-023",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-025",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-026",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-027",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-028",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-029",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-030",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-034",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-035",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-036",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-037",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-038",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-039",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-041",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-043",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-045",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-046",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-047",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-048",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-invalid_config-049",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          }
+        ]
+      }
+    },
+    "failtrace-slm v0.1": {
+      "test": {
+        "n": 29,
+        "accuracy_before": 0.896551724137931,
+        "accuracy_after": 0.896551724137931,
+        "delta": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "fixed": 0,
+        "broken": 0,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 0.2,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.2,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "predictions_changed": 0,
+        "verdict": "no change",
+        "predictions": [
+          {
+            "incident_id": "FTL-ORD-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-ORD-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-ORD-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-ORD-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-ORD-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-005",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-019",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-020",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-032",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-033",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-040",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-042",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-ORD-invalid_config-044",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "missing_env_var",
+            "after": "missing_env_var"
+          },
+          {
+            "incident_id": "FTL-BIL-missing_env_var-049",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-invalid_config-000",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-invalid_config-012",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-invalid_config-014",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-invalid_config-024",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-BIL-invalid_config-031",
+            "gold": "invalid_configuration",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          }
+        ]
+      },
+      "test_ood": {
+        "n": 100,
+        "accuracy_before": 0.5,
+        "accuracy_after": 0.5,
+        "delta": 0.0,
+        "delta_ci95": [
+          0.0,
+          0.0
+        ],
+        "fixed": 0,
+        "broken": 0,
+        "confusion_before": {
+          "missing_env_var->invalid_configuration": 1.0,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "confusion_after": {
+          "missing_env_var->invalid_configuration": 0.98,
+          "invalid_configuration->missing_env_var": 0.0
+        },
+        "predictions_changed": 1,
+        "verdict": "no change",
+        "predictions": [
+          {
+            "incident_id": "FTL-INV-missing_env_var-000",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-001",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-002",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-003",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-004",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-005",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-006",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-007",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-008",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-009",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-010",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-011",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-012",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-013",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-014",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-015",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-016",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-017",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-018",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-019",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-020",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-021",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-022",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-023",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-024",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-025",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-026",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-027",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-028",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-029",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-030",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "abstain"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-031",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-032",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-033",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-034",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-035",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-036",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-037",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-038",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-039",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-040",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-041",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-042",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-043",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-044",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-045",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-046",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-047",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
+            "after": "invalid_configuration"
+          },
+          {
+            "incident_id": "FTL-INV-missing_env_var-048",
+            "gold": "missing_env_var",
+            "before": "invalid_configuration",
             "after": "invalid_configuration"
           },
           {

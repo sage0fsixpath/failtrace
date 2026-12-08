@@ -49,8 +49,8 @@ If a candidate contribution already exists, revise the claim and cite the prior 
 - **RQ2:** Can measured evidence optimisation improve discrimination under a fixed budget?
 - **RQ3:** Do instrumentation interventions improve reliability on held-out environments?
   - First lab measurement: `evaluation/results/instrumentation_config_validation_1a7f3d9783a8971f.json`.
-  - A named settings-check line gave no accuracy change for 3 frozen diagnosers; learned models confused
-    the pair *more* on test_ood. SLM not yet scored.
+  - A named settings-check line gave no accuracy change for 4 frozen diagnosers, FailTrace-SLM included;
+    the classical learned models confused the pair *more* on test_ood, and the SLM kept confusing it (98%).
 - **RQ4:** Can regression checks detect meaningful evidence loss between versions?
 - **RQ5:** Can independent evaluation separate reliable from overconfident agents?
 - **RQ6:** How do performance and evidence cost change on unseen infrastructure?

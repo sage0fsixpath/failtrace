@@ -12,8 +12,10 @@ fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
   dataset text for all 129. Profile `config_validation` adds one line from a startup settings check
   that names the missing or invalid setting (e.g. `settings check failed: required environment
   variable S3_BUCKET is not set`). Config parse errors get no extra line.
-- Diagnosers: rule v0.2, TF-IDF LR and SVD-HGB, frozen (fitted on train / validation only).
-  FailTrace-SLM was not scored (it needs the GPU generation stage).
+- Diagnosers: rule v0.2, TF-IDF LR and SVD-HGB, frozen (fitted on train / validation only), and
+  FailTrace-SLM v0.1 (`--slm`). The SLM ran through the local model server with the product's
+  prompt, parser and verifier, ungated. Its baseline-arm answers match the stored SLM run on 127 of
+  129 incidents (the stored run used batched generation and token-fitted prompts).
 - Paired comparison per incident, 95% bootstrap CI of the accuracy change.
 
 | Diagnoser | Split | n | Accuracy before → after | Predictions changed | env → config confusion |
@@ -21,8 +23,13 @@ fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 | rule v0.2 | test / test_ood | 29 / 100 | 0.59 → 0.59 / 0.50 → 0.50 | 0 / 0 | 0% → 0% / 0% → 0% |
 | TF-IDF LR | test / test_ood | 29 / 100 | 0.79 → 0.79 / 0.47 → 0.47 | 0 / 8 | 0% → 0% / **54% → 68%** |
 | SVD-HGB | test / test_ood | 29 / 100 | 0.69 → 0.69 / 0.50 → 0.50 | 0 / 18 | 7% → 7% / **32% → 68%** |
+| FailTrace-SLM v0.1 | test / test_ood | 29 / 100 | 0.90 → 0.90 / 0.50 → 0.50 | 0 / 1 | 20% → 20% / 100% → 98% |
 
-**Result: negative.** Accuracy didn't change for any diagnoser (every CI is [0, 0]).
+**Result: negative.** Accuracy didn't change for any of the four diagnosers (every CI is [0, 0]).
+- FailTrace-SLM ignored the line: on test_ood it still diagnosed 49 of 50 missing-env-var incidents
+  as invalid configuration even when the log said `required environment variable … is not set`.
+  The one changed answer became an abstention. The fine-tuned model relies on patterns learned from
+  the seen systems, not on reading this message.
 - The new line reached the diagnosers: it was in the selected evidence for all 50 test_ood
   missing-env-var incidents.
 - The rule baseline has no rule that reads it.
