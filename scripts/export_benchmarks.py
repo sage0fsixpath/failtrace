@@ -72,10 +72,25 @@ def main() -> int:
     if med:
         studies["med"] = {"source": f"med_simulated_{FINGERPRINT}.json", "budget": med["budget"],
                           "responder": med["responder"], "splits": med["splits"]}
+    coverage, collisions = {}, {}
+    cov = load(f"coverage_{FINGERPRINT}.json")
+    if cov:  # per split: diagnoser -> category -> {accuracy, n, status, top_wrong}
+        coverage = {"source": f"coverage_{FINGERPRINT}.json", "status_rule": cov["status_rule"],
+                    "splits": {sp: {m: {c: {k: r[k] for k in ("n", "accuracy", "status", "top_wrong")}
+                                        for c, r in rows.items()}
+                                    for m, rows in v["per_method"].items()}
+                               for sp, v in cov["splits"].items()}}
+    col = load(f"collisions_{FINGERPRINT}.json")
+    if col:
+        collisions = {"source": f"collisions_{FINGERPRINT}.json",
+                      "splits": {sp: {"pairs": [p for p in v["pairs_across_methods"] if p["n_methods"] >= 2],
+                                      "groups": v["collision_groups"]}
+                                 for sp, v in col["splits"].items()}}
     data = {"dataset": {"name": "failtrace-lab v0.6.0", "fingerprint": FINGERPRINT,
                         "test": "unseen incident families of the training systems",
                         "test_ood": "an unseen system (inventory service) with its own wording"},
-            "exported_utc": datetime.now(UTC).isoformat(timespec="seconds"), "rca": rca, "studies": studies}
+            "exported_utc": datetime.now(UTC).isoformat(timespec="seconds"), "rca": rca, "studies": studies,
+            "coverage": coverage, "collisions": collisions}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=2), encoding="utf-8")
     print(f"{len(rca)} RCA rows, studies: {', '.join(studies)} -> {OUT.relative_to(ROOT)}")

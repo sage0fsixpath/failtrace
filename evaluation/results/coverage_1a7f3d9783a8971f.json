@@ -1,0 +1,1522 @@
+{
+  "report": "diagnostic coverage per category (standard incidents, ungated diagnosers)",
+  "dataset_fingerprint": "1a7f3d9783a8971f",
+  "status_rule": {
+    "covered_ci_low": 0.8,
+    "blind_spot_ci_high": 0.5
+  },
+  "run_utc": "2026-12-08T13:35:34+00:00",
+  "manifest": {
+    "rca_rule-based-baseline_1a7f3d9783a8971f.json": "15e25cc41dab6071384a1322b5ea43e14c783c2601154b1c6ae8d94fed6ef063",
+    "rca_tfidf-logreg_1a7f3d9783a8971f.json": "aacb1216457c44a432fe8a0273251971669848efa5a3b337dd78cd8e7838e00c",
+    "rca_svd-hgboost_1a7f3d9783a8971f.json": "e965b52541218b22f8cb26dfa94693577a7e5dcd4667ee165ece57649eba583d",
+    "rca_slm-ft-v0.1_test_1a7f3d9783a8971f.json": "330978fd655d63a95ccf2a963cf38ed5dce90c331e5a36c87afe73df27665b4c",
+    "rca_slm-ft-v0.1_test_ood_1a7f3d9783a8971f.json": "eaa48803d75e73e1fe13eed3e35547c22b24e75f49f6fb2762e1427cbc5a9da8"
+  },
+  "splits": {
+    "test": {
+      "per_method": {
+        "rule-based-baseline 0.2.0": {
+          "abstain": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "correct": 0,
+            "wrong": 15,
+            "abstained": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "failed_health_check",
+              15
+            ]
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 14,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.2153
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "correct": 13,
+            "wrong": 0,
+            "abstained": 2,
+            "accuracy": 0.8667,
+            "ci95": [
+              0.6212,
+              0.9626
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "correct": 16,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8064,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 14,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.2153
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "correct": 2,
+            "wrong": 12,
+            "abstained": 0,
+            "accuracy": 0.1429,
+            "ci95": [
+              0.0401,
+              0.3994
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "missing_env_var",
+              12
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8157,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "network_failure": {
+            "n": 16,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 16,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.1936
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 17,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.1843
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          }
+        },
+        "tfidf-logreg": {
+          "abstain": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7847,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "correct": 16,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8064,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7847,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "correct": 8,
+            "wrong": 6,
+            "abstained": 0,
+            "accuracy": 0.5714,
+            "ci95": [
+              0.3259,
+              0.7862
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "missing_env_var",
+              6
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8157,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "network_failure": {
+            "n": 16,
+            "correct": 16,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8064,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8157,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          }
+        },
+        "svd-hgboost": {
+          "abstain": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 1,
+            "accuracy": 0.9333,
+            "ci95": [
+              0.7018,
+              0.9881
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7847,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 1,
+            "accuracy": 0.9333,
+            "ci95": [
+              0.7018,
+              0.9881
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "correct": 14,
+            "wrong": 1,
+            "abstained": 0,
+            "accuracy": 0.9333,
+            "ci95": [
+              0.7018,
+              0.9881
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "memory_exhaustion",
+              1
+            ]
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "correct": 16,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8064,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7847,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "correct": 6,
+            "wrong": 6,
+            "abstained": 2,
+            "accuracy": 0.4286,
+            "ci95": [
+              0.2138,
+              0.6741
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "missing_env_var",
+              6
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8157,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "correct": 14,
+            "wrong": 1,
+            "abstained": 0,
+            "accuracy": 0.9333,
+            "ci95": [
+              0.7018,
+              0.9881
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "invalid_configuration",
+              1
+            ]
+          },
+          "network_failure": {
+            "n": 16,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 1,
+            "accuracy": 0.9375,
+            "ci95": [
+              0.7167,
+              0.9889
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8157,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          }
+        },
+        "failtrace-slm v0.1": {
+          "abstain": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7847,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "correct": 15,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7961,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "correct": 16,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8064,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7847,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "correct": 14,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.7847,
+              1.0
+            ],
+            "status": "partial",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8157,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "correct": 10,
+            "wrong": 5,
+            "abstained": 0,
+            "accuracy": 0.6667,
+            "ci95": [
+              0.4171,
+              0.8482
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "invalid_configuration",
+              5
+            ]
+          },
+          "network_failure": {
+            "n": 16,
+            "correct": 16,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8064,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "correct": 17,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.8157,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          }
+        }
+      },
+      "summary": {
+        "abstain": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "db_connection_refused": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "db_migration_failure": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "db_pool_exhaustion": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "dependency_incompatibility": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "dns_resolution_failure": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "incorrect_service_port": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "invalid_configuration": {
+          "best": "failtrace-slm v0.1",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "memory_exhaustion": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "missing_env_var": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "network_failure": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "request_timeout": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        }
+      }
+    },
+    "test_ood": {
+      "per_method": {
+        "rule-based-baseline 0.2.0": {
+          "abstain": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 50,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 50,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 50,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 50,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 50,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "network_failure": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 50,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 0,
+            "abstained": 50,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": null
+          }
+        },
+        "tfidf-logreg": {
+          "abstain": {
+            "n": 50,
+            "correct": 5,
+            "wrong": 45,
+            "abstained": 0,
+            "accuracy": 0.1,
+            "ci95": [
+              0.0435,
+              0.2136
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "db_connection_refused",
+              28
+            ]
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "correct": 3,
+            "wrong": 47,
+            "abstained": 0,
+            "accuracy": 0.06,
+            "ci95": [
+              0.0206,
+              0.1622
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "db_migration_failure",
+              40
+            ]
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "correct": 48,
+            "wrong": 2,
+            "abstained": 0,
+            "accuracy": 0.96,
+            "ci95": [
+              0.8654,
+              0.989
+            ],
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              1
+            ]
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "correct": 36,
+            "wrong": 14,
+            "abstained": 0,
+            "accuracy": 0.72,
+            "ci95": [
+              0.5833,
+              0.8253
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "network_failure",
+              6
+            ]
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "correct": 48,
+            "wrong": 2,
+            "abstained": 0,
+            "accuracy": 0.96,
+            "ci95": [
+              0.8654,
+              0.989
+            ],
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              2
+            ]
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "correct": 47,
+            "wrong": 3,
+            "abstained": 0,
+            "accuracy": 0.94,
+            "ci95": [
+              0.8378,
+              0.9794
+            ],
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              3
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "correct": 46,
+            "wrong": 4,
+            "abstained": 0,
+            "accuracy": 0.92,
+            "ci95": [
+              0.8116,
+              0.9685
+            ],
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              4
+            ]
+          },
+          "missing_env_var": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 50,
+            "abstained": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "invalid_configuration",
+              27
+            ]
+          },
+          "network_failure": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 50,
+            "correct": 22,
+            "wrong": 28,
+            "abstained": 0,
+            "accuracy": 0.44,
+            "ci95": [
+              0.3116,
+              0.5769
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "db_connection_refused",
+              14
+            ]
+          }
+        },
+        "svd-hgboost": {
+          "abstain": {
+            "n": 50,
+            "correct": 28,
+            "wrong": 22,
+            "abstained": 0,
+            "accuracy": 0.56,
+            "ci95": [
+              0.4231,
+              0.6884
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "db_connection_refused",
+              11
+            ]
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "correct": 7,
+            "wrong": 42,
+            "abstained": 1,
+            "accuracy": 0.14,
+            "ci95": [
+              0.0695,
+              0.2619
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "db_migration_failure",
+              36
+            ]
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "correct": 49,
+            "wrong": 1,
+            "abstained": 0,
+            "accuracy": 0.98,
+            "ci95": [
+              0.895,
+              0.9965
+            ],
+            "status": "covered",
+            "top_wrong": [
+              "invalid_configuration",
+              1
+            ]
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "correct": 3,
+            "wrong": 41,
+            "abstained": 6,
+            "accuracy": 0.06,
+            "ci95": [
+              0.0206,
+              0.1622
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "db_connection_refused",
+              27
+            ]
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "correct": 41,
+            "wrong": 9,
+            "abstained": 0,
+            "accuracy": 0.82,
+            "ci95": [
+              0.692,
+              0.9023
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "db_connection_refused",
+              2
+            ]
+          },
+          "missing_env_var": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 47,
+            "abstained": 3,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "invalid_configuration",
+              16
+            ]
+          },
+          "network_failure": {
+            "n": 50,
+            "correct": 42,
+            "wrong": 7,
+            "abstained": 1,
+            "accuracy": 0.84,
+            "ci95": [
+              0.7149,
+              0.9166
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "invalid_configuration",
+              4
+            ]
+          },
+          "request_timeout": {
+            "n": 50,
+            "correct": 17,
+            "wrong": 33,
+            "abstained": 0,
+            "accuracy": 0.34,
+            "ci95": [
+              0.2244,
+              0.4785
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "db_connection_refused",
+              22
+            ]
+          }
+        },
+        "failtrace-slm v0.1": {
+          "abstain": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "correct": 38,
+            "wrong": 12,
+            "abstained": 0,
+            "accuracy": 0.76,
+            "ci95": [
+              0.6259,
+              0.857
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "db_migration_failure",
+              12
+            ]
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "correct": 6,
+            "wrong": 44,
+            "abstained": 0,
+            "accuracy": 0.12,
+            "ci95": [
+              0.0562,
+              0.2381
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "network_failure",
+              38
+            ]
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "correct": 50,
+            "wrong": 0,
+            "abstained": 0,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9286,
+              1.0
+            ],
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 50,
+            "correct": 0,
+            "wrong": 50,
+            "abstained": 0,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.0714
+            ],
+            "status": "blind spot",
+            "top_wrong": [
+              "invalid_configuration",
+              50
+            ]
+          },
+          "network_failure": {
+            "n": 50,
+            "correct": 43,
+            "wrong": 1,
+            "abstained": 6,
+            "accuracy": 0.86,
+            "ci95": [
+              0.7381,
+              0.9305
+            ],
+            "status": "partial",
+            "top_wrong": [
+              "request_timeout",
+              1
+            ]
+          },
+          "request_timeout": {
+            "n": 50,
+            "correct": 49,
+            "wrong": 0,
+            "abstained": 1,
+            "accuracy": 0.98,
+            "ci95": [
+              0.895,
+              0.9965
+            ],
+            "status": "covered",
+            "top_wrong": null
+          }
+        }
+      },
+      "summary": {
+        "abstain": {
+          "best": "rule-based-baseline 0.2.0",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "db_connection_refused": {
+          "best": "failtrace-slm v0.1",
+          "best_accuracy": 0.76,
+          "best_status": "partial",
+          "shared_blind_spot": false
+        },
+        "db_migration_failure": {
+          "best": "failtrace-slm v0.1",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "db_pool_exhaustion": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "dependency_incompatibility": {
+          "best": "failtrace-slm v0.1",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "dns_resolution_failure": {
+          "best": "svd-hgboost",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "incorrect_service_port": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "invalid_configuration": {
+          "best": "svd-hgboost",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "memory_exhaustion": {
+          "best": "rule-based-baseline 0.2.0",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "missing_env_var": {
+          "best": "rule-based-baseline 0.2.0",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "network_failure": {
+          "best": "tfidf-logreg",
+          "best_accuracy": 1.0,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        },
+        "request_timeout": {
+          "best": "failtrace-slm v0.1",
+          "best_accuracy": 0.98,
+          "best_status": "covered",
+          "shared_blind_spot": false
+        }
+      }
+    }
+  }
+}

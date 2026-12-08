@@ -3,6 +3,69 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Diagnostic coverage per category, failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
+
+**Method:** `evaluation/diagnostic_coverage.py` → `coverage_1a7f3d9783a8971f.json` (the manifest lists every
+source file with its SHA-256). Same ungated result files as the collision report. Standard incidents.
+Status from the 95% Wilson interval of accuracy: **covered** if the lower bound ≥ 0.80, **blind spot** if
+the upper bound < 0.50, else **partial**. With ~14 incidents per category on test, even 14/14 correct is
+only "partial".
+
+Categories (of 12, healthy included) per status, covered / partial / blind spot:
+
+| Diagnoser | test (seen systems) | test_ood (unseen system) |
+|---|---|---|
+| rule v0.2 | 2 / 4 / 6 | 5 / 0 / 7 |
+| TF-IDF LR | 4 / 8 / 0 | 7 / 2 / 3 |
+| SVD-HGB | 3 / 9 / 0 | 5 / 3 / 4 |
+| FailTrace-SLM v0.1 | 4 / 8 / 0 | 8 / 2 / 2 |
+
+Blind spots on test_ood (accuracy, most frequent wrong answer):
+- rule v0.2: 7 categories, all at 0.00 with no wrong answer. It abstains on causes its rules don't
+  recognise in the unseen phrasing.
+- TF-IDF LR: healthy (0.10, → DB connection refused), DB connection refused (0.06, → DB migration),
+  missing env var (0.00, → invalid configuration).
+- SVD-HGB: DB connection refused (0.14), dependency incompatibility (0.06), missing env var (0.00),
+  request timeout (0.34).
+- FailTrace-SLM: DNS failure (0.12, → network failure), missing env var (0.00, → invalid configuration).
+
+**Reading:**
+- No diagnoser covers every category on the unseen system, and their blind spots differ.
+- *Missing env var* is a blind spot for three of the four, but the rule baseline gets all 50 right.
+- No category is a blind spot for every diagnoser. On test_ood every category has some diagnoser
+  rated covered, except DB connection refused (best 0.76, partial).
+- Choosing the right diagnoser per category would need labels at diagnosis time, so this is not a
+  claim that an ensemble would work.
+
+## Full settings check: where the regression comes from (roadmap 1.3d), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
+
+**Method:** `evaluation/instrumentation_experiment.py --profile full_config_validation [--retrain]` →
+`instrumentation_full_config_validation_1a7f3d9783a8971f.json`. The settings check now also reports config
+files it could not parse, so *every* env-var / config failure gets one check line. Protocol as in 1.3c.
+
+| Diagnoser | test_ood target accuracy | test_ood other categories (n=500) |
+|---|---|---|
+| TF-IDF LR, frozen | 0.47 → 0.50 (CI +0.00, +0.07) | unchanged inputs |
+| TF-IDF LR, retrained | 0.47 → **1.00** | **0.72 → 0.65** |
+| SVD-HGB, retrained | 0.50 → **0.96** | **0.67 → 0.65** |
+
+On test (seen systems) both retrained models reach 1.00 on the target and keep the other categories
+(1.00 → 1.00, 0.97 → 0.98).
+
+**Result:** covering parse errors did not remove the regression, so the "no check line means config" shortcut
+from 1.3c was not the main cause.
+
+**Cause, measured:** the unseen system's dependency errors read `dependency check failed: …`. The phrase
+"check failed" appears in all 50 test_ood dependency incidents, never in a training dependency incident
+(only in 35 training DB-connection incidents). The instrumentation line starts `settings check failed: …`,
+so the bag-of-words models learn "check failed" → configuration. 30 of the 50 dependency incidents
+move to invalid configuration.
+
+**Reading:** the wording of an instrumentation message can collide with phrasing in systems the diagnoser
+has never seen. Rewording the line now would be tuned on test data, so it was not done. A reworded or
+structured line (e.g. a distinct event name) has to be chosen without looking at test_ood and checked on
+a new held-out system.
+
 ## Instrumentation + retraining (roadmap 1.3c), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
 
 **Method:** `evaluation/instrumentation_experiment.py --retrain` → same result file, entries

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import clsx from "clsx";
 import { useState } from "react";
 
+import { CATEGORY_LABELS } from "@/app/investigations/[id]/diagnosis-panel";
 import { ErrorText, Notice } from "@/components/ui";
 
 interface RcaRow {
@@ -25,12 +26,42 @@ interface RcaRow {
   followed_injected_claim: number | null;
 }
 
+type CoverageStatus = "covered" | "partial" | "blind spot";
+
+interface CoverageCell {
+  n: number;
+  accuracy: number;
+  status: CoverageStatus;
+  top_wrong: [string, number] | null;
+}
+
+interface Collision {
+  cause: string;
+  confused_with: string;
+  methods: string[];
+  n_methods: number;
+}
+
 interface Benchmarks {
   dataset: { name: string; fingerprint: string; test: string; test_ood: string };
   exported_utc: string;
   rca: RcaRow[];
   studies: Record<string, { source: string; backend?: string; budget?: number; responder?: string; splits: Record<string, Record<string, unknown>> }>;
+  coverage?: {
+    source: string;
+    status_rule: { covered_ci_low: number; blind_spot_ci_high: number };
+    splits: Record<string, Record<string, Record<string, CoverageCell>>>;
+  };
+  collisions?: { source: string; splits: Record<string, { pairs: Collision[]; groups: string[][] }> };
 }
+
+const STATUS_CLASS: Record<CoverageStatus, string> = {
+  covered: "bg-ok/15 text-ok",
+  partial: "bg-warn/15 text-warn",
+  "blind spot": "bg-danger/15 text-danger",
+};
+
+const category = (c: string) => (c === "abstain" ? "Healthy (no fault)" : (CATEGORY_LABELS[c] ?? c));
 
 const pct = (x: number | null | undefined) => (x == null ? "—" : `${(x * 100).toFixed(1)}%`);
 const num = (x: unknown) => (typeof x === "number" ? x : null);
@@ -140,6 +171,8 @@ export default function BenchmarksPage() {
             </p>
           </section>
 
+          {b.coverage?.splits[split] && <CoverageSection b={b} split={split} />}
+
           <section className="grid gap-6 md:grid-cols-3">
             {b.studies.dtm_gate && (
               <div className="space-y-2 rounded-lg border border-border p-4 text-xs">
@@ -228,5 +261,80 @@ export default function BenchmarksPage() {
         </>
       )}
     </div>
+  );
+}
+
+function CoverageSection({ b, split }: { b: Benchmarks; split: string }) {
+  const perMethod = b.coverage!.splits[split];
+  const methods = Object.keys(perMethod);
+  const categories = [...new Set(methods.flatMap((m) => Object.keys(perMethod[m])))].sort((x, y) =>
+    category(x).localeCompare(category(y)),
+  );
+  const pairs = b.collisions?.splits[split]?.pairs ?? [];
+  const rule = b.coverage!.status_rule;
+  return (
+    <section className="space-y-3">
+      <div>
+        <h2 className="text-lg font-medium">Diagnostic coverage</h2>
+        <p className="max-w-3xl text-xs text-muted">
+          Can each diagnoser diagnose each root cause? Accuracy on standard incidents per category, rated on its 95% interval:
+          covered if the lower bound is at least {pct(rule.covered_ci_low)}, blind spot if the upper bound is below{" "}
+          {pct(rule.blind_spot_ci_high)}, partial otherwise. Hover a cell for the most frequent wrong answer.
+        </p>
+      </div>
+      <div className="overflow-x-auto rounded-lg border border-border" title={`Source: evaluation/results/${b.coverage!.source}`}>
+        <table className="w-full text-xs">
+          <thead className="bg-surface text-muted">
+            <tr>
+              <Th>Root cause</Th>
+              {methods.map((m) => (
+                <Th key={m}>{m}</Th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {categories.map((c) => (
+              <tr key={c} className="border-t border-border">
+                <td className="whitespace-nowrap px-2 py-1.5">{category(c)}</td>
+                {methods.map((m) => {
+                  const cell = perMethod[m][c];
+                  if (!cell) return <td key={m} className="px-2 py-1.5 text-right text-muted">—</td>;
+                  const wrong = cell.top_wrong ? `most often diagnosed as ${category(cell.top_wrong[0])} (${cell.top_wrong[1]})` : "no wrong answers";
+                  return (
+                    <td key={m} className="px-2 py-1.5 text-right">
+                      <span
+                        className={clsx("inline-block rounded px-1.5 py-0.5 tabular-nums", STATUS_CLASS[cell.status])}
+                        title={`${cell.status} · ${cell.n} incidents · ${wrong}`}
+                      >
+                        {pct(cell.accuracy)}
+                      </span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {pairs.length > 0 && (
+        <div className="space-y-1 text-xs" title={`Source: evaluation/results/${b.collisions!.source}`}>
+          <h3 className="text-sm font-medium">Collisions shared by several diagnosers</h3>
+          <p className="text-muted">
+            The same mix-up made by diagnosers that share no model points at the evidence, not at one model.
+          </p>
+          <ul className="space-y-0.5">
+            {pairs.map((p) => (
+              <li key={`${p.cause}-${p.confused_with}`}>
+                <span className="font-medium">{category(p.cause)}</span> diagnosed as{" "}
+                <span className="font-medium">{category(p.confused_with)}</span>{" "}
+                <span className="text-muted">
+                  by {p.n_methods} diagnosers ({p.methods.join(", ")})
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
   );
 }

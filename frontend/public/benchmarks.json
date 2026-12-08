@@ -5,7 +5,7 @@
     "test": "unseen incident families of the training systems",
     "test_ood": "an unseen system (inventory service) with its own wording"
   },
-  "exported_utc": "2026-11-27T13:36:20+00:00",
+  "exported_utc": "2026-12-08T13:43:46+00:00",
   "rca": [
     {
       "method": "Rule-based baseline",
@@ -610,6 +610,796 @@
             "cost_per_confident_correct": 9.055
           }
         }
+      }
+    }
+  },
+  "coverage": {
+    "source": "coverage_1a7f3d9783a8971f.json",
+    "status_rule": {
+      "covered_ci_low": 0.8,
+      "blind_spot_ci_high": 0.5
+    },
+    "splits": {
+      "test": {
+        "rule-based-baseline 0.2.0": {
+          "abstain": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": [
+              "failed_health_check",
+              15
+            ]
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "accuracy": 0.8667,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "accuracy": 0.1429,
+            "status": "blind spot",
+            "top_wrong": [
+              "missing_env_var",
+              12
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "network_failure": {
+            "n": 16,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          }
+        },
+        "tfidf-logreg": {
+          "abstain": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "accuracy": 0.5714,
+            "status": "partial",
+            "top_wrong": [
+              "missing_env_var",
+              6
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "network_failure": {
+            "n": 16,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          }
+        },
+        "svd-hgboost": {
+          "abstain": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "accuracy": 0.9333,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "accuracy": 0.9333,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "accuracy": 0.9333,
+            "status": "partial",
+            "top_wrong": [
+              "memory_exhaustion",
+              1
+            ]
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "accuracy": 0.4286,
+            "status": "partial",
+            "top_wrong": [
+              "missing_env_var",
+              6
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "accuracy": 0.9333,
+            "status": "partial",
+            "top_wrong": [
+              "invalid_configuration",
+              1
+            ]
+          },
+          "network_failure": {
+            "n": 16,
+            "accuracy": 0.9375,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          }
+        },
+        "failtrace-slm v0.1": {
+          "abstain": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 14,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 15,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 16,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 14,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 14,
+            "accuracy": 1.0,
+            "status": "partial",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 17,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 15,
+            "accuracy": 0.6667,
+            "status": "partial",
+            "top_wrong": [
+              "invalid_configuration",
+              5
+            ]
+          },
+          "network_failure": {
+            "n": 16,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 17,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          }
+        }
+      },
+      "test_ood": {
+        "rule-based-baseline 0.2.0": {
+          "abstain": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "network_failure": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": null
+          }
+        },
+        "tfidf-logreg": {
+          "abstain": {
+            "n": 50,
+            "accuracy": 0.1,
+            "status": "blind spot",
+            "top_wrong": [
+              "db_connection_refused",
+              28
+            ]
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "accuracy": 0.06,
+            "status": "blind spot",
+            "top_wrong": [
+              "db_migration_failure",
+              40
+            ]
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "accuracy": 0.96,
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              1
+            ]
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "accuracy": 0.72,
+            "status": "partial",
+            "top_wrong": [
+              "network_failure",
+              6
+            ]
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "accuracy": 0.96,
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              2
+            ]
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "accuracy": 0.94,
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              3
+            ]
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "accuracy": 0.92,
+            "status": "covered",
+            "top_wrong": [
+              "network_failure",
+              4
+            ]
+          },
+          "missing_env_var": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": [
+              "invalid_configuration",
+              27
+            ]
+          },
+          "network_failure": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "request_timeout": {
+            "n": 50,
+            "accuracy": 0.44,
+            "status": "partial",
+            "top_wrong": [
+              "db_connection_refused",
+              14
+            ]
+          }
+        },
+        "svd-hgboost": {
+          "abstain": {
+            "n": 50,
+            "accuracy": 0.56,
+            "status": "partial",
+            "top_wrong": [
+              "db_connection_refused",
+              11
+            ]
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "accuracy": 0.14,
+            "status": "blind spot",
+            "top_wrong": [
+              "db_migration_failure",
+              36
+            ]
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "accuracy": 0.98,
+            "status": "covered",
+            "top_wrong": [
+              "invalid_configuration",
+              1
+            ]
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "accuracy": 0.06,
+            "status": "blind spot",
+            "top_wrong": [
+              "db_connection_refused",
+              27
+            ]
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "accuracy": 0.82,
+            "status": "partial",
+            "top_wrong": [
+              "db_connection_refused",
+              2
+            ]
+          },
+          "missing_env_var": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": [
+              "invalid_configuration",
+              16
+            ]
+          },
+          "network_failure": {
+            "n": 50,
+            "accuracy": 0.84,
+            "status": "partial",
+            "top_wrong": [
+              "invalid_configuration",
+              4
+            ]
+          },
+          "request_timeout": {
+            "n": 50,
+            "accuracy": 0.34,
+            "status": "blind spot",
+            "top_wrong": [
+              "db_connection_refused",
+              22
+            ]
+          }
+        },
+        "failtrace-slm v0.1": {
+          "abstain": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "db_connection_refused": {
+            "n": 50,
+            "accuracy": 0.76,
+            "status": "partial",
+            "top_wrong": [
+              "db_migration_failure",
+              12
+            ]
+          },
+          "db_migration_failure": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "db_pool_exhaustion": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dependency_incompatibility": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "dns_resolution_failure": {
+            "n": 50,
+            "accuracy": 0.12,
+            "status": "blind spot",
+            "top_wrong": [
+              "network_failure",
+              38
+            ]
+          },
+          "incorrect_service_port": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "invalid_configuration": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "memory_exhaustion": {
+            "n": 50,
+            "accuracy": 1.0,
+            "status": "covered",
+            "top_wrong": null
+          },
+          "missing_env_var": {
+            "n": 50,
+            "accuracy": 0.0,
+            "status": "blind spot",
+            "top_wrong": [
+              "invalid_configuration",
+              50
+            ]
+          },
+          "network_failure": {
+            "n": 50,
+            "accuracy": 0.86,
+            "status": "partial",
+            "top_wrong": [
+              "request_timeout",
+              1
+            ]
+          },
+          "request_timeout": {
+            "n": 50,
+            "accuracy": 0.98,
+            "status": "covered",
+            "top_wrong": null
+          }
+        }
+      }
+    }
+  },
+  "collisions": {
+    "source": "collisions_1a7f3d9783a8971f.json",
+    "splits": {
+      "test": {
+        "pairs": [
+          {
+            "cause": "invalid_configuration",
+            "confused_with": "missing_env_var",
+            "methods": [
+              "rule-based-baseline 0.2.0",
+              "tfidf-logreg",
+              "svd-hgboost"
+            ],
+            "n_methods": 3
+          }
+        ],
+        "groups": [
+          [
+            "db_connection_refused",
+            "failed_health_check"
+          ],
+          [
+            "invalid_configuration",
+            "missing_env_var"
+          ]
+        ]
+      },
+      "test_ood": {
+        "pairs": [
+          {
+            "cause": "db_connection_refused",
+            "confused_with": "db_migration_failure",
+            "methods": [
+              "tfidf-logreg",
+              "svd-hgboost",
+              "failtrace-slm v0.1"
+            ],
+            "n_methods": 3
+          },
+          {
+            "cause": "missing_env_var",
+            "confused_with": "invalid_configuration",
+            "methods": [
+              "tfidf-logreg",
+              "svd-hgboost",
+              "failtrace-slm v0.1"
+            ],
+            "n_methods": 3
+          },
+          {
+            "cause": "dependency_incompatibility",
+            "confused_with": "db_connection_refused",
+            "methods": [
+              "tfidf-logreg",
+              "svd-hgboost"
+            ],
+            "n_methods": 2
+          },
+          {
+            "cause": "missing_env_var",
+            "confused_with": "dependency_incompatibility",
+            "methods": [
+              "tfidf-logreg",
+              "svd-hgboost"
+            ],
+            "n_methods": 2
+          },
+          {
+            "cause": "request_timeout",
+            "confused_with": "db_connection_refused",
+            "methods": [
+              "tfidf-logreg",
+              "svd-hgboost"
+            ],
+            "n_methods": 2
+          },
+          {
+            "cause": "request_timeout",
+            "confused_with": "network_failure",
+            "methods": [
+              "tfidf-logreg",
+              "svd-hgboost"
+            ],
+            "n_methods": 2
+          }
+        ],
+        "groups": [
+          [
+            "db_connection_refused",
+            "db_migration_failure",
+            "dependency_incompatibility",
+            "dns_resolution_failure",
+            "invalid_configuration",
+            "missing_env_var",
+            "network_failure",
+            "request_timeout"
+          ]
+        ]
       }
     }
   }
