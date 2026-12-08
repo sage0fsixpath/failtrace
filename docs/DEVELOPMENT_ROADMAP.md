@@ -24,7 +24,7 @@ instrumentation change helps. Runs on the in-process lab because Docker is unava
 | 1.3c | Classical diagnosers retrained on instrumented train data, re-measured | **done**: collision gone on both splits; other categories regress on test_ood (dependency → config shortcut) |
 | 1.3d | Find the source of the 1.3c regression | **done**: not the missing line; wording collision ("check failed" also appears in the unseen system's dependency errors) |
 | 1.3e | Line wording chosen without test_ood, verified on a new held-out system | **done** on the calibration system (catalog-svc) instead of a new one: TF-IDF regression gone, SVD regression stays (not wording) |
-| 1.3f | Find why retrained SVD still regresses on test_ood other categories | later |
+| 1.3f | Find why retrained SVD still regresses on test_ood other categories | **done** (partly): real on 5 seeds, not threshold or grid choice, spread over categories; likely the refitted shared basis (untested: freeze the basis) |
 | 1.4 | Diagnostic Coverage report (per category / per service) from one experiment manifest | **done** per category and split (`evaluation/diagnostic_coverage.py`); per service needs service-level labels (later) |
 | 1.5 | Coverage + collision pages in the UI, read from artifacts | **done** as a section of `/benchmarks` (exported by `scripts/export_benchmarks.py`) |
 | 1.6 | Containerized demo app (gateway, auth, orders, payments, Postgres, worker) + durable experiment state machine | **blocked: Docker** |

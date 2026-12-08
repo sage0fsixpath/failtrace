@@ -3,6 +3,38 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Why retrained SVD still regresses on test_ood (roadmap 1.3f), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
+
+Artifact: `svd_regression_1a7f3d9783a8971f.json`, from `evaluation/svd_regression.py`. Fitting uses
+train / validation only; scoring uses the 500 unchanged test_ood incidents of the other causes. The
+retrained arm uses `config_validation_reworded`. Seed 1234 reproduces the stored 1.3e number
+(0.674 → 0.644).
+
+| Seed | Before | After | Paired 95% CI | After, original threshold | After, original hyperparameters |
+|---|---|---|---|---|---|
+| 1234 | 0.674 | 0.644 | [-0.056, -0.004] degraded | 0.642 | 0.630 |
+| 1 | 0.666 | 0.628 | [-0.064, -0.010] degraded | 0.628 | 0.650 |
+| 2 | 0.664 | 0.640 | [-0.054, +0.004] inconclusive | 0.652 | 0.628 |
+| 3 | 0.668 | 0.626 | [-0.066, -0.018] degraded | 0.644 | 0.634 |
+| 4 | 0.660 | 0.646 | [-0.040, +0.010] inconclusive | 0.646 | same grid choice |
+
+**What this shows:**
+- **Not refit noise:** the change is negative on all 5 seeds (-0.014 to -0.042); 3 CIs exclude 0.
+- **Not the abstain threshold or the grid choice:** giving the retrained model the original threshold
+  or the original hyperparameters leaves it below the original model on every seed but one (seed 1,
+  original hyperparameters: 0.650 vs 0.666).
+- **Not one shortcut:** unlike 1.3d, the losses are spread across categories (seed 1234: request_timeout
+  0.34 → 0.24, memory_exhaustion 0.82 → 0.74, dns_resolution_failure 1.00 → 0.94), and most moved answers
+  go to *abstain* or between non-target causes. The largest single move is 13 dependency incidents
+  going from a wrong `db_connection_refused` to abstain, which costs nothing.
+- **Best explanation, not proven:** changing 224 training documents re-fits the shared TF-IDF vocabulary
+  and the SVD basis, and the unseen system falls on the wrong side of the shifted space. TF-IDF + logistic
+  regression, with no shared low-rank basis, did not regress (1.3e). A test would be to freeze the
+  vectorizer and SVD basis and refit only the boosting model; not done.
+- For practice: retraining a low-rank model after an instrumentation change can cost a few points on
+  unseen systems even with a wording that passes the overlap rule, so the cross-category regression
+  check has to stay part of every instrumentation verification.
+
 ## Reworded settings check, chosen on train only (roadmap 1.3e), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
 
 Artifacts: `instrumentation_config_validation_reworded_1a7f3d9783a8971f.json` (new wording) and

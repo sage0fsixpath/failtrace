@@ -96,6 +96,8 @@ If a candidate contribution already exists, revise the claim and cite the prior 
   - 1.3e: a prefix chosen by a train-only rule (no word shared with other causes) removed TF-IDF's test_ood
     regression; on a clean held-out system both wordings performed the same. SVD's regression stayed, so
     the wording explains only part of it.
+  - 1.3f: SVD's remaining drop (-0.01 to -0.04 on 5 seeds) is not refit noise, threshold or grid choice, and
+    not one shortcut; the likely cause is the refitted shared low-rank basis (not yet tested).
 - **RQ4:** Can regression checks detect meaningful evidence loss between versions?
 - **RQ5:** Can independent evaluation separate reliable from overconfident agents?
 - **RQ6:** How do performance and evidence cost change on unseen infrastructure?

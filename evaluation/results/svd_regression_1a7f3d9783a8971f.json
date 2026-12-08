@@ -1,0 +1,239 @@
+{
+  "experiment": "svd-hgboost other-category regression after retraining with the check (1.3f)",
+  "profile": "config_validation_reworded",
+  "dataset_fingerprint": "1a7f3d9783a8971f",
+  "n_other_test_ood": 500,
+  "run_utc": "2026-12-08T15:23:54+00:00",
+  "runs": [
+    {
+      "seed": 1234,
+      "before": {
+        "svd_components": 128,
+        "learning_rate": 0.05,
+        "tau": 0.0
+      },
+      "after": {
+        "svd_components": 128,
+        "learning_rate": 0.1,
+        "tau": 0.45
+      },
+      "accuracy_before": 0.674,
+      "accuracy_after": 0.644,
+      "delta_ci95": [
+        -0.056,
+        -0.004
+      ],
+      "abstain_before": 36,
+      "abstain_after": 69,
+      "verdict": "degraded",
+      "after_with_original_tau": 0.642,
+      "after_with_original_hyperparameters": 0.63,
+      "changed_predictions": {
+        "dependency_incompatibility: db_connection_refused -> abstain": 13,
+        "db_connection_refused: db_connection_refused -> db_migration_failure": 5,
+        "request_timeout: request_timeout -> db_connection_refused": 5,
+        "dependency_incompatibility: invalid_configuration -> abstain": 5,
+        "memory_exhaustion: memory_exhaustion -> abstain": 4,
+        "db_connection_refused: invalid_configuration -> db_migration_failure": 3,
+        "db_connection_refused: invalid_configuration -> db_connection_refused": 2,
+        "request_timeout: network_failure -> abstain": 2,
+        "request_timeout: db_connection_refused -> abstain": 2,
+        "network_failure: invalid_configuration -> abstain": 2,
+        "network_failure: network_failure -> invalid_configuration": 2,
+        "abstain: db_connection_refused -> abstain": 2,
+        "db_pool_exhaustion: db_pool_exhaustion -> network_failure": 1,
+        "db_migration_failure: invalid_configuration -> db_migration_failure": 1,
+        "db_connection_refused: invalid_configuration -> abstain": 1,
+        "db_connection_refused: db_migration_failure -> db_connection_refused": 1,
+        "db_connection_refused: abstain -> db_migration_failure": 1,
+        "dns_resolution_failure: dns_resolution_failure -> network_failure": 1,
+        "dns_resolution_failure: dns_resolution_failure -> db_connection_refused": 1,
+        "dns_resolution_failure: dns_resolution_failure -> dependency_incompatibility": 1,
+        "request_timeout: network_failure -> db_connection_refused": 1,
+        "request_timeout: dependency_incompatibility -> invalid_configuration": 1,
+        "request_timeout: invalid_configuration -> network_failure": 1,
+        "network_failure: invalid_configuration -> dependency_incompatibility": 1,
+        "network_failure: db_migration_failure -> network_failure": 1,
+        "network_failure: network_failure -> request_timeout": 1,
+        "network_failure: dependency_incompatibility -> network_failure": 1,
+        "network_failure: incorrect_service_port -> abstain": 1,
+        "dependency_incompatibility: db_connection_refused -> dependency_incompatibility": 1,
+        "dependency_incompatibility: invalid_configuration -> db_connection_refused": 1,
+        "dependency_incompatibility: incorrect_service_port -> abstain": 1,
+        "dependency_incompatibility: invalid_configuration -> network_failure": 1,
+        "dependency_incompatibility: network_failure -> abstain": 1,
+        "dependency_incompatibility: dependency_incompatibility -> abstain": 1,
+        "dependency_incompatibility: abstain -> db_connection_refused": 1,
+        "dependency_incompatibility: request_timeout -> abstain": 1,
+        "dependency_incompatibility: abstain -> invalid_configuration": 1,
+        "dependency_incompatibility: request_timeout -> db_connection_refused": 1,
+        "dependency_incompatibility: dependency_incompatibility -> db_connection_refused": 1,
+        "dependency_incompatibility: dependency_incompatibility -> invalid_configuration": 1,
+        "dependency_incompatibility: db_connection_refused -> invalid_configuration": 1,
+        "memory_exhaustion: memory_exhaustion -> dependency_incompatibility": 1,
+        "memory_exhaustion: incorrect_service_port -> dependency_incompatibility": 1,
+        "memory_exhaustion: db_connection_refused -> memory_exhaustion": 1,
+        "memory_exhaustion: invalid_configuration -> db_connection_refused": 1,
+        "memory_exhaustion: memory_exhaustion -> request_timeout": 1,
+        "memory_exhaustion: incorrect_service_port -> memory_exhaustion": 1,
+        "memory_exhaustion: memory_exhaustion -> db_connection_refused": 1,
+        "memory_exhaustion: dependency_incompatibility -> memory_exhaustion": 1,
+        "memory_exhaustion: invalid_configuration -> network_failure": 1,
+        "abstain: abstain -> network_failure": 1,
+        "abstain: invalid_configuration -> abstain": 1,
+        "abstain: dependency_incompatibility -> network_failure": 1,
+        "abstain: db_migration_failure -> dependency_incompatibility": 1,
+        "abstain: network_failure -> abstain": 1,
+        "abstain: abstain -> dependency_incompatibility": 1,
+        "abstain: db_migration_failure -> network_failure": 1
+      },
+      "per_category": {
+        "abstain": {
+          "n": 50,
+          "before": 0.56,
+          "after": 0.6
+        },
+        "db_connection_refused": {
+          "n": 50,
+          "before": 0.14,
+          "after": 0.1
+        },
+        "db_migration_failure": {
+          "n": 50,
+          "before": 0.98,
+          "after": 1.0
+        },
+        "db_pool_exhaustion": {
+          "n": 50,
+          "before": 1.0,
+          "after": 0.98
+        },
+        "dependency_incompatibility": {
+          "n": 50,
+          "before": 0.06,
+          "after": 0.02
+        },
+        "dns_resolution_failure": {
+          "n": 50,
+          "before": 1.0,
+          "after": 0.94
+        },
+        "incorrect_service_port": {
+          "n": 50,
+          "before": 1.0,
+          "after": 1.0
+        },
+        "memory_exhaustion": {
+          "n": 50,
+          "before": 0.82,
+          "after": 0.74
+        },
+        "network_failure": {
+          "n": 50,
+          "before": 0.84,
+          "after": 0.82
+        },
+        "request_timeout": {
+          "n": 50,
+          "before": 0.34,
+          "after": 0.24
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "before": {
+        "svd_components": 128,
+        "learning_rate": 0.1,
+        "tau": 0.0
+      },
+      "after": {
+        "svd_components": 64,
+        "learning_rate": 0.1,
+        "tau": 0.0
+      },
+      "accuracy_before": 0.666,
+      "accuracy_after": 0.628,
+      "delta_ci95": [
+        -0.064,
+        -0.01
+      ],
+      "abstain_before": 30,
+      "abstain_after": 15,
+      "verdict": "degraded",
+      "after_with_original_tau": 0.628,
+      "after_with_original_hyperparameters": 0.65
+    },
+    {
+      "seed": 2,
+      "before": {
+        "svd_components": 128,
+        "learning_rate": 0.1,
+        "tau": 0.0
+      },
+      "after": {
+        "svd_components": 128,
+        "learning_rate": 0.05,
+        "tau": 0.55
+      },
+      "accuracy_before": 0.664,
+      "accuracy_after": 0.64,
+      "delta_ci95": [
+        -0.054,
+        0.004
+      ],
+      "abstain_before": 29,
+      "abstain_after": 97,
+      "verdict": "inconclusive",
+      "after_with_original_tau": 0.652,
+      "after_with_original_hyperparameters": 0.628
+    },
+    {
+      "seed": 3,
+      "before": {
+        "svd_components": 128,
+        "learning_rate": 0.05,
+        "tau": 0.0
+      },
+      "after": {
+        "svd_components": 128,
+        "learning_rate": 0.1,
+        "tau": 0.6
+      },
+      "accuracy_before": 0.668,
+      "accuracy_after": 0.626,
+      "delta_ci95": [
+        -0.066,
+        -0.018
+      ],
+      "abstain_before": 39,
+      "abstain_after": 94,
+      "verdict": "degraded",
+      "after_with_original_tau": 0.644,
+      "after_with_original_hyperparameters": 0.634
+    },
+    {
+      "seed": 4,
+      "before": {
+        "svd_components": 128,
+        "learning_rate": 0.1,
+        "tau": 0.0
+      },
+      "after": {
+        "svd_components": 128,
+        "learning_rate": 0.1,
+        "tau": 0.0
+      },
+      "accuracy_before": 0.66,
+      "accuracy_after": 0.646,
+      "delta_ci95": [
+        -0.04,
+        0.01
+      ],
+      "abstain_before": 25,
+      "abstain_after": 44,
+      "verdict": "inconclusive",
+      "after_with_original_tau": 0.646
+    }
+  ]
+}
