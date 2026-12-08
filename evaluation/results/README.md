@@ -10,13 +10,16 @@ train / validation only; scoring uses the 500 unchanged test_ood incidents of th
 retrained arm uses `config_validation_reworded`. Seed 1234 reproduces the stored 1.3e number
 (0.674 → 0.644).
 
-| Seed | Before | After | Paired 95% CI | After, original threshold | After, original hyperparameters |
-|---|---|---|---|---|---|
-| 1234 | 0.674 | 0.644 | [-0.056, -0.004] degraded | 0.642 | 0.630 |
-| 1 | 0.666 | 0.628 | [-0.064, -0.010] degraded | 0.628 | 0.650 |
-| 2 | 0.664 | 0.640 | [-0.054, +0.004] inconclusive | 0.652 | 0.628 |
-| 3 | 0.668 | 0.626 | [-0.066, -0.018] degraded | 0.644 | 0.634 |
-| 4 | 0.660 | 0.646 | [-0.040, +0.010] inconclusive | 0.646 | same grid choice |
+| Seed | Before | After | Paired 95% CI | After, original threshold | After, original hyperparameters | Frozen basis | Frozen basis CI | Target pair: after / frozen basis |
+|---|---|---|---|---|---|---|---|---|
+| 1234 | 0.674 | 0.644 | [-0.056, -0.004] degraded | 0.642 | 0.630 | 0.662 | [-0.028, +0.002] inconclusive | 0.95 / 0.50 |
+| 1 | 0.666 | 0.628 | [-0.064, -0.010] degraded | 0.628 | 0.650 | 0.640 | [-0.044, -0.010] degraded | 0.98 / 0.49 |
+| 2 | 0.664 | 0.640 | [-0.054, +0.004] inconclusive | 0.652 | 0.628 | 0.658 | [-0.024, +0.012] inconclusive | 0.95 / 0.50 |
+| 3 | 0.668 | 0.626 | [-0.066, -0.018] degraded | 0.644 | 0.634 | 0.658 | [-0.022, +0.000] inconclusive | 0.94 / 0.50 |
+| 4 | 0.660 | 0.646 | [-0.040, +0.010] inconclusive | 0.646 | same grid choice | 0.652 | [-0.026, +0.008] inconclusive | 0.96 / 0.49 |
+
+*Frozen basis*: the original model's TF-IDF vocabulary and SVD basis are kept; only the boosting model
+(same hyperparameters) and its threshold are refitted on the instrumented data.
 
 **What this shows:**
 - **Not refit noise:** the change is negative on all 5 seeds (-0.014 to -0.042); 3 CIs exclude 0.
@@ -27,10 +30,13 @@ retrained arm uses `config_validation_reworded`. Seed 1234 reproduces the stored
   0.34 → 0.24, memory_exhaustion 0.82 → 0.74, dns_resolution_failure 1.00 → 0.94), and most moved answers
   go to *abstain* or between non-target causes. The largest single move is 13 dependency incidents
   going from a wrong `db_connection_refused` to abstain, which costs nothing.
-- **Best explanation, not proven:** changing 224 training documents re-fits the shared TF-IDF vocabulary
-  and the SVD basis, and the unseen system falls on the wrong side of the shifted space. TF-IDF + logistic
-  regression, with no shared low-rank basis, did not regress (1.3e). A test would be to freeze the
-  vectorizer and SVD basis and refit only the boosting model; not done.
+- **The refitted basis explains most of it, and the benefit with it.** With the basis frozen, the mean
+  drop shrinks from -0.030 to -0.012 (4 of 5 CIs include 0). But the frozen model no longer fixes the
+  target pair (0.50, the same as before instrumentation): `setting` and `validator` are not in the old
+  vocabulary, so the frozen basis cannot see the new line. For this model, the gain and most of the
+  loss come from the same step, re-learning the representation. A small residual drop (-0.01, one
+  degraded CI) remains from refitting the boosting model alone.
+- TF-IDF + logistic regression, with no shared low-rank basis, got the gain without the loss (1.3e).
 - For practice: retraining a low-rank model after an instrumentation change can cost a few points on
   unseen systems even with a wording that passes the overlap rule, so the cross-category regression
   check has to stay part of every instrumentation verification.

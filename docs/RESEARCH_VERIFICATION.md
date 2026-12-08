@@ -97,7 +97,8 @@ If a candidate contribution already exists, revise the claim and cite the prior 
     regression; on a clean held-out system both wordings performed the same. SVD's regression stayed, so
     the wording explains only part of it.
   - 1.3f: SVD's remaining drop (-0.01 to -0.04 on 5 seeds) is not refit noise, threshold or grid choice, and
-    not one shortcut; the likely cause is the refitted shared low-rank basis (not yet tested).
+    not one shortcut. Freezing the TF-IDF/SVD basis removes most of it but also the target gain: for a
+    shared low-rank model, learning the new line and losing unseen-system accuracy come from the same refit.
 - **RQ4:** Can regression checks detect meaningful evidence loss between versions?
 - **RQ5:** Can independent evaluation separate reliable from overconfident agents?
 - **RQ6:** How do performance and evidence cost change on unseen infrastructure?

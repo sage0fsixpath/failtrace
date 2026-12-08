@@ -3,7 +3,7 @@
   "profile": "config_validation_reworded",
   "dataset_fingerprint": "1a7f3d9783a8971f",
   "n_other_test_ood": 500,
-  "run_utc": "2026-12-08T15:23:54+00:00",
+  "run_utc": "2026-12-08T15:50:44+00:00",
   "runs": [
     {
       "seed": 1234,
@@ -28,6 +28,14 @@
       "verdict": "degraded",
       "after_with_original_tau": 0.642,
       "after_with_original_hyperparameters": 0.63,
+      "after_frozen_basis": 0.662,
+      "frozen_basis_delta_ci95": [
+        -0.028,
+        0.002
+      ],
+      "frozen_basis_verdict": "inconclusive",
+      "targets_frozen_basis": 0.5,
+      "targets_after": 0.95,
       "changed_predictions": {
         "dependency_incompatibility: db_connection_refused -> abstain": 13,
         "db_connection_refused: db_connection_refused -> db_migration_failure": 5,
@@ -162,7 +170,15 @@
       "abstain_after": 15,
       "verdict": "degraded",
       "after_with_original_tau": 0.628,
-      "after_with_original_hyperparameters": 0.65
+      "after_with_original_hyperparameters": 0.65,
+      "after_frozen_basis": 0.64,
+      "frozen_basis_delta_ci95": [
+        -0.044,
+        -0.01
+      ],
+      "frozen_basis_verdict": "degraded",
+      "targets_frozen_basis": 0.49,
+      "targets_after": 0.98
     },
     {
       "seed": 2,
@@ -186,7 +202,15 @@
       "abstain_after": 97,
       "verdict": "inconclusive",
       "after_with_original_tau": 0.652,
-      "after_with_original_hyperparameters": 0.628
+      "after_with_original_hyperparameters": 0.628,
+      "after_frozen_basis": 0.658,
+      "frozen_basis_delta_ci95": [
+        -0.024,
+        0.012
+      ],
+      "frozen_basis_verdict": "inconclusive",
+      "targets_frozen_basis": 0.5,
+      "targets_after": 0.95
     },
     {
       "seed": 3,
@@ -210,7 +234,15 @@
       "abstain_after": 94,
       "verdict": "degraded",
       "after_with_original_tau": 0.644,
-      "after_with_original_hyperparameters": 0.634
+      "after_with_original_hyperparameters": 0.634,
+      "after_frozen_basis": 0.658,
+      "frozen_basis_delta_ci95": [
+        -0.022,
+        0.0
+      ],
+      "frozen_basis_verdict": "inconclusive",
+      "targets_frozen_basis": 0.5,
+      "targets_after": 0.94
     },
     {
       "seed": 4,
@@ -233,7 +265,15 @@
       "abstain_before": 25,
       "abstain_after": 44,
       "verdict": "inconclusive",
-      "after_with_original_tau": 0.646
+      "after_with_original_tau": 0.646,
+      "after_frozen_basis": 0.652,
+      "frozen_basis_delta_ci95": [
+        -0.026,
+        0.008
+      ],
+      "frozen_basis_verdict": "inconclusive",
+      "targets_frozen_basis": 0.49,
+      "targets_after": 0.96
     }
   ]
 }
