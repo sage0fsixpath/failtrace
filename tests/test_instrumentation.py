@@ -1,0 +1,44 @@
+"""Instrumentation profile (roadmap 1.2) and the paired before/after comparison (1.3)."""
+
+from __future__ import annotations
+
+import pytest
+from instrumentation_experiment import paired_delta_ci, verdict
+
+from failure_lab.generate import generate_incident
+from failure_lab.scenarios import use_profile
+from failure_lab.systems import SYSTEMS
+
+MARK = "settings check failed"
+
+
+def _text(system: str, scenario: str, run: int, profile: str) -> list[str]:
+    with use_profile(profile):
+        return generate_incident(system, scenario, run)["files"][0]["text"].splitlines()
+
+
+@pytest.mark.parametrize("system", sorted(SYSTEMS))
+def test_profile_adds_only_the_check_line(system: str) -> None:
+    for run in range(4):
+        base = _text(system, "missing_env_var", run, "baseline")
+        after = _text(system, "missing_env_var", run, "config_validation")
+        assert not any(MARK in line for line in base)
+        added = [line for line in after if MARK in line]
+        assert len(added) == 1 and "is not set" in added[0]
+        assert [line for line in after if MARK not in line] == base  # same seed, same incident otherwise
+    # scenarios the check doesn't touch are byte-identical
+    assert _text(system, "pool_exhaustion", 0, "baseline") == _text(system, "pool_exhaustion", 0, "config_validation")
+
+
+def test_unknown_profile_rejected() -> None:
+    with pytest.raises(ValueError), use_profile("verbose"):
+        pass
+
+
+def test_paired_ci_and_verdict() -> None:
+    same = [True, False] * 10
+    assert paired_delta_ci(same, same) == (0.0, 0.0) and verdict((0.0, 0.0)) == "no change"
+    lo, hi = paired_delta_ci([False] * 20, [True] * 18 + [False] * 2)
+    assert 0 < lo <= 0.9 <= hi and verdict((lo, hi)) == "improved"
+    assert verdict(paired_delta_ci([True] * 20, [False] * 20)) == "degraded"
+    assert verdict((-0.1, 0.2)) == "inconclusive"

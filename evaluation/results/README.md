@@ -3,6 +3,36 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Instrumentation experiment: settings check, failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
+
+**Method:** `evaluation/instrumentation_experiment.py` → `instrumentation_config_validation_1a7f3d9783a8971f.json`.
+- Targets: the 129 standard test / test_ood incidents of the two colliding causes (missing env var,
+  invalid configuration).
+- The lab regenerated each one from its own seed twice. Profile `baseline` reproduced the stored
+  dataset text for all 129. Profile `config_validation` adds one line from a startup settings check
+  that names the missing or invalid setting (e.g. `settings check failed: required environment
+  variable S3_BUCKET is not set`). Config parse errors get no extra line.
+- Diagnosers: rule v0.2, TF-IDF LR and SVD-HGB, frozen (fitted on train / validation only).
+  FailTrace-SLM was not scored (it needs the GPU generation stage).
+- Paired comparison per incident, 95% bootstrap CI of the accuracy change.
+
+| Diagnoser | Split | n | Accuracy before → after | Predictions changed | env → config confusion |
+|---|---|---|---|---|---|
+| rule v0.2 | test / test_ood | 29 / 100 | 0.59 → 0.59 / 0.50 → 0.50 | 0 / 0 | 0% → 0% / 0% → 0% |
+| TF-IDF LR | test / test_ood | 29 / 100 | 0.79 → 0.79 / 0.47 → 0.47 | 0 / 8 | 0% → 0% / **54% → 68%** |
+| SVD-HGB | test / test_ood | 29 / 100 | 0.69 → 0.69 / 0.50 → 0.50 | 0 / 18 | 7% → 7% / **32% → 68%** |
+
+**Result: negative.** Accuracy didn't change for any diagnoser (every CI is [0, 0]).
+- The new line reached the diagnosers: it was in the selected evidence for all 50 test_ood
+  missing-env-var incidents.
+- The rule baseline has no rule that reads it.
+- The learned models turned some wrong answers into a *different* wrong answer: missing env var
+  diagnosed as invalid configuration. The settings-check vocabulary looks like configuration
+  errors seen in training, so the collision got **worse** on test_ood.
+- **Reading:** better evidence alone doesn't help diagnosers that weren't built to read it. The
+  instrumentation and the diagnoser have to change together, and that change must be designed on
+  train data only and then re-measured on test.
+
 ## Diagnostic collisions across diagnosers, failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
 
 **Method:** `evaluation/collisions.py` → `collisions_1a7f3d9783a8971f.json`.

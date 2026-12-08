@@ -17,8 +17,11 @@ multi-fault incidents; startup scenarios stop the service and are never combined
 
 from __future__ import annotations
 
+import os
 import random
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 
 from failure_lab import faults
@@ -26,6 +29,29 @@ from failure_lab.recorder import LogRecorder, Role, exception_summary
 from failure_lab.systems import RunContext
 from failure_lab.vocab import pick as _pick
 from failure_lab.vocab import variant as _variant
+
+# Instrumentation profile (roadmap 1.2). "baseline" is what the lab has always logged.
+# "config_validation" adds the line a startup settings check would log, naming the missing or invalid
+# setting. It adds log lines but never draws from ``rng``, so one seed gives the same incident otherwise.
+PROFILES = ("baseline", "config_validation")
+_PROFILE: ContextVar[str] = ContextVar("failtrace_lab_profile", default="baseline")
+
+
+@contextmanager
+def use_profile(profile: str) -> Iterator[None]:
+    if profile not in PROFILES:
+        raise ValueError(f"unknown instrumentation profile {profile!r}")
+    token = _PROFILE.set(profile)
+    try:
+        yield
+    finally:
+        _PROFILE.reset(token)
+
+
+def _validation_line(rec: LogRecorder, ctx: RunContext, message: str) -> None:
+    if _PROFILE.get() == "config_validation":
+        rec.log("ERROR", ctx.main_service, f"settings check failed: {message}", Role.ROOT)
+
 
 # Documented acquisition-cost constants for MED (design assumptions, not measurements):
 # minutes to collect, user effort 1-5, privacy risk 0-1, operational risk 0-1.
@@ -463,6 +489,9 @@ def _env(rec, ctx, rng, preamble):
         out.exc,
         tb_prob=0.8,
     )
+    # the check reads the real process environment the fault just ran in
+    _validation_line(rec, ctx, f"required environment variable {var} is not set" if var not in os.environ
+                     else f"environment variable {var} has an invalid value")
     _startup_failure_effects(rec, ctx, rng)
     return f"Required environment variable {var} is not set"
 
@@ -501,6 +530,7 @@ def _config(rec, ctx, rng, preamble):
             _pick(rng, "failed to load settings", "configuration error during startup", "invalid setting value"),
             out.exc,
         )
+        _validation_line(rec, ctx, f"setting {var} has invalid value {value!r} (expected an integer)")
         desc = f"Setting {var} has an invalid value '{value}'"
     elif kind == 2:
         out = faults.invalid_json_config(
@@ -520,6 +550,7 @@ def _config(rec, ctx, rng, preamble):
             ),
             out.exc,
         )
+        _validation_line(rec, ctx, f"config file is missing required section '{key}'")
         desc = f"Config file is missing the required '{key}' section"
     else:  # held-out variant
         out = faults.invalid_toml_config(
