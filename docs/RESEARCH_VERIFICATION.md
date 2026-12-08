@@ -51,6 +51,9 @@ If a candidate contribution already exists, revise the claim and cite the prior 
   - First lab measurement: `evaluation/results/instrumentation_config_validation_1a7f3d9783a8971f.json`.
   - A named settings-check line gave no accuracy change for 4 frozen diagnosers, FailTrace-SLM included;
     the classical learned models confused the pair *more* on test_ood, and the SLM kept confusing it (98%).
+  - With the check deployed *and* TF-IDF / SVD retrained on instrumented train data, the collision disappeared
+    (test_ood accuracy 0.47 → 0.99, 0.50 → 0.98), but other test_ood categories regressed (0.72 → 0.64,
+    0.67 → 0.64): a new dependency → configuration shortcut.
 - **RQ4:** Can regression checks detect meaningful evidence loss between versions?
 - **RQ5:** Can independent evaluation separate reliable from overconfident agents?
 - **RQ6:** How do performance and evidence cost change on unseen infrastructure?

@@ -19,6 +19,11 @@ Protocol:
 With ``--slm`` FailTrace-SLM is scored instead, through the running model server
 (inference_server/server.py) and the product's parse + verify path, ungated. Its results are merged
 into the same result file.
+
+With ``--retrain`` (roadmap 1.3c) the intervention is "deploy the check *and* retrain": the classical
+methods are refitted on train / validation where every env-var / config incident (standard,
+incomplete, adversarial) was regenerated with the check, then scored on the instrumented test arm.
+The baseline is the original model on the baseline test arm. Test data is never used for fitting.
 """
 
 from __future__ import annotations
@@ -41,13 +46,14 @@ for p in (ROOT, ROOT / "backend", ROOT / "datasets" / "processing", ROOT / "eval
 from evaluate_rca import DEFAULT_DATASET, METHODS, RESULTS, is_correct  # noqa: E402
 
 from baselines.pipeline import build_view  # noqa: E402
-from failure_lab.generate import generate_incident  # noqa: E402
+from failure_lab.generate import generate_adversarial, generate_incident, make_incomplete  # noqa: E402
 from failure_lab.scenarios import use_profile  # noqa: E402
 from ftdataset.build import build_record  # noqa: E402
 from ftdataset.report import dataset_fingerprint  # noqa: E402
 from ftdataset.schema import IncidentRecord  # noqa: E402
 
 TARGETS = ("missing_env_var", "invalid_configuration")
+SCENARIOS = ("missing_env_var", "invalid_config")  # lab scenario keys that the check changes
 PROFILE = "config_validation"
 SPLITS = ("test", "test_ood")
 
@@ -90,8 +96,17 @@ class SlmMethod:
 
 
 def regenerate(rec: IncidentRecord, profile: str) -> IncidentRecord:
+    """Rebuild ``rec`` from its own seed under ``profile``; split and family are kept."""
     with use_profile(profile):
-        return build_record(generate_incident(rec.system, rec.scenario, rec.provenance.run))
+        if rec.subset == "adversarial":
+            raw = generate_adversarial(rec.system, rec.provenance.run)
+        elif rec.subset in ("standard", "incomplete"):
+            raw = generate_incident(rec.system, rec.scenario, rec.provenance.run)
+            if rec.subset == "incomplete":
+                raw = make_incomplete(raw)
+        else:
+            raise ValueError(f"{rec.incident_id}: subset {rec.subset} is not regenerated")
+    return build_record(raw).model_copy(update={"split": rec.split, "family_id": rec.family_id})
 
 
 def paired_delta_ci(before: list[bool], after: list[bool], n: int = 2000, seed: int = 7) -> tuple[float, float]:
@@ -137,6 +152,7 @@ def compare(golds: list[str], before: list[str], after: list[str], ok_b: list[bo
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--slm", action="store_true", help="score FailTrace-SLM (model server must be running)")
+    ap.add_argument("--retrain", action="store_true", help="refit classical methods on instrumented train data")
     args = ap.parse_args()
     records = [IncidentRecord.model_validate_json(x) for x in DEFAULT_DATASET.read_text(encoding="utf-8").splitlines()]
     fingerprint = dataset_fingerprint(records)
@@ -153,6 +169,16 @@ def main() -> int:
     previous = json.loads(path.read_text(encoding="utf-8"))["methods"] if path.exists() else {}
     methods = [SlmMethod] if args.slm else list(METHODS.values())
     views = {} if args.slm else {s: [build_view(r) for r in records if r.split == s] for s in ("train", "validation")}
+    fit_views = views
+    if args.retrain:
+        changed = [r for r in records if r.split in ("train", "validation") and r.scenario in SCENARIOS]
+        stale = [r.incident_id for r in changed
+                 if [f.text for f in regenerate(r, "baseline").files] != [f.text for f in r.files]]
+        swap = {r.incident_id: regenerate(r, PROFILE) for r in changed}
+        fit_views = {s: [build_view(swap.get(r.incident_id, r)) for r in records if r.split == s]
+                     for s in ("train", "validation")}
+        print(f"retraining on {len(swap)} instrumented train/validation incidents; "
+              f"{len(stale)} differ from the stored text")
     report: dict = {
         "experiment": "instrumentation: startup settings check names the missing/invalid setting",
         "profile": PROFILE,
@@ -165,27 +191,39 @@ def main() -> int:
         "methods": previous,
     }
     for cls in methods:
-        method = cls()
+        method = before_method = cls()
         method.fit(views.get("train"), views.get("validation"))
+        if args.retrain:
+            method = cls()
+            method.fit(fit_views["train"], fit_views["validation"])
         out: dict = {}
         for split in SPLITS:
             rows = [r for r in targets if r.split == split]
             vb = [build_view(arms[r.incident_id][0]) for r in rows]
             va = [build_view(arms[r.incident_id][1]) for r in rows]
-            pb = [method.predict(v).predicted for v in vb]
+            pb = [before_method.predict(v).predicted for v in vb]
             pa = [method.predict(v).predicted for v in va]
             res = compare([v.gold for v in vb], pb, pa,
                           [is_correct(v, p) for v, p in zip(vb, pb, strict=True)],
                           [is_correct(v, p) for v, p in zip(va, pa, strict=True)])
+            if args.retrain:  # regression check: inputs unchanged, only the model differs
+                other = [build_view(r) for r in records
+                         if r.split == split and r.subset == "standard" and r.scenario not in SCENARIOS]
+                def acc(m, vs=other) -> float:
+                    return sum(is_correct(v, m.predict(v).predicted) for v in vs) / len(vs)
+                res["other_categories"] = {"n": len(other), "accuracy_before": acc(before_method),
+                                           "accuracy_after": acc(method)}
+                print(f"   other categories {split}: {res['other_categories']}")
             res["predictions"] = [{"incident_id": r.incident_id, "gold": v.gold, "before": b, "after": a}
                                   for r, v, b, a in zip(rows, vb, pb, pa, strict=True)]
             out[split] = res
             lo, hi = res["delta_ci95"]
-            print(f"{method.name:28s} {split:8s} n={res['n']:3d} acc {res['accuracy_before']:.2f} -> "
+            tag = "retrained " if args.retrain else ""
+            print(f"{method.name:28s} {tag}{split:8s} n={res['n']:3d} acc {res['accuracy_before']:.2f} -> "
                   f"{res['accuracy_after']:.2f}  delta {res['delta']:+.2f} [{lo:+.2f}, {hi:+.2f}]  "
                   f"changed {res['predictions_changed']}  {res['verdict']}  collisions {res['confusion_before']} -> "
                   f"{res['confusion_after']}")
-        report["methods"][method.name] = out
+        report["methods"][method.name + (" retrained with check" if args.retrain else "")] = out
     path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"-> {path.relative_to(ROOT)}")
     return 0

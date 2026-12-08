@@ -42,3 +42,19 @@ def test_paired_ci_and_verdict() -> None:
     assert 0 < lo <= 0.9 <= hi and verdict((lo, hi)) == "improved"
     assert verdict(paired_delta_ci([True] * 20, [False] * 20)) == "degraded"
     assert verdict((-0.1, 0.2)) == "inconclusive"
+
+
+def test_regenerate_keeps_split_and_subset_semantics() -> None:
+    from instrumentation_experiment import regenerate
+
+    from failure_lab.generate import make_incomplete
+    from ftdataset.build import build_record
+
+    system = sorted(SYSTEMS)[0]
+    raw = generate_incident(system, "missing_env_var", 1)
+    for rec, has_check in ((build_record(raw), True), (build_record(make_incomplete(raw)), False)):
+        rec = rec.model_copy(update={"split": "train"})
+        out = regenerate(rec, "config_validation")
+        assert out.split == "train" and out.subset == rec.subset and out.incident_id == rec.incident_id
+        # incomplete incidents lose every root line, the settings-check line included
+        assert any(MARK in f.text for f in out.files) is has_check

@@ -3,6 +3,39 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Instrumentation + retraining (roadmap 1.3c), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
+
+**Method:** `evaluation/instrumentation_experiment.py --retrain` → same result file, entries
+`… retrained with check`.
+- Intervention: deploy the settings check *and* retrain. TF-IDF LR and SVD-HGB are refitted on
+  train / validation where all 224 env-var / config incidents (standard, incomplete, adversarial)
+  were regenerated with the check. Their baseline versions reproduced the stored text exactly.
+- Before: the original model on the baseline test arm. After: the retrained model on the
+  instrumented test arm. Same 129 incidents, paired, 95% bootstrap CI. No test data is used for fitting.
+- Regression check: accuracy on every *other* standard test incident (inputs unchanged, only the
+  model differs).
+
+| Diagnoser | Split | Target accuracy before → after (CI of change) | env → config confusion | Other categories accuracy |
+|---|---|---|---|---|
+| TF-IDF LR | test | 0.79 → **1.00** (+0.07, +0.34) | 0% → 0% (config → env 43% → 0%) | 1.00 → 0.99 (n=154) |
+| TF-IDF LR | test_ood | 0.47 → **0.99** (+0.42, +0.62) | 54% → 0% | **0.72 → 0.64** (n=500) |
+| SVD-HGB | test | 0.69 → **0.93** (+0.07, +0.45) | 7% → 0% (config → env 43% → 0%) | 0.97 → 0.99 (n=154) |
+| SVD-HGB | test_ood | 0.50 → **0.98** (+0.38, +0.58) | 32% → 0% | **0.67 → 0.64** (n=500) |
+
+The rule baseline has nothing to fit and is unchanged. FailTrace-SLM was not retrained.
+
+**Result: improved on the target, with a measured regression elsewhere.**
+- With the check deployed and the models retrained, the env-var / config collision disappears on
+  both splits.
+- On test_ood other categories lost accuracy. TF-IDF moved 31 correct *dependency
+  incompatibility* diagnoses to *invalid configuration*. The retrained model learned a shortcut:
+  a startup crash *without* the settings-check line now looks like a configuration error. On the
+  unseen system the config failures are TOML parse errors, which never get the line.
+- Net over all 600 test_ood standard incidents: TF-IDF 405 → 420 correct, SVD 387 → 420.
+- **Reading:** an instrumentation change helps only together with a diagnoser that learns from it,
+  and it can shift a collision to a new pair. Fixes need a regression check across all causes,
+  not just the targeted pair (RQ4).
+
 ## Instrumentation experiment: settings check, failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
 
 **Method:** `evaluation/instrumentation_experiment.py` → `instrumentation_config_validation_1a7f3d9783a8971f.json`.
