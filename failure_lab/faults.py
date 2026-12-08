@@ -116,20 +116,33 @@ def connection_reset() -> FaultOutcome:
     server = socket.socket()
     server.bind(("127.0.0.1", 0))
     server.listen()
+    server.settimeout(2)  # accept() can't hang if the client never got through
 
     def abort() -> None:
-        conn, _ = server.accept()
+        try:
+            conn, _ = server.accept()
+        except OSError:
+            return
         conn.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, (1).to_bytes(2, "little") + (0).to_bytes(2, "little")
                         if os.name == "nt" else (1).to_bytes(4, "little") + (0).to_bytes(4, "little"))
         conn.close()
 
     t = threading.Thread(target=abort)
     t.start()
-    client = socket.create_connection(server.getsockname(), timeout=1)
-    t.join()
+    client = socket.socket()
+    client.settimeout(1)
+
+    def run() -> None:
+        # On Linux the RST can arrive while connect() is still finishing; it is the same real reset either way.
+        client.connect(server.getsockname())
+        t.join()
+        client.sendall(b"ping")
+        client.recv(1024)
+
     try:
-        exc = _expect_failure(lambda: (client.sendall(b"ping"), client.recv(1024)))
+        exc = _expect_failure(run)
     finally:
+        t.join()
         client.close()
         server.close()
     return FaultOutcome(exc, {})
