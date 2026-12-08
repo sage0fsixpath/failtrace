@@ -47,14 +47,14 @@ from evaluate_rca import DEFAULT_DATASET, METHODS, RESULTS, is_correct  # noqa: 
 
 from baselines.pipeline import build_view  # noqa: E402
 from failure_lab.generate import generate_adversarial, generate_incident, make_incomplete  # noqa: E402
-from failure_lab.scenarios import use_profile  # noqa: E402
+from failure_lab.scenarios import PROFILES, use_profile  # noqa: E402
 from ftdataset.build import build_record  # noqa: E402
 from ftdataset.report import dataset_fingerprint  # noqa: E402
 from ftdataset.schema import IncidentRecord  # noqa: E402
 
 TARGETS = ("missing_env_var", "invalid_configuration")
 SCENARIOS = ("missing_env_var", "invalid_config")  # lab scenario keys that the check changes
-PROFILE = "config_validation"
+PROFILE = "config_validation"  # default; --profile picks another (results go to a file per profile)
 SPLITS = ("test", "test_ood")
 
 
@@ -150,10 +150,13 @@ def compare(golds: list[str], before: list[str], after: list[str], ok_b: list[bo
 
 
 def main() -> int:
+    global PROFILE
     ap = argparse.ArgumentParser()
     ap.add_argument("--slm", action="store_true", help="score FailTrace-SLM (model server must be running)")
     ap.add_argument("--retrain", action="store_true", help="refit classical methods on instrumented train data")
+    ap.add_argument("--profile", default=PROFILE, choices=[p for p in PROFILES if p != "baseline"])
     args = ap.parse_args()
+    PROFILE = args.profile
     records = [IncidentRecord.model_validate_json(x) for x in DEFAULT_DATASET.read_text(encoding="utf-8").splitlines()]
     fingerprint = dataset_fingerprint(records)
     targets = [r for r in records if r.split in SPLITS and r.subset == "standard" and r.root_cause_category in TARGETS]

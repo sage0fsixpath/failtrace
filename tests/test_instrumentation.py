@@ -58,3 +58,14 @@ def test_regenerate_keeps_split_and_subset_semantics() -> None:
         assert out.split == "train" and out.subset == rec.subset and out.incident_id == rec.incident_id
         # incomplete incidents lose every root line, the settings-check line included
         assert any(MARK in f.text for f in out.files) is has_check
+
+
+def test_full_profile_also_reports_unparseable_config_files() -> None:
+    for run in range(12):
+        base = _text("orders-api", "invalid_config", run, "baseline")
+        partial = _text("orders-api", "invalid_config", run, "config_validation")
+        full = _text("orders-api", "invalid_config", run, "full_config_validation")
+        assert [line for line in full if MARK not in line] == base
+        assert len([line for line in full if MARK in line]) == 1  # every config failure gets one check line
+        if any("could not be parsed" in line for line in full):
+            assert not any(MARK in line for line in partial)  # the first profile skips parse errors

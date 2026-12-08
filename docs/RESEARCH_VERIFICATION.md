@@ -54,6 +54,8 @@ If a candidate contribution already exists, revise the claim and cite the prior 
   - With the check deployed *and* TF-IDF / SVD retrained on instrumented train data, the collision disappeared
     (test_ood accuracy 0.47 → 0.99, 0.50 → 0.98), but other test_ood categories regressed (0.72 → 0.64,
     0.67 → 0.64): a new dependency → configuration shortcut.
+  - Cause (1.3d): the phrase "check failed" in the instrumentation line also appears in all 50 unseen-system
+    dependency errors and in no training dependency error. Instrumentation wording can collide with unseen phrasing.
 - **RQ4:** Can regression checks detect meaningful evidence loss between versions?
 - **RQ5:** Can independent evaluation separate reliable from overconfident agents?
 - **RQ6:** How do performance and evidence cost change on unseen infrastructure?

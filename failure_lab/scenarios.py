@@ -32,8 +32,9 @@ from failure_lab.vocab import variant as _variant
 
 # Instrumentation profile (roadmap 1.2). "baseline" is what the lab has always logged.
 # "config_validation" adds the line a startup settings check would log, naming the missing or invalid
-# setting. It adds log lines but never draws from ``rng``, so one seed gives the same incident otherwise.
-PROFILES = ("baseline", "config_validation")
+# setting. "full_config_validation" also reports config files it could not parse (roadmap 1.3d).
+# Profiles add log lines but never draw from ``rng``, so one seed gives the same incident otherwise.
+PROFILES = ("baseline", "config_validation", "full_config_validation")
 _PROFILE: ContextVar[str] = ContextVar("failtrace_lab_profile", default="baseline")
 
 
@@ -48,8 +49,8 @@ def use_profile(profile: str) -> Iterator[None]:
         _PROFILE.reset(token)
 
 
-def _validation_line(rec: LogRecorder, ctx: RunContext, message: str) -> None:
-    if _PROFILE.get() == "config_validation":
+def _validation_line(rec: LogRecorder, ctx: RunContext, message: str, *, parse_error: bool = False) -> None:
+    if _PROFILE.get() == "full_config_validation" or (_PROFILE.get() == "config_validation" and not parse_error):
         rec.log("ERROR", ctx.main_service, f"settings check failed: {message}", Role.ROOT)
 
 
@@ -503,6 +504,7 @@ def _config(rec, ctx, rng, preamble):
     if kind == 5:  # calibration-only variant
         out = faults.invalid_ini_config(rng.choice(["port = 8000\n", "[server]\nport = 1\nport = 2\n"]))
         _log_exc(rec, ctx, rng, "could not parse /etc/app/app.ini", out.exc)
+        _validation_line(rec, ctx, "config file /etc/app/app.ini could not be parsed", parse_error=True)
         _startup_failure_effects(rec, ctx, rng)
         return "app.ini is not a valid INI file"
     if kind == 0:
@@ -517,6 +519,7 @@ def _config(rec, ctx, rng, preamble):
             )
         )
         _log_exc(rec, ctx, rng, "could not parse config file /etc/app/config.yaml", out.exc)
+        _validation_line(rec, ctx, "config file /etc/app/config.yaml could not be parsed", parse_error=True)
         desc = "config.yaml is not valid YAML"
     elif kind == 1:  # ValidationError, shared with missing env var
         var, value = rng.choice(
@@ -537,6 +540,7 @@ def _config(rec, ctx, rng, preamble):
             rng.choice(['{"port": 8000, "workers": 4,}', '{"limits": [1, 2}', "{'port': 8000}"])
         )
         _log_exc(rec, ctx, rng, "could not parse /etc/app/settings.json", out.exc)
+        _validation_line(rec, ctx, "config file /etc/app/settings.json could not be parsed", parse_error=True)
         desc = "settings.json is not valid JSON"
     elif kind == 3:  # KeyError, shared with missing env var
         key = rng.choice(["database", "queues", "auth", "storage"])
@@ -557,6 +561,7 @@ def _config(rec, ctx, rng, preamble):
             rng.choice(['[server]\nport = 8000\nworkers = "four\n', "[db]\npool = 10\npool = 20\n", "[x\ny = 1\n"])
         )
         _log_exc(rec, ctx, rng, "could not parse /etc/app/app.toml", out.exc)
+        _validation_line(rec, ctx, "config file /etc/app/app.toml could not be parsed", parse_error=True)
         desc = "app.toml is not valid TOML"
     _startup_failure_effects(rec, ctx, rng)
     return desc
