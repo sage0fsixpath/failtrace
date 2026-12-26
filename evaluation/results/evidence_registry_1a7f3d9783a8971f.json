@@ -1,0 +1,3791 @@
+{
+ "report": "candidate-evidence registry: measured P(artifact shows a fault | cause), train only",
+ "dataset_fingerprint": "1a7f3d9783a8971f",
+ "platform": "Windows-11",
+ "run_utc": "2026-12-26T07:11:12+00:00",
+ "unmeasured": [
+  "container_restart_history",
+  "database_server_logs",
+  "memory_usage",
+  "upstream_logs"
+ ],
+ "registry": {
+  "configuration_snapshot": {
+   "db_connection_refused": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.9
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "db_connection_metrics": {
+   "db_connection_refused": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "dependency_versions": {
+   "db_connection_refused": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "dependency_incompatibility": {
+    "hits": 39,
+    "n": 71,
+    "rate": 0.5493,
+    "ci95": [
+     0.434,
+     0.6595
+    ],
+    "assumed": 0.9
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "environment_variable_presence": {
+   "db_connection_refused": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "network_failure": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "migration_logs": {
+   "db_connection_refused": {
+    "hits": 69,
+    "n": 69,
+    "rate": 1.0,
+    "ci95": [
+     0.9473,
+     1.0
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 72,
+    "n": 72,
+    "rate": 1.0,
+    "ci95": [
+     0.9493,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "db_pool_exhaustion": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.1
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "network_connectivity": {
+   "db_connection_refused": {
+    "hits": 69,
+    "n": 69,
+    "rate": 1.0,
+    "ci95": [
+     0.9473,
+     1.0
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 71,
+    "n": 71,
+    "rate": 1.0,
+    "ci95": [
+     0.9487,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 31,
+    "n": 70,
+    "rate": 0.4429,
+    "ci95": [
+     0.3325,
+     0.5592
+    ],
+    "assumed": 0.9
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "pool_configuration": {
+   "db_connection_refused": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "service_port_configuration": {
+   "db_connection_refused": {
+    "hits": 69,
+    "n": 69,
+    "rate": 1.0,
+    "ci95": [
+     0.9473,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "incorrect_service_port": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.9
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   }
+  },
+  "trace_samples": {
+   "db_connection_refused": {
+    "hits": 69,
+    "n": 69,
+    "rate": 1.0,
+    "ci95": [
+     0.9473,
+     1.0
+    ],
+    "assumed": 0.1
+   },
+   "db_migration_failure": {
+    "hits": 0,
+    "n": 72,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0507
+    ],
+    "assumed": 0.1
+   },
+   "db_pool_exhaustion": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.1
+   },
+   "dependency_incompatibility": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "dns_resolution_failure": {
+    "hits": 0,
+    "n": 71,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0513
+    ],
+    "assumed": 0.1
+   },
+   "incorrect_service_port": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "invalid_configuration": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "memory_exhaustion": {
+    "hits": 0,
+    "n": 69,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0527
+    ],
+    "assumed": 0.1
+   },
+   "missing_env_var": {
+    "hits": 0,
+    "n": 70,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.052
+    ],
+    "assumed": 0.1
+   },
+   "network_failure": {
+    "hits": 31,
+    "n": 70,
+    "rate": 0.4429,
+    "ci95": [
+     0.3325,
+     0.5592
+    ],
+    "assumed": 0.1
+   },
+   "request_timeout": {
+    "hits": 70,
+    "n": 70,
+    "rate": 1.0,
+    "ci95": [
+     0.948,
+     1.0
+    ],
+    "assumed": 0.9
+   }
+  }
+ },
+ "outcomes": {
+  "test": {
+   "FTL-ORD-pool_exhaustion-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-ORD-missing_table-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-missing_table-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-missing_table-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-dns_failure-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-port_in_use-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-ORD-upstream_timeout-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-ORD-upstream_timeout-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-ORD-connection_reset-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-connection_reset-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-ORD-missing_env_var-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-invalid_config-005": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-invalid_config-020": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-invalid_config-040": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-dependency_mismatch-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-ORD-dependency_mismatch-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-BIL-pool_exhaustion-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-BIL-pool_exhaustion-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-BIL-missing_table-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-BIL-db_not_listening-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-BIL-db_not_listening-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-BIL-db_not_listening-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-BIL-dns_failure-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-BIL-port_in_use-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-BIL-port_in_use-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-BIL-port_in_use-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-BIL-missing_env_var-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-BIL-missing_env_var-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-BIL-invalid_config-000": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-BIL-dependency_mismatch-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-BIL-memory_exhaustion-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   }
+  },
+  "test_ood": {
+   "FTL-INV-pool_exhaustion-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-pool_exhaustion-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-missing_table-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_table-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-db_not_listening-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dns_failure-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-port_in_use-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-INV-upstream_timeout-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-upstream_timeout-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-INV-connection_reset-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-connection_reset-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-missing_env_var-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-000": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-005": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-010": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-015": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-020": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-025": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-030": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-035": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-040": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-invalid_config-045": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-dependency_mismatch-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": true,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-INV-memory_exhaustion-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   }
+  },
+  "calibration": {
+   "FTL-CAT-pool_exhaustion-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-pool_exhaustion-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": true,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": true,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-missing_table-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_table-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-db_not_listening-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-db_not_listening-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": true,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": true
+   },
+   "FTL-CAT-dns_failure-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dns_failure-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": true,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-port_in_use-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": true,
+    "trace_samples": false
+   },
+   "FTL-CAT-upstream_timeout-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-upstream_timeout-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": true
+   },
+   "FTL-CAT-connection_reset-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-connection_reset-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-missing_env_var-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": true,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-000": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-005": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-010": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-015": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-020": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-025": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-030": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-035": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-040": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-invalid_config-045": {
+    "configuration_snapshot": true,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-dependency_mismatch-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-000": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-005": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-010": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-015": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-020": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-025": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-030": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-035": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-040": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   },
+   "FTL-CAT-memory_exhaustion-045": {
+    "configuration_snapshot": false,
+    "db_connection_metrics": false,
+    "dependency_versions": false,
+    "environment_variable_presence": false,
+    "migration_logs": false,
+    "network_connectivity": false,
+    "pool_configuration": false,
+    "service_port_configuration": false,
+    "trace_samples": false
+   }
+  }
+ }
+}

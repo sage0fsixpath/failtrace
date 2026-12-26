@@ -440,5 +440,5 @@ frontend production build 15.5 s. GPU: QLoRA fine-tuning took 75 min; SLM infere
 3. FailTrace-SLM v0.2: broaden the generator's wording for missing environment variables (`KeyError`)
    and DNS failures, then retrain. Fix it in the generator, never by training on `test_ood`.
 4. Run SLM stress tests and replays at scale (about 9 and 6 inferences per incident).
-5. MED: replace the assumed observation model with one measured on collected artifacts, or a learned
-   evidence ranker; the SLM's own missing list is currently the best policy.
+5. MED: the observation model is now measured on lab probes for 9 of 13 artifacts (roadmap 2.1-2.3), but the
+   product still uses the assumed one: the gain is not established on 11 causes. Decide in 2.6.

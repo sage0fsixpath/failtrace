@@ -84,6 +84,10 @@ If a candidate contribution already exists, revise the claim and cite the prior 
   - First lab measurement: `evaluation/results/collisions_1a7f3d9783a8971f.json`.
   - Only empirical-confusion method so far; 4 diagnosers; lab data only.
 - **RQ2:** Can measured evidence optimisation improve discrimination under a fixed budget?
+  - First lab measurement: `evaluation/results/med_measured_1a7f3d9783a8971f.json` (budget 3, real probes, 9 artifacts).
+  - Measured hit rates beat the assumed table on every split (test_ood 0.11 → 0.36, or 0.45 without cost weighting),
+    but the CIs over the 11 causes mostly include 0. Only greedy selection is established on both unseen systems.
+  - Some faults are shown by no measured artifact (18-27% of incidents on unseen systems), so selection alone has a ceiling.
 - **RQ3:** Do instrumentation interventions improve reliability on held-out environments?
   - First lab measurement: `evaluation/results/instrumentation_config_validation_1a7f3d9783a8971f.json`.
   - A named settings-check line gave no accuracy change for 4 frozen diagnosers, FailTrace-SLM included;

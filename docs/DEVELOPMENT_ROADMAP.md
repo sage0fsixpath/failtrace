@@ -31,9 +31,14 @@ instrumentation change helps. Runs on the in-process lab because Docker is unava
 
 ## Phase 2: evidence optimisation
 
-Candidate-evidence registry with measured (not assumed) usefulness; MED re-fitted on measured
-evidence with separate optimisation and evaluation data; greedy and CMI baselines; information-
-removing RCSI transformations; instrumentation recommendations (templates first).
+| # | Task | Status |
+|---|---|---|
+| 2.1 | Candidate-evidence registry with measured (not assumed) usefulness | **done** for 9 of 13 artifacts (`failure_lab/probes.py`, `evaluation/evidence_registry.py`); the other 4 need containers (1.6) |
+| 2.2 | MED re-fitted on measured evidence, separate optimisation and evaluation data | **done**: higher on every split, but mostly inconclusive with 11 causes; the product keeps the assumed table |
+| 2.3 | Greedy and CMI baselines | **done**: greedy beats shipped MED on both unseen systems, at about twice the request cost |
+| 2.4 | Information-removing RCSI transformations | next |
+| 2.5 | Instrumentation recommendations (templates first) | later; candidates: the faults no measured artifact shows (peer resets, API incompatibility) |
+| 2.6 | Decide whether the product switches to a measured table | later (needs more causes or a containerized lab) |
 
 ## Phase 3: verified instrumentation
 

@@ -140,32 +140,42 @@ def entropy(belief: Mapping[str, float]) -> float:
     return -sum(p * math.log2(p) for p in belief.values() if p > 0)
 
 
-def p_fault(artifact: str, cause: str) -> float:
+# artifact -> cause -> P(shows a fault | cause); only its artifacts can be requested. None means the
+# assumed model described above.
+ObservationTable = Mapping[str, Mapping[str, float]]
+
+
+def p_fault(artifact: str, cause: str, table: ObservationTable | None = None) -> float:
+    if table is not None:
+        return table[artifact][cause]
     return HIT if artifact in DISCRIMINATORS.get(cause, ()) else FALSE_ALARM
 
 
-def update(belief: Mapping[str, float], artifact: str, shows_fault: bool) -> dict[str, float]:
-    return normalise({c: p * (p_fault(artifact, c) if shows_fault else 1 - p_fault(artifact, c))
+def update(belief: Mapping[str, float], artifact: str, shows_fault: bool,
+           table: ObservationTable | None = None) -> dict[str, float]:
+    return normalise({c: p * (p_fault(artifact, c, table) if shows_fault else 1 - p_fault(artifact, c, table))
                       for c, p in belief.items()})
 
 
-def expected_information_gain(belief: Mapping[str, float], artifact: str) -> float:
-    p_yes = sum(p * p_fault(artifact, c) for c, p in belief.items())
+def expected_information_gain(belief: Mapping[str, float], artifact: str,
+                              table: ObservationTable | None = None) -> float:
+    p_yes = sum(p * p_fault(artifact, c, table) for c, p in belief.items())
     gain = entropy(belief)
     for shows, p_o in ((True, p_yes), (False, 1 - p_yes)):
         if p_o > 0:
-            gain -= p_o * entropy(update(belief, artifact, shows))
+            gain -= p_o * entropy(update(belief, artifact, shows, table))
     return max(0.0, gain)
 
 
-def rank_requests(belief: Mapping[str, float], asked: Iterable[str] = (), use_cost: bool = True) -> list[Candidate]:
+def rank_requests(belief: Mapping[str, float], asked: Iterable[str] = (), use_cost: bool = True,
+                  table: ObservationTable | None = None) -> list[Candidate]:
     asked = set(asked)
     top = sorted(belief.items(), key=lambda kv: -kv[1])[:3]
     out = []
-    for artifact in ARTIFACT_COSTS:
+    for artifact in ARTIFACT_COSTS if table is None else table:
         if artifact in asked:
             continue
-        eig = expected_information_gain(belief, artifact)
+        eig = expected_information_gain(belief, artifact, table)
         cost, parts = cost_of(artifact)
         separates = [c for c, _ in top if artifact in DISCRIMINATORS.get(c, ())]
         names = [CATEGORY_LABELS[RootCauseCategory(c)].lower() for c in separates]

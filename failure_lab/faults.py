@@ -12,6 +12,7 @@ import os
 import socket
 import tempfile
 import threading
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
@@ -21,6 +22,8 @@ import yaml
 from pydantic import ValidationError
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from failure_lab import probes
+
 
 @dataclass
 class FaultOutcome:
@@ -28,12 +31,15 @@ class FaultOutcome:
     details: dict[str, Any] = field(default_factory=dict)
 
 
-def _expect_failure(fn: Callable[[], object]) -> BaseException:
+def _expect_failure(fn: Callable[[], object], **live: Any) -> BaseException:
+    """The real exception ``fn`` raises. ``live`` names the resources it used, for the evidence probes."""
+    start = time.perf_counter()
     try:
         fn()
     except BaseException as exc:  # noqa: BLE001 - we want the real exception, whatever it is
         if isinstance(exc, (KeyboardInterrupt, SystemExit)):
             raise
+        probes.notify(time.perf_counter() - start, live)
         return exc
     raise RuntimeError("fault injection did not fail")  # the lab must never record a fake failure
 
@@ -45,7 +51,7 @@ def pool_exhaustion(pool_size: int) -> FaultOutcome:
                                   pool_size=pool_size, max_overflow=0, pool_timeout=0.05)
         held = [engine.connect() for _ in range(pool_size)]
         try:
-            exc = _expect_failure(engine.connect)
+            exc = _expect_failure(engine.connect, engine=engine, deadline_s=0.05)
         finally:
             for c in held:
                 c.close()
@@ -59,7 +65,7 @@ def missing_table(table: str) -> FaultOutcome:
     def run() -> None:
         with engine.connect() as conn:
             conn.execute(sa.text(f"SELECT id FROM {table} LIMIT 1"))  # noqa: S608 - table name from lab params
-    exc = _expect_failure(run)
+    exc = _expect_failure(run, engine=engine, schema={table: ()})
     engine.dispose()
     return FaultOutcome(exc, {"table": table})
 
@@ -75,13 +81,15 @@ def _closed_port() -> int:
 def database_not_listening(timeout: float = 0.3) -> FaultOutcome:
     """Connect to a local port with nothing listening (on Windows this times out rather than refusing)."""
     port = _closed_port()
-    exc = _expect_failure(lambda: socket.create_connection(("127.0.0.1", port), timeout=timeout))
+    exc = _expect_failure(lambda: socket.create_connection(("127.0.0.1", port), timeout=timeout),
+                          db_address=("127.0.0.1", port), deadline_s=timeout)
     return FaultOutcome(exc, {"port": port})
 
 
 def dns_failure(hostname: str) -> FaultOutcome:
     assert hostname.endswith(".invalid")
-    return FaultOutcome(_expect_failure(lambda: socket.getaddrinfo(hostname, 5432)), {"hostname": hostname})
+    return FaultOutcome(_expect_failure(lambda: socket.getaddrinfo(hostname, 5432), hosts=(hostname,)),
+                        {"hostname": hostname})
 
 
 def port_in_use() -> FaultOutcome:
@@ -90,7 +98,7 @@ def port_in_use() -> FaultOutcome:
     first.listen()
     second = socket.socket()
     try:
-        exc = _expect_failure(lambda: second.bind(first.getsockname()))
+        exc = _expect_failure(lambda: second.bind(first.getsockname()), listen_address=first.getsockname())
     finally:
         second.close()
         first.close()
@@ -104,7 +112,7 @@ def upstream_timeout(timeout: float = 0.05) -> FaultOutcome:
     server.listen()
     client = socket.create_connection(server.getsockname(), timeout=timeout)
     try:
-        exc = _expect_failure(lambda: client.recv(1024))
+        exc = _expect_failure(lambda: client.recv(1024), addresses=(server.getsockname(),), deadline_s=timeout)
     finally:
         client.close()
         server.close()
@@ -140,7 +148,7 @@ def connection_reset() -> FaultOutcome:
         client.recv(1024)
 
     try:
-        exc = _expect_failure(run)
+        exc = _expect_failure(run, addresses=(server.getsockname(),), deadline_s=1)
     finally:
         t.join()
         client.close()
@@ -154,27 +162,30 @@ def missing_env_var(var: str) -> FaultOutcome:
         {"__annotations__": {var.lower(): str}, "model_config": SettingsConfigDict(env_prefix="")},
     )
     os.environ.pop(var, None)
-    exc = _expect_failure(settings_cls)
+    exc = _expect_failure(settings_cls, required_env=(var,))
     assert isinstance(exc, ValidationError)
     return FaultOutcome(exc, {"variable": var})
 
 
 def invalid_yaml(document: str) -> FaultOutcome:
-    return FaultOutcome(_expect_failure(lambda: yaml.safe_load(document)), {})
+    def parse() -> object:
+        return yaml.safe_load(document)
+
+    return FaultOutcome(_expect_failure(parse, parse_config=parse), {})
 
 
 def invalid_setting_type(var: str, value: str) -> FaultOutcome:
     settings_cls = type("Settings", (BaseSettings,), {"__annotations__": {var.lower(): int}})
     os.environ[var] = value
     try:
-        exc = _expect_failure(settings_cls)
+        exc = _expect_failure(settings_cls, required_env=(var,), integer_env=(var,))
     finally:
         os.environ.pop(var, None)
     return FaultOutcome(exc, {"variable": var, "value": value})
 
 
 def missing_module(module: str) -> FaultOutcome:
-    return FaultOutcome(_expect_failure(lambda: importlib.import_module(module)), {"module": module})
+    return FaultOutcome(_expect_failure(lambda: importlib.import_module(module), modules=(module,)), {"module": module})
 
 
 def missing_symbol(module: str, symbol: str) -> FaultOutcome:
@@ -182,7 +193,8 @@ def missing_symbol(module: str, symbol: str) -> FaultOutcome:
     assert module.isidentifier() or all(p.isidentifier() for p in module.split("."))
     assert symbol.isidentifier()
     code = compile(f"from {module} import {symbol}", "<app>", "exec")
-    return FaultOutcome(_expect_failure(lambda: exec(code, {})), {"module": module, "symbol": symbol})  # noqa: S102
+    exc = _expect_failure(lambda: exec(code, {}), modules=(module,))  # noqa: S102
+    return FaultOutcome(exc, {"module": module, "symbol": symbol})
 
 
 # ---------------------------------------------------------------- v0.2 variants (different real libraries)
@@ -190,7 +202,7 @@ def sqlite_unopenable() -> FaultOutcome:
     """Database file path whose directory does not exist (database unreachable)."""
     with tempfile.TemporaryDirectory() as tmp:
         engine = sa.create_engine(f"sqlite:///{os.path.join(tmp, 'missing-volume', 'app.db')}")
-        exc = _expect_failure(lambda: engine.connect().close())
+        exc = _expect_failure(lambda: engine.connect().close(), engine=engine)
         engine.dispose()
     return FaultOutcome(exc, {})
 
@@ -204,7 +216,7 @@ def missing_column(table: str, column: str) -> FaultOutcome:
             conn.execute(sa.text(f"CREATE TABLE {table} (id INTEGER PRIMARY KEY)"))
             conn.execute(sa.text(f"SELECT {column} FROM {table}"))  # noqa: S608 - lab-controlled identifiers
 
-    exc = _expect_failure(run)
+    exc = _expect_failure(run, engine=engine, schema={table: (column,)})
     engine.dispose()
     return FaultOutcome(exc, {"table": table, "column": column})
 
@@ -220,7 +232,8 @@ def http_dns_failure(hostname: str) -> FaultOutcome:
     import httpx
 
     assert hostname.endswith(".invalid")
-    return FaultOutcome(_expect_failure(lambda: httpx.get(f"http://{hostname}/v1/status", timeout=2)),
+    return FaultOutcome(_expect_failure(lambda: httpx.get(f"http://{hostname}/v1/status", timeout=2),
+                                        hosts=(hostname,), deadline_s=2),
                         {"hostname": hostname})
 
 
@@ -230,7 +243,7 @@ def http_read_timeout(path: str) -> FaultOutcome:
     server = _silent_server()
     try:
         url = f"http://127.0.0.1:{server.getsockname()[1]}{path}"
-        exc = _expect_failure(lambda: httpx.get(url, timeout=0.1))
+        exc = _expect_failure(lambda: httpx.get(url, timeout=0.1), addresses=(server.getsockname(),), deadline_s=0.1)
     finally:
         server.close()
     return FaultOutcome(exc, {"path": path})
@@ -252,7 +265,7 @@ def http_connection_reset(path: str) -> FaultOutcome:
     t.start()
     try:
         url = f"http://127.0.0.1:{server.getsockname()[1]}{path}"
-        exc = _expect_failure(lambda: httpx.get(url, timeout=1))
+        exc = _expect_failure(lambda: httpx.get(url, timeout=1), addresses=(server.getsockname(),), deadline_s=1)
     finally:
         t.join()
         server.close()
@@ -261,25 +274,32 @@ def http_connection_reset(path: str) -> FaultOutcome:
 
 def env_key_error(var: str) -> FaultOutcome:
     os.environ.pop(var, None)
-    return FaultOutcome(_expect_failure(lambda: os.environ[var]), {"variable": var})
+    return FaultOutcome(_expect_failure(lambda: os.environ[var], required_env=(var,)), {"variable": var})
 
 
 def invalid_json_config(document: str) -> FaultOutcome:
     import json
 
-    return FaultOutcome(_expect_failure(lambda: json.loads(document)), {})
+    def parse() -> object:
+        return json.loads(document)
+
+    return FaultOutcome(_expect_failure(parse, parse_config=parse), {})
 
 
 def invalid_toml_config(document: str) -> FaultOutcome:
     import tomllib
 
-    return FaultOutcome(_expect_failure(lambda: tomllib.loads(document)), {})
+    def parse() -> object:
+        return tomllib.loads(document)
+
+    return FaultOutcome(_expect_failure(parse, parse_config=parse), {})
 
 
 def missing_distribution(name: str) -> FaultOutcome:
     import importlib.metadata
 
-    return FaultOutcome(_expect_failure(lambda: importlib.metadata.version(name)), {"distribution": name})
+    return FaultOutcome(_expect_failure(lambda: importlib.metadata.version(name), distributions=(name,)),
+                        {"distribution": name})
 
 
 # ---------------------------------------------------------------- v0.4: shared-exception variants
@@ -289,13 +309,14 @@ def http_connect_timeout(path: str) -> FaultOutcome:
 
     port = _closed_port()
     url = f"http://127.0.0.1:{port}{path}"
-    return FaultOutcome(_expect_failure(lambda: httpx.get(url, timeout=0.2)), {"path": path})
+    exc = _expect_failure(lambda: httpx.get(url, timeout=0.2), addresses=(("127.0.0.1", port),), deadline_s=0.2)
+    return FaultOutcome(exc, {"path": path})
 
 
 def config_key_error(key: str) -> FaultOutcome:
     """A required key missing from a parsed configuration mapping (same KeyError type as os.environ)."""
     config: dict[str, object] = {"server": {"port": 8000}, "logging": {"level": "info"}}
-    return FaultOutcome(_expect_failure(lambda: config[key]), {"key": key})
+    return FaultOutcome(_expect_failure(lambda: config[key], config=config, required_sections=(key,)), {"key": key})
 
 
 def sqlite_locked() -> FaultOutcome:
@@ -330,7 +351,7 @@ def insert_unknown_column(table: str, column: str) -> FaultOutcome:
             conn.execute(sa.text(f"CREATE TABLE {table} (id INTEGER PRIMARY KEY)"))
             conn.execute(sa.text(f"INSERT INTO {table} (id, {column}) VALUES (1, 1)"))  # noqa: S608
 
-    exc = _expect_failure(run)
+    exc = _expect_failure(run, engine=engine, schema={table: (column,)})
     engine.dispose()
     return FaultOutcome(exc, {"table": table, "column": column})
 
@@ -344,14 +365,16 @@ def asyncio_connect_timeout(timeout: float = 0.3) -> FaultOutcome:
     async def connect() -> None:
         await asyncio.wait_for(asyncio.open_connection("127.0.0.1", port), timeout)
 
-    return FaultOutcome(_expect_failure(lambda: asyncio.run(connect())), {"port": port})
+    return FaultOutcome(_expect_failure(lambda: asyncio.run(connect()), db_address=("127.0.0.1", port),
+                                        deadline_s=timeout), {"port": port})
 
 
 def urllib_dns_failure(hostname: str) -> FaultOutcome:
     import urllib.request
 
     assert hostname.endswith(".invalid")
-    return FaultOutcome(_expect_failure(lambda: urllib.request.urlopen(f"http://{hostname}/status", timeout=2)),  # noqa: S310
+    return FaultOutcome(_expect_failure(lambda: urllib.request.urlopen(f"http://{hostname}/status", timeout=2),  # noqa: S310
+                                        hosts=(hostname,), deadline_s=2),
                         {"hostname": hostname})
 
 
@@ -361,7 +384,8 @@ def urllib_read_timeout(path: str) -> FaultOutcome:
     server = _silent_server()
     try:
         url = f"http://127.0.0.1:{server.getsockname()[1]}{path}"
-        exc = _expect_failure(lambda: urllib.request.urlopen(url, timeout=0.1).read())  # noqa: S310
+        exc = _expect_failure(lambda: urllib.request.urlopen(url, timeout=0.1).read(),  # noqa: S310
+                              addresses=(server.getsockname(),), deadline_s=0.1)
     finally:
         server.close()
     return FaultOutcome(exc, {"path": path})
@@ -382,7 +406,8 @@ def remote_disconnected(path: str) -> FaultOutcome:
     t.start()
     try:
         url = f"http://127.0.0.1:{server.getsockname()[1]}{path}"
-        exc = _expect_failure(lambda: urllib.request.urlopen(url, timeout=1).read())  # noqa: S310
+        exc = _expect_failure(lambda: urllib.request.urlopen(url, timeout=1).read(),  # noqa: S310
+                              addresses=(server.getsockname(),), deadline_s=1)
     finally:
         t.join()
         server.close()
@@ -392,19 +417,23 @@ def remote_disconnected(path: str) -> FaultOutcome:
 def env_int_conversion(var: str) -> FaultOutcome:
     """``int(os.environ.get(VAR))`` with the variable unset."""
     os.environ.pop(var, None)
-    return FaultOutcome(_expect_failure(lambda: int(os.environ.get(var))), {"variable": var})  # type: ignore[arg-type]
+    return FaultOutcome(_expect_failure(lambda: int(os.environ.get(var)), required_env=(var,)), {"variable": var})  # type: ignore[arg-type]
 
 
 def invalid_ini_config(document: str) -> FaultOutcome:
     import configparser
 
-    return FaultOutcome(_expect_failure(lambda: configparser.ConfigParser().read_string(document)), {})
+    def parse() -> object:
+        return configparser.ConfigParser().read_string(document)
+
+    return FaultOutcome(_expect_failure(parse, parse_config=parse), {})
 
 
 def removed_api(module: str, attribute: str) -> FaultOutcome:
     """Calling an API that the installed library version no longer has."""
     mod = importlib.import_module(module)
-    return FaultOutcome(_expect_failure(lambda: getattr(mod, attribute)), {"module": module, "attribute": attribute})
+    return FaultOutcome(_expect_failure(lambda: getattr(mod, attribute), modules=(module,)),
+                        {"module": module, "attribute": attribute})
 
 
 def memory_exhaustion() -> FaultOutcome:

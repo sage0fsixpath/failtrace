@@ -3,6 +3,67 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## MED on measured evidence (roadmap 2.1-2.3), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-26
+
+Artifacts: `evidence_registry_1a7f3d9783a8971f.json` (`evaluation/evidence_registry.py`) and
+`med_measured_1a7f3d9783a8971f.json` (`evaluation/evaluate_med_measured.py`).
+
+**What is new.** MED assumed that an artifact shows a fault with probability 0.9 if the scenario design
+says so, else 0.1, and the older simulation below answered requests from that same design table. Now nine
+artifacts are collected by real probes while the real fault is live (`failure_lab/probes.py`). MED is
+refitted on train incidents only, and each held-out request is answered with what the probe showed on that
+incident. test_ood and calibration use fault variants absent from train, except pool exhaustion, port
+conflicts and memory exhaustion, which have a single variant. All regenerated logs equal the stored dataset byte for byte.
+
+**Not measured:** `container_restart_history`, `database_server_logs`, `memory_usage`, `upstream_logs`. The
+lab has no containers, database server or upstream logs, and its memory fault allocates nothing.
+
+**Registry: where measurement and design disagree** (train, Windows host):
+
+| Cause | Design says | Measured share of incidents where the artifact shows a fault |
+|---|---|---|
+| db_connection_refused | ports, restarts, server logs | ports, network, migrations, traces: all 1.00 |
+| db_pool_exhaustion | connection metrics, pool settings | those two, plus migrations and traces: all 1.00 |
+| dns_resolution_failure | network, configuration | network 1.00, configuration **0.00** (the hostname is well-formed) |
+| dependency_incompatibility | versions | 0.55 (an installed but incompatible package looks normal in a list) |
+| network_failure | network, upstream logs | network 0.44, traces 0.44 (a TCP check still connects when the peer resets) |
+| memory_exhaustion | memory usage | nothing measurable shows it |
+
+**Simulated requests**, budget 3, start: rule baseline (hidden cause on top in 0% of incidents). Share
+with the right top cause, and the difference to the shipped policy with a 95% CI that resamples the
+11 causes:
+
+| Policy | test (31) | test_ood (110) | calibration (110) | Mean cost, test_ood |
+|---|---|---|---|---|
+| Shipped MED (assumed table) | 0.161 | 0.109 | 0.118 | 0.358 |
+| Shipped choice, answers read with measured table | 0.355 | 0.364, [+0.000, +0.545] | 0.209, [-0.182, +0.455] | 0.358 |
+| MED, measured table | 0.484 | 0.364, [-0.018, +0.545] | 0.364, [+0.000, +0.518] | 0.368 |
+| Information gain only (adaptive CMI), measured | 0.484 | 0.455, [-0.018, +0.709] | 0.455, [+0.091, +0.609] improved | 0.622 |
+| Greedy on expected top belief, measured | 0.387 | 0.455, [+0.091, +0.618] improved | 0.455, [+0.091, +0.600] improved | 0.656 |
+| Fixed CMI order, measured | 0.419 | 0.364, [-0.091, +0.600] | 0.327, [-0.118, +0.518] | 0.885 |
+| FailTrace-SLM's missing list | 0.387 | 0.318, [-0.155, +0.573] | not run | 0.370 |
+| Cheapest-first checklist | 0.290 | 0.273, [-0.200, +0.527] | 0.182, [-0.236, +0.400] | 0.300 |
+| Random (20 seeds) | 0.353 | 0.300 | 0.261 | 0.604 |
+
+**What this shows:**
+- **The shipped table misreads real evidence.** Shipped MED scores below random requests on all three splits, but
+  random's answers are read with the measured table. Read the same way, the shipped choices are level with random
+  (0.355 / 0.364 / 0.209 against 0.353 / 0.300 / 0.261).
+- **The measured table scores higher on every split, but most of the gain is not established.** Probe results are
+  nearly identical within a cause, so this is a sample of 11 causes, not 110 incidents. Resampling incidents
+  instead would have called most differences on the unseen systems improvements. The CIs are not corrected for
+  comparing several policies.
+- On test_ood the cost-weighted refit gains nothing from *choosing* better: asking the shipped questions and
+  reading the answers with the measured table scores the same (0.364). On calibration choosing helps too.
+- Cost weighting still trades accuracy for cheaper requests (0.364 against 0.455 on both unseen systems).
+- **There is a ceiling.** On 18% (test_ood) and 27% (calibration) of incidents no measured artifact shows the
+  fault, mostly peer resets, API incompatibilities and memory. Better selection can't fix that.
+
+**Limits:** the probes and the faults come from the same lab; what counts as "shows a fault" is a rule in each probe;
+all exhausted lab pools use max_overflow=0, which makes `pool_configuration` look perfect; a closed port times
+out on Windows but refuses at once on Linux, so trace rates would differ there. **The product still uses the
+assumed table**, and these numbers are not comparable to the older simulation below (other artifacts, other responder).
+
 ## Why retrained SVD still regresses on test_ood (roadmap 1.3f), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-08
 
 Artifact: `svd_regression_1a7f3d9783a8971f.json`, from `evaluation/svd_regression.py`. Fitting uses
