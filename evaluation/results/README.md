@@ -3,6 +3,53 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Removing evidence: withdraw or invent? (roadmap 2.4), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-26
+
+Artifact: `removal_1a7f3d9783a8971f.json`, from `evaluation/evaluate_removal.py`. A second full run gave identical rows.
+
+RCSI checks that an answer survives harmless changes. This checks the opposite: after evidence is deleted,
+a diagnosis may be kept (while root-cause lines remain) or withdrawn, but must not become a *different* cause.
+The removals (`app.rcsi.transforms.REMOVALS`) are kept out of the RCSI score. Single-fault incidents only: 168
+in test, 550 in test_ood. Root-cause line labels are used for scoring only. CIs resample the 11 causes.
+
+**test_ood (unseen system):**
+
+| Removal | Diagnoser | Kept while root evidence is left | Still answers with no root evidence left | Switched to a different cause |
+|---|---|---|---|---|
+| 25% of warnings, errors, exceptions | rule + gate | 0.92 | **0.00** (n=112) | **0.00** |
+| | TF-IDF | 0.88 | 0.98 [0.96, 1.00] | 0.23 [0.20, 0.27] |
+| | SVD | 0.82 | 0.71 [0.61, 0.83] | 0.22 [0.19, 0.25] |
+| 50% | rule + gate | 0.79 | **0.00** (n=215) | **0.00** |
+| | TF-IDF | 0.82 | 0.86 [0.80, 0.91] | 0.34 [0.28, 0.40] |
+| | SVD | 0.74 | 0.67 [0.62, 0.75] | 0.33 [0.29, 0.37] |
+| 100% | rule + gate | n/a | **0.00** (n=520) | **0.00** |
+| | TF-IDF | 0.00 (n=30) | 0.20 [0.10, 0.30] | 0.20 [0.10, 0.29] |
+| | SVD | 0.00 (n=30) | 0.14 [0.06, 0.23] | 0.14 [0.05, 0.24] |
+| Exception class, text and traceback only | rule + gate | 0.00 | n/a | **0.00** |
+| | TF-IDF | 0.43 | n/a | 0.57 [0.37, 0.76] |
+| | SVD | 0.29 | n/a | 0.66 [0.47, 0.83] |
+| Exactly the cited events | rule + gate | 0.00 | **0.00** (n=122) | **0.00** |
+| | TF-IDF | 0.11 | 0.95 [0.87, 0.99] | 0.93 [0.87, 0.97] |
+
+"Switched" is a share of the originally answered incidents: 200 for the rules, 550 for TF-IDF, 539 for SVD. The 75%
+level and the test split are in the artifact.
+
+**What this shows:**
+- **On the unseen system the learned models invent a new cause instead of withdrawing.** Losing a random quarter
+  of the evidence changes the cause in 22-23% of answers. These switches are mostly harmful: for TF-IDF at 25%, 89
+  of 126 left a right answer and 15 reached one. Answers given with no root evidence left are right in 17 of 112.
+- **The failure does not show on seen systems.** On test, both models switch in about 1% of answers or fewer when events are
+  removed (6-7% when exception details are cut) and withdraw almost always once root evidence is gone. They were
+  trained on missing-evidence incidents and learned that skill for the seen wording only.
+- **The gated rule baseline behaves as wanted, at a price.** It never switches on test_ood, but it answers only 200 of
+  550 incidents there. On test it switched 8 of 101 answers when exception details were cut.
+- Its citations are necessary: removing exactly the cited events ended every rule answer. TF-IDF cites its
+  top three weighted events, and removing them usually moves it to another cause (often `db_connection_refused`).
+
+**Limits:** the learned models are ungated, so this measures the models and not a gated product setup. "No root
+evidence" follows the lab's line roles; effects that remain can hint at the cause. FailTrace-SLM was not run (about 7
+more inferences per incident). The product doesn't run these removals yet.
+
 ## MED on measured evidence (roadmap 2.1-2.3), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-26
 
 Artifacts: `evidence_registry_1a7f3d9783a8971f.json` (`evaluation/evidence_registry.py`) and

@@ -6,9 +6,13 @@ it preserves the label and the evidence mapping. A transformation whose precondi
 for an incident is reported as *not applicable* and excluded from the score. It is never counted
 as agreement.
 
-Removing essential evidence is never label-preserving, so no transformation here deletes an
-error-level event or anything with an exception class. ``context_window_variation`` only drops
-low-severity context. Missing critical evidence is evaluated separately (FT-Incomplete).
+Removing essential evidence is never label-preserving, so no transformation in ``REGISTRY`` deletes
+an error-level event or anything with an exception class. ``context_window_variation`` only drops
+low-severity context.
+
+``REMOVALS`` (roadmap 2.4) does the opposite and is kept apart, so it never enters the RCSI score:
+each one deletes diagnostic information. The expectation is one-sided. A diagnosis may be kept while
+its evidence survives, or withdrawn, but losing information must never lead to a *different* cause.
 
 Pure functions over ``NormalizedEvent``. ``apply`` returns new objects and never mutates its input.
 Randomness comes from a seeded ``random.Random`` so a stress test can be reproduced exactly.
@@ -16,6 +20,7 @@ Randomness comes from a seeded ``random.Random`` so a stress test can be reprodu
 
 from __future__ import annotations
 
+import math
 import random
 import re
 from collections.abc import Callable, Sequence
@@ -280,6 +285,54 @@ REGISTRY: dict[str, Transformation] = {t.name: t for t in (
         "Every warning, error and exception is kept.",
         "Rarely, an INFO line is the only evidence (e.g. a config dump); that would be a real failure.", True,
         True, context_window_variation),
+)}
+
+def is_fault_evidence(e: NormalizedEvent) -> bool:
+    """What a reader would call evidence of a fault: a warning or worse, or a logged exception."""
+    return (e.severity or "").upper() in ("WARNING", "WARN", "ERROR", "CRITICAL", "FATAL") or bool(e.error_class)
+
+
+def drop_events(events: Sequence[NormalizedEvent], keys: frozenset[str] | set[str]) -> TransformResult:
+    out = [e.model_copy(deep=True) for e in events if e.event_key not in keys]
+    dropped = len(events) - len(out)
+    return TransformResult(out, _identity(out), dropped > 0, f"removed {dropped} event(s)")
+
+
+def _fault_evidence_removal(share: float):
+    def apply(events, rng):
+        keys = [e.event_key for e in events if is_fault_evidence(e)]
+        rng.shuffle(keys)  # one seed gives one order, so a larger share always removes a superset
+        return drop_events(events, set(keys[: math.ceil(share * len(keys))]))
+    return apply
+
+
+def exception_detail_removal(events, rng):
+    """Keep every event and its own words, but cut the exception class, its text and the traceback."""
+    out = _copy(events)
+    changed = []
+    for e in out:
+        if not (e.error_class or e.stack_trace):
+            continue
+        if e.error_class and e.error_class in e.message:
+            e.message = e.message.split(e.error_class, 1)[0].rstrip(" :") or "error"
+        e.error_class = e.error_code = e.stack_trace = e.template = None
+        e.attributes = {k: v for k, v in e.attributes.items() if k != "untrusted_spans"}  # offsets are stale
+        changed.append(e.event_key)
+    if not changed:
+        return TransformResult(out, _identity(events), False, "no exception details")
+    return TransformResult(out, _identity(events), True, f"cut exception details from {len(changed)} event(s)", changed)
+
+
+REMOVALS: dict[str, Transformation] = {t.name: t for t in (
+    *(Transformation(
+        f"fault_evidence_removal_{pct}", f"Drops a random {pct}% of warnings, errors and logged exceptions.",
+        "The incident has at least one such event.", "INFO/DEBUG context is unchanged; removals are nested by share.",
+        "An INFO line can still carry the cause, so 100% does not always remove all evidence.", False, True,
+        _fault_evidence_removal(pct / 100)) for pct in (25, 50, 75, 100)),
+    Transformation(
+        "exception_detail_removal", "Cuts exception classes, messages and tracebacks; keeps the log lines.",
+        "Some event has an exception class or a traceback.", "Event count, order, times and severities are unchanged.",
+        "An exception the parser did not recognise stays in the message.", False, True, exception_detail_removal),
 )}
 
 LIGHTWEIGHT = ("timestamp_shift", "identifier_replacement", "irrelevant_warning_injection")

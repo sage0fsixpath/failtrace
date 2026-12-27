@@ -105,4 +105,7 @@ If a candidate contribution already exists, revise the claim and cite the prior 
     shared low-rank model, learning the new line and losing unseen-system accuracy come from the same refit.
 - **RQ4:** Can regression checks detect meaningful evidence loss between versions?
 - **RQ5:** Can independent evaluation separate reliable from overconfident agents?
+  - First lab measurement: `evaluation/results/removal_1a7f3d9783a8971f.json`. Deleting evidence separates them: on the unseen
+    system the gated rules never named a new cause, while TF-IDF / SVD did in 22-23% of answers after losing 25% of the
+    evidence. On seen systems the same models look safe, so the test has to run on unseen ones. Not run for the SLM.
 - **RQ6:** How do performance and evidence cost change on unseen infrastructure?
