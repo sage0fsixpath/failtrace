@@ -1,0 +1,547 @@
+{
+ "report": "instrumentation recommendations; chosen on train, visibility scored on held-out splits",
+ "dataset_fingerprint": "1a7f3d9783a8971f",
+ "platform": "Windows-11",
+ "min_blind": 0.1,
+ "run_utc": "2026-12-27T03:03:52+00:00",
+ "recommendations": [
+  {
+   "cause": "memory_exhaustion",
+   "blind_train": {
+    "k": 69,
+    "n": 69,
+    "rate": 1.0,
+    "ci95": [
+     0.9473,
+     1.0
+    ]
+   },
+   "signal": "allocation_failure_counter",
+   "where": "In the job or request error handler: when allocation_refused(exc) is true, increment a counter and log the process memory and its limit.",
+   "limit": "Sees only a MemoryError inside Python. A process killed by the kernel or container runtime (OOM kill) never gets to run this code; use the container restart reason for that.",
+   "code": "def _chain(exc: BaseException | None) -> Iterator[BaseException]:\n    \"\"\"The exception and everything it was raised from; HTTP clients wrap the socket error.\"\"\"\n    seen: set[int] = set()\n    while exc is not None and id(exc) not in seen:\n        seen.add(id(exc))\n        yield exc\n        exc = exc.__cause__ or exc.__context__\n\ndef allocation_refused(exc: BaseException) -> bool:\n    return any(isinstance(e, MemoryError) for e in _chain(exc))"
+  },
+  {
+   "cause": "network_failure",
+   "blind_train": {
+    "k": 39,
+    "n": 70,
+    "rate": 0.5571,
+    "ci95": [
+     0.4408,
+     0.6675
+    ]
+   },
+   "signal": "peer_drop_counter",
+   "where": "Where calls to a dependency fail: when dropped_by_peer(exc) is true, increment a counter labelled with the dependency's name.",
+   "limit": "Harmless resets count too, such as a client leaving a keep-alive connection. Compare with the usual rate, and do not count inbound connections.",
+   "code": "def _chain(exc: BaseException | None) -> Iterator[BaseException]:\n    \"\"\"The exception and everything it was raised from; HTTP clients wrap the socket error.\"\"\"\n    seen: set[int] = set()\n    while exc is not None and id(exc) not in seen:\n        seen.add(id(exc))\n        yield exc\n        exc = exc.__cause__ or exc.__context__\n\ndef dropped_by_peer(exc: BaseException) -> bool:\n    \"\"\"An established connection was reset or closed by the other side.\"\"\"\n    return any(isinstance(e, (ConnectionResetError, ConnectionAbortedError, BrokenPipeError)) for e in _chain(exc))"
+  },
+  {
+   "cause": "dependency_incompatibility",
+   "blind_train": {
+    "k": 32,
+    "n": 71,
+    "rate": 0.4507,
+    "ci95": [
+     0.3405,
+     0.566
+    ]
+   },
+   "signal": "api_contract_check",
+   "where": "At startup, before importing the application: call missing_api with the library names the application uses and log every missing one.",
+   "limit": "Checks only the names listed, and only that they exist, not that they still behave the same.",
+   "code": "def missing_api(required: tuple[tuple[str, str], ...]) -> list[str]:\n    \"\"\"Names from ``required`` (module, attribute) that the installed versions do not provide.\"\"\"\n    missing = []\n    for module, name in required:\n        try:\n            getattr(importlib.import_module(module), name)\n        except Exception:  # noqa: BLE001 - some libraries raise their own error for a removed name\n            missing.append(f\"{module}.{name}\")\n    return missing"
+  }
+ ],
+ "visibility": {
+  "train": [
+   {
+    "signal": "allocation_failure_counter",
+    "cause": "memory_exhaustion",
+    "blind_before": {
+     "k": 69,
+     "n": 69,
+     "rate": 1.0,
+     "ci95": [
+      0.9473,
+      1.0
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 69,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0527
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 703,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0054
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 70,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.052
+     ]
+    }
+   },
+   {
+    "signal": "peer_drop_counter",
+    "cause": "network_failure",
+    "blind_before": {
+     "k": 39,
+     "n": 70,
+     "rate": 0.5571,
+     "ci95": [
+      0.4408,
+      0.6675
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 70,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.052
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 164,
+     "n": 702,
+     "rate": 0.2336,
+     "ci95": [
+      0.2038,
+      0.2663
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 15,
+     "n": 70,
+     "rate": 0.2143,
+     "ci95": [
+      0.1344,
+      0.3239
+     ]
+    }
+   },
+   {
+    "signal": "api_contract_check",
+    "cause": "dependency_incompatibility",
+    "blind_before": {
+     "k": 32,
+     "n": 71,
+     "rate": 0.4507,
+     "ci95": [
+      0.3405,
+      0.566
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 71,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0513
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 701,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0055
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 70,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.052
+     ]
+    }
+   }
+  ],
+  "test": [
+   {
+    "signal": "allocation_failure_counter",
+    "cause": "memory_exhaustion",
+    "blind_before": {
+     "k": 17,
+     "n": 17,
+     "rate": 1.0,
+     "ci95": [
+      0.8157,
+      1.0
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 17,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1843
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 151,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0248
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 15,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2039
+     ]
+    }
+   },
+   {
+    "signal": "peer_drop_counter",
+    "cause": "network_failure",
+    "blind_before": {
+     "k": 12,
+     "n": 16,
+     "rate": 0.75,
+     "ci95": [
+      0.505,
+      0.8982
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 16,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1936
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 45,
+     "n": 152,
+     "rate": 0.2961,
+     "ci95": [
+      0.2292,
+      0.3729
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 3,
+     "n": 15,
+     "rate": 0.2,
+     "ci95": [
+      0.0705,
+      0.4519
+     ]
+    }
+   },
+   {
+    "signal": "api_contract_check",
+    "cause": "dependency_incompatibility",
+    "blind_before": {
+     "k": 6,
+     "n": 15,
+     "rate": 0.4,
+     "ci95": [
+      0.1982,
+      0.6425
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 15,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2039
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 153,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0245
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 15,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.2039
+     ]
+    }
+   }
+  ],
+  "test_ood": [
+   {
+    "signal": "allocation_failure_counter",
+    "cause": "memory_exhaustion",
+    "blind_before": {
+     "k": 50,
+     "n": 50,
+     "rate": 1.0,
+     "ci95": [
+      0.9286,
+      1.0
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 500,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0076
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    }
+   },
+   {
+    "signal": "peer_drop_counter",
+    "cause": "network_failure",
+    "blind_before": {
+     "k": 50,
+     "n": 50,
+     "rate": 1.0,
+     "ci95": [
+      0.9286,
+      1.0
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 134,
+     "n": 500,
+     "rate": 0.268,
+     "ci95": [
+      0.2311,
+      0.3085
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 13,
+     "n": 50,
+     "rate": 0.26,
+     "ci95": [
+      0.1587,
+      0.3955
+     ]
+    }
+   },
+   {
+    "signal": "api_contract_check",
+    "cause": "dependency_incompatibility",
+    "blind_before": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 500,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0076
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    }
+   }
+  ],
+  "calibration": [
+   {
+    "signal": "allocation_failure_counter",
+    "cause": "memory_exhaustion",
+    "blind_before": {
+     "k": 50,
+     "n": 50,
+     "rate": 1.0,
+     "ci95": [
+      0.9286,
+      1.0
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 500,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0076
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    }
+   },
+   {
+    "signal": "peer_drop_counter",
+    "cause": "network_failure",
+    "blind_before": {
+     "k": 50,
+     "n": 50,
+     "rate": 1.0,
+     "ci95": [
+      0.9286,
+      1.0
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 133,
+     "n": 500,
+     "rate": 0.266,
+     "ci95": [
+      0.2292,
+      0.3064
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 16,
+     "n": 50,
+     "rate": 0.32,
+     "ci95": [
+      0.2076,
+      0.4581
+     ]
+    }
+   },
+   {
+    "signal": "api_contract_check",
+    "cause": "dependency_incompatibility",
+    "blind_before": {
+     "k": 50,
+     "n": 50,
+     "rate": 1.0,
+     "ci95": [
+      0.9286,
+      1.0
+     ]
+    },
+    "blind_after": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    },
+    "false_alarm_other_causes": {
+     "k": 0,
+     "n": 500,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0076
+     ]
+    },
+    "false_alarm_healthy": {
+     "k": 0,
+     "n": 50,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0714
+     ]
+    }
+   }
+  ]
+ }
+}

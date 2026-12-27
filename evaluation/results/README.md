@@ -3,6 +3,34 @@
 Every number here was measured by `evaluation/evaluate_rca.py` on the dataset named by its
 fingerprint. Nothing is estimated or copied from elsewhere. Newest first.
 
+## Instrumentation recommendations for blind faults (roadmap 2.5), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-27
+
+Artifact: `recommendations_1a7f3d9783a8971f.json`, from `evaluation/recommend_instrumentation.py`. It holds the code, where
+to put it and its limit. The code is in `failure_lab/instrumentation.py`; the lab runs exactly what is recommended.
+
+A cause gets a recommendation when none of the nine measured artifacts shows its fault in at least 10% of its **train**
+incidents. Three causes qualify. Cells are counts of incidents.
+
+| Cause | Template | Blind in train | Blind before → after: test | test_ood | calibration | Fires in healthy incidents (test / test_ood / calibration) | Fires for other causes |
+|---|---|---|---|---|---|---|---|
+| memory exhaustion | count refused allocations | 69 of 69 | 17 → 0 of 17 | 50 → 0 of 50 | 50 → 0 of 50 | 0 of 15 / 0 of 50 / 0 of 50 | none |
+| network failure | count connections dropped by a peer | 39 of 70 | 12 → 0 of 16 | 50 → 0 of 50 | 50 → 0 of 50 | **3 of 15 / 13 of 50 / 16 of 50** | **45 of 152 / 134 of 500 / 133 of 500** |
+| dependency incompatibility | check required library names at startup | 32 of 71 | 6 → 0 of 15 | 0 of 50 (not blind) | 50 → 0 of 50 | 0 of 15 / 0 of 50 / 0 of 50 | none |
+
+**What this shows:**
+- **The zeros after are expected, not a discovery.** The templates were written knowing the lab's faults. They show that
+  the code works through real library wrappers, not that it covers faults outside the lab.
+- **A raw peer-drop counter is not enough.** It also fires in 20-32% of healthy incidents and 27-30% of incidents with
+  another cause, because harmless resets are common. That rate is set by how often the lab adds harmless errors, so it is
+  not a production estimate. The template says to compare with the usual rate and to leave out inbound connections;
+  neither was tested.
+- Running on real libraries found a bug: pydantic raises its own error for a removed name, which crashed the first
+  version of the startup check.
+
+**Limits:** this measures visibility, not diagnosis: no diagnoser was run, and Phase 1 showed that a clearer line can leave
+accuracy unchanged. The memory template sees only a Python `MemoryError`; a process killed by the kernel or container
+runtime never runs it. The API check covers only the names it is given; here it was given the name that failed.
+
 ## Removing evidence: withdraw or invent? (roadmap 2.4), failtrace-lab v0.6.0 (`1a7f3d9783a8971f`), 2026-12-26
 
 Artifact: `removal_1a7f3d9783a8971f.json`, from `evaluation/evaluate_removal.py`. A second full run gave identical rows.

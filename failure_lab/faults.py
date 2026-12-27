@@ -39,7 +39,7 @@ def _expect_failure(fn: Callable[[], object], **live: Any) -> BaseException:
     except BaseException as exc:  # noqa: BLE001 - we want the real exception, whatever it is
         if isinstance(exc, (KeyboardInterrupt, SystemExit)):
             raise
-        probes.notify(time.perf_counter() - start, live)
+        probes.notify(time.perf_counter() - start, live, exc)
         return exc
     raise RuntimeError("fault injection did not fail")  # the lab must never record a fake failure
 
@@ -193,7 +193,8 @@ def missing_symbol(module: str, symbol: str) -> FaultOutcome:
     assert module.isidentifier() or all(p.isidentifier() for p in module.split("."))
     assert symbol.isidentifier()
     code = compile(f"from {module} import {symbol}", "<app>", "exec")
-    exc = _expect_failure(lambda: exec(code, {}), modules=(module,))  # noqa: S102
+    exc = _expect_failure(lambda: exec(code, {}), modules=(module,),  # noqa: S102
+                          required_api=((module, symbol),))
     return FaultOutcome(exc, {"module": module, "symbol": symbol})
 
 
@@ -432,7 +433,8 @@ def invalid_ini_config(document: str) -> FaultOutcome:
 def removed_api(module: str, attribute: str) -> FaultOutcome:
     """Calling an API that the installed library version no longer has."""
     mod = importlib.import_module(module)
-    return FaultOutcome(_expect_failure(lambda: getattr(mod, attribute), modules=(module,)),
+    return FaultOutcome(_expect_failure(lambda: getattr(mod, attribute), modules=(module,),
+                                        required_api=((module, attribute),)),
                         {"module": module, "attribute": attribute})
 
 

@@ -37,8 +37,9 @@ instrumentation change helps. Runs on the in-process lab because Docker is unava
 | 2.2 | MED re-fitted on measured evidence, separate optimisation and evaluation data | **done**: higher on every split, but mostly inconclusive with 11 causes; the product keeps the assumed table |
 | 2.3 | Greedy and CMI baselines | **done**: greedy beats shipped MED on both unseen systems, at about twice the request cost |
 | 2.4 | Information-removing RCSI transformations | **done** (`REMOVALS`, `evaluation/evaluate_removal.py`): gated rules withdraw; TF-IDF / SVD switch cause on the unseen system |
-| 2.4b | Same test for FailTrace-SLM, then decide whether the product shows it | later (hours of inference at full size; sample first) |
-| 2.5 | Instrumentation recommendations (templates first) | next; candidates: the faults no measured artifact shows (peer resets, API incompatibility) |
+| 2.4b | Same test for FailTrace-SLM, then decide whether the product shows it | next (hours of inference at full size; sample first) |
+| 2.5 | Instrumentation recommendations (templates first) | **done** as 3 templates chosen on train (`failure_lab/instrumentation.py`, `evaluation/recommend_instrumentation.py`): they make the blind faults visible, but the peer-drop counter also fires on harmless resets |
+| 2.5b | Do the template signals improve diagnosis? Paired before/after as in 1.3 | later |
 | 2.6 | Decide whether the product switches to a measured table | later (needs more causes or a containerized lab) |
 
 ## Phase 3: verified instrumentation

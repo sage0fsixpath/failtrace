@@ -14,7 +14,7 @@ not available on this machine).
 | **Collision engine** (FCE) | Confusion matrices exist inside result files; the SLM's systematic confusions were found by hand | Pairwise collision matrix + groups; other comparison methods (template overlap, sequence, metric, trace) | **first slice added in this pass** (empirical confusion only) |
 | **Optimize** (MEO) | MED: EIG/cost with an *assumed* observation model; simulation partly circular | Measured evidence from experiments; separate optimisation and evaluation data; greedy / CMI baselines | partial |
 | **Counterfactual telemetry** | RCSI: 8 label-preserving transformations | Information-*removing* and ground-truth-changing interventions, labelled as such | partial |
-| **Instrumentation recommendations / patches** | Remediation templates (operational fixes, not instrumentation) | AST-based detection of missing instrumentation; reviewable patches | missing |
+| **Instrumentation recommendations / patches** | Remediation templates (operational fixes, not instrumentation) | AST-based detection of missing instrumentation; reviewable patches | partial (3 lab-measured templates, roadmap 2.5; no patches) |
 | **Verify** (before/after) | Nothing that changes instrumentation and re-measures | Paired before/after experiment with bootstrap CI and overhead | missing (feasible in-process first) |
 | **Guard** (CI regression) | CI runs tests only | Diagnostic check per PR, advisory first | missing |
 | **Audit** (agent evaluation) | Common `DiagnosticModel` interface; four backends scored on identical evidence | External/human adapters; hallucinated-evidence and calibration dashboards | partial |

@@ -28,24 +28,28 @@ from typing import Any
 import sqlalchemy as sa
 
 UNMEASURED = ("container_restart_history", "database_server_logs", "memory_usage", "upstream_logs")
-_SINK: ContextVar[list[dict[str, bool]] | None] = ContextVar("failtrace_lab_probe_sink", default=None)
+# (elapsed seconds, live resources, the exception) -> {name: shows a fault}
+Collector = Callable[[float, dict[str, Any], BaseException], dict[str, bool]]
+_SINK: ContextVar[tuple[Collector, list[dict[str, bool]]] | None] = ContextVar("failtrace_lab_probe_sink", default=None)
 
 
 @contextmanager
-def observing() -> Iterator[list[dict[str, bool]]]:
-    """Collect one ``{artifact: shows_fault}`` dict per fault injected inside the block."""
+def observing(collector: Collector | None = None) -> Iterator[list[dict[str, bool]]]:
+    """Collect one ``{artifact: shows_fault}`` dict per fault injected inside the block. The default
+    collector runs the probes, which never see the exception."""
     sink: list[dict[str, bool]] = []
-    token = _SINK.set(sink)
+    token = _SINK.set((collector or (lambda elapsed_s, live, exc: collect(elapsed_s, live)), sink))
     try:
         yield sink
     finally:
         _SINK.reset(token)
 
 
-def notify(elapsed_s: float, live: dict[str, Any]) -> None:
-    sink = _SINK.get()
-    if sink is not None:
-        sink.append(collect(elapsed_s, live))
+def notify(elapsed_s: float, live: dict[str, Any], exc: BaseException) -> None:
+    observer = _SINK.get()
+    if observer is not None:
+        collector, sink = observer
+        sink.append(collector(elapsed_s, live, exc))
 
 
 def _connect(address: tuple[str, int]) -> None:

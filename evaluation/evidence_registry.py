@@ -35,7 +35,7 @@ from collisions import wilson  # noqa: E402
 
 from app.med.planner import DISCRIMINATORS, p_fault  # noqa: E402
 from failure_lab.generate import generate_incident  # noqa: E402
-from failure_lab.probes import PROBES, UNMEASURED, observing  # noqa: E402
+from failure_lab.probes import PROBES, UNMEASURED, Collector, observing  # noqa: E402
 from failure_lab.scenarios import SCENARIOS  # noqa: E402
 from ftdataset.report import dataset_fingerprint  # noqa: E402
 from ftdataset.schema import IncidentRecord  # noqa: E402
@@ -45,13 +45,14 @@ RESULTS = ROOT / "evaluation" / "results"
 HELD_OUT = ("test", "test_ood", "calibration")
 
 
-def probe_incident(system: str, scenario: str, run: int) -> tuple[str, dict[str, bool]]:
+def probe_incident(system: str, scenario: str, run: int,
+                   collector: Collector | None = None) -> tuple[str, dict[str, bool]]:
     """Regenerate one incident; returns the SHA-256 of its log text and its probe results. Only the
     injected fault is probed, not the harmless background errors around it."""
     spec, seen = SCENARIOS[scenario], []
 
     def inject(*args):
-        with observing() as sink:
+        with observing(collector) as sink:
             description = spec.inject(*args)
         seen.extend(sink)
         return description
